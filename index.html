@@ -179,6 +179,7 @@
         <span id="coachCueDot" class="w-1.5 h-1.5 rounded-full bg-white/70 shrink-0"></span>
         <span id="coachCueText" class="text-[11px] sm:text-xs font-medium text-white/90 truncate">در کادر بایست و شروع کن</span>
       </div>
+      <div id="swipeHint" class="absolute top-40 sm:top-28 left-1/2 -translate-x-1/2 z-20 text-[10px] text-white/35 whitespace-nowrap pointer-events-none">حرکت رو به چپ یا راست بکشید تا عوض شود</div>
 
       <!-- Minimal Floating Rep + Speed + ROM Hairline Pill -->
       <div id="metricsCard" class="absolute bottom-24 left-1/2 -translate-x-1/2 z-20 surface rounded-2xl px-4 py-2 flex flex-col gap-1.5 min-w-[220px] pointer-events-auto">
@@ -513,6 +514,7 @@
         cueJacksUp: 'دست‌ها را کامل بالای سر ببر',
         cueJacksGood: 'ریتم و دامنه عالی!',
         finishBtn: 'توقف ست',
+        swipeHint: 'حرکت رو به چپ یا راست بکشید تا عوض شود',
         reportPromptTitle: 'گزارش رو ببینی؟',
         reportPromptBody: 'تکرارهات ثبت شد. گزارش تحلیل ست رو می‌بینی یا برمی‌گردی به انتخاب حرکت؟',
         btnYesReport: 'بله، گزارش',
@@ -618,6 +620,7 @@
         cueJacksUp: 'Reach arms fully overhead',
         cueJacksGood: 'Great rhythm & range!',
         finishBtn: 'Stop Set',
+        swipeHint: 'Swipe left or right to switch move',
         reportPromptTitle: 'See your report?',
         reportPromptBody: 'Your reps are recorded. View your set analysis, or go back to move selection?',
         btnYesReport: 'Yes, show report',
@@ -735,6 +738,7 @@
     const cameraBtnLabel = document.getElementById('cameraBtnLabel');
     const snapshotBtn = document.getElementById('snapshotBtn');
     const finishSessionBtn = document.getElementById('finishSessionBtn');
+    const swipeHint = document.getElementById('swipeHint');
     const reportPrompt = document.getElementById('reportPrompt');
     const reportPromptYesBtn = document.getElementById('reportPromptYesBtn');
     const reportPromptNoBtn = document.getElementById('reportPromptNoBtn');
@@ -1113,12 +1117,14 @@
         // Single stop control during a set: Stop Set (opens the report prompt).
         cameraBtn.classList.add('hidden');
         finishSessionBtn.classList.remove('hidden');
+        swipeHint.classList.add('hidden');
         flipCameraBtn.disabled = false;
       } else {
         cameraBtnLabel.textContent = t('startCamera');
         cameraBtn.classList.remove('hidden', 'bg-rose-500', 'text-white', 'hover:bg-rose-400');
         cameraBtn.classList.add('bg-white', 'text-slate-950', 'hover:bg-white/90');
         finishSessionBtn.classList.add('hidden');
+        swipeHint.classList.remove('hidden');
         flipCameraBtn.disabled = true;
       }
     }
@@ -2058,7 +2064,9 @@
     }
 
     // Event Listeners
-    landingCameraBtn.addEventListener('click', () => { unlockAudio(); startCamera(); });
+    // Start Train -> demo preview of the chosen move (switch by pills or swipe);
+    // the real camera opens from the tracker Start Camera button.
+    landingCameraBtn.addEventListener('click', () => { unlockAudio(); stopCameraToDemo(); resetSessionMetrics(); setView('tracker'); });
     landingDemoBtn.addEventListener('click', () => {
       unlockAudio();
       stopCameraToDemo();
@@ -2151,32 +2159,61 @@
     toastCloseBtn.addEventListener('click', hideToast);
     resetRepsBtn.addEventListener('click', resetSessionMetrics);
 
-    document.querySelectorAll('.exercise-pill').forEach(btn => {
-      btn.addEventListener('click', () => {
-        unlockAudio();
-        const nextEx = btn.dataset.exercise;
-        if (nextEx === state.exercise) return;
-        if (state.mode === 'camera') {
-          // Mid-set move switches must go through Stop first (report prompt).
-          state.pendingNextExercise = nextEx;
-          if (state.repCount > 0) {
-            reportPrompt.classList.remove('hidden');
-          } else {
-            state.exercise = nextEx;
-            state.pendingNextExercise = null;
-            stopCameraToDemo();
-            resetSessionMetrics();
-            exerciseLabel.textContent = getExerciseLabel(state.exercise);
-            syncSettingsInputs();
-          }
+    const EXERCISE_ORDER = ['squat', 'jumpingJacks', 'curl'];
+
+    function switchExercise(nextEx) {
+      if (!nextEx || nextEx === state.exercise) return;
+      if (state.mode === 'camera') {
+        // Mid-set move switches must go through Stop first (report prompt).
+        state.pendingNextExercise = nextEx;
+        if (state.repCount > 0) {
+          reportPrompt.classList.remove('hidden');
         } else {
           state.exercise = nextEx;
+          state.pendingNextExercise = null;
+          stopCameraToDemo();
           resetSessionMetrics();
           exerciseLabel.textContent = getExerciseLabel(state.exercise);
           syncSettingsInputs();
         }
+      } else {
+        state.exercise = nextEx;
+        resetSessionMetrics();
+        exerciseLabel.textContent = getExerciseLabel(state.exercise);
+        syncSettingsInputs();
+      }
+    }
+
+    function cycleExercise(dir) {
+      const idx = EXERCISE_ORDER.indexOf(state.exercise);
+      const next = EXERCISE_ORDER[(idx + dir + EXERCISE_ORDER.length) % EXERCISE_ORDER.length];
+      switchExercise(next);
+    }
+
+    document.querySelectorAll('.exercise-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        unlockAudio();
+        switchExercise(btn.dataset.exercise);
       });
     });
+
+    // Swipe left/right on the stage to switch moves (left = next, right = previous).
+    let swipeStartX = null;
+    let swipeStartY = null;
+    canvasEl.addEventListener('pointerdown', (e) => {
+      swipeStartX = e.clientX;
+      swipeStartY = e.clientY;
+    });
+    canvasEl.addEventListener('pointerup', (e) => {
+      if (swipeStartX === null || state.view !== 'tracker') return;
+      const dx = e.clientX - swipeStartX;
+      const dy = e.clientY - swipeStartY;
+      swipeStartX = null;
+      swipeStartY = null;
+      if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
+      cycleExercise(dx < 0 ? 1 : -1);
+    });
+    canvasEl.addEventListener('pointercancel', () => { swipeStartX = null; swipeStartY = null; });
 
     document.querySelectorAll('.theme-btn').forEach(btn => {
       btn.addEventListener('click', () => {
