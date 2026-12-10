@@ -2,7 +2,7 @@
 
 **Coachi watches your workout through the camera and helps athletes do every rep the correct way** — like a semi personal trainer in your pocket.
 
-On-device AI form coach using MediaPipe Pose (33 pts) & Hand (21 pts) Landmarkers:
+On-device AI form coach using MediaPipe Pose (33 pts), Hand (21 pts) & Face Mesh (478 pts) Landmarkers, with Lite / Full / Heavy pose precision models:
 
 - Real-time biomechanical form cues & form-reactive skeleton coloring
 - Squat, Overhead Press, Jumping Jacks, and Finger-Tracked Wave modes
@@ -33,5 +33,5 @@ Pushing to this public repo deploys automatically once the Vercel Git integratio
 ## Tech
 
 - Single-file static web app (`index.html`) — Tailwind & Chart.js via CDN, no build step, no backend
-- MediaPipe Tasks Vision (Pose + Hand Landmarker) loaded from CDN
+- MediaPipe Tasks Vision (Pose + Hand + Face Landmarker) loaded from CDN
 - Mobile-first; front (mirror) or back camera

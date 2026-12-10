@@ -201,7 +201,7 @@
       </div>
 
       <!-- Minimal Settings Drawer -->
-      <aside id="settingsPanel" class="hidden fade-in absolute top-16 end-3.5 sm:end-5 z-30 w-68 max-w-[calc(100vw-1.75rem)] max-h-[calc(100vh-8.5rem)] overflow-y-auto no-scrollbar surface-solid rounded-2xl p-4 space-y-4 pointer-events-auto">
+      <aside id="settingsPanel" class="hidden fade-in absolute top-16 end-3.5 sm:end-5 z-30 w-72 max-w-[calc(100vw-1.75rem)] max-h-[calc(100vh-8.5rem)] overflow-y-auto no-scrollbar surface-solid rounded-2xl p-4 space-y-4 pointer-events-auto">
         <div class="flex items-center justify-between">
           <h2 class="text-xs font-semibold text-white/90" data-i18n="settingsTitle">تنظیمات</h2>
           <button id="closeSettingsBtn" type="button" class="text-white/45 hover:text-white text-base leading-none px-1" aria-label="Close">&times;</button>
@@ -217,12 +217,14 @@
           </div>
         </div>
 
-        <div class="grid grid-cols-2 gap-2 pt-2 border-t border-white/10">
+        <!-- Model Quality (Lite / Full / Heavy) & People -->
+        <div class="space-y-2.5 pt-2 border-t border-white/10">
           <div>
-            <span class="block text-[11px] text-white/45 mb-1.5" data-i18n="modelLabel">مدل</span>
-            <div class="grid grid-cols-2 gap-1 bg-white/5 p-0.5 rounded-xl">
-              <button type="button" data-model="lite" class="model-btn py-1 rounded-lg text-[11px] font-medium bg-white/15 text-white transition" data-i18n="modelLite">سریع</button>
-              <button type="button" data-model="full" class="model-btn py-1 rounded-lg text-[11px] font-medium text-white/50 hover:text-white transition" data-i18n="modelFull">دقیق</button>
+            <span class="block text-[11px] text-white/45 mb-1.5" data-i18n="modelLabel">دقت مدل</span>
+            <div class="grid grid-cols-3 gap-1 bg-white/5 p-0.5 rounded-xl">
+              <button type="button" data-model="lite" class="model-btn py-1 rounded-lg text-[11px] font-medium text-white/50 hover:text-white transition" data-i18n="modelLite">سریع</button>
+              <button type="button" data-model="full" class="model-btn py-1 rounded-lg text-[11px] font-medium bg-white/15 text-white transition" data-i18n="modelFull">دقیق</button>
+              <button type="button" data-model="heavy" class="model-btn py-1 rounded-lg text-[11px] font-medium text-white/50 hover:text-white transition" data-i18n="modelHeavy">فوق‌دقیق</button>
             </div>
           </div>
           <div>
@@ -245,6 +247,10 @@
             <label class="switch"><input id="toggleSound" type="checkbox" checked /><span class="slider-track"></span></label>
           </div>
           <div class="flex items-center justify-between">
+            <span class="text-white/80" data-i18n="optFaceMesh">مش‌بندی دقیق صورت</span>
+            <label class="switch"><input id="toggleFaceMesh" type="checkbox" checked /><span class="slider-track"></span></label>
+          </div>
+          <div class="flex items-center justify-between">
             <span class="text-white/80" data-i18n="optHands">انگشتان دست</span>
             <label class="switch"><input id="toggleHands" type="checkbox" checked /><span class="slider-track"></span></label>
           </div>
@@ -265,10 +271,6 @@
             <label class="switch"><input id="toggleSkeletonOnly" type="checkbox" /><span class="slider-track"></span></label>
           </div>
           <div class="flex items-center justify-between">
-            <span class="text-white/80" data-i18n="optFace">نقاط صورت</span>
-            <label class="switch"><input id="toggleFace" type="checkbox" /><span class="slider-track"></span></label>
-          </div>
-          <div class="flex items-center justify-between">
             <span class="text-white/80" data-i18n="optSmooth">نرم‌سازی</span>
             <label class="switch"><input id="toggleSmooth" type="checkbox" checked /><span class="slider-track"></span></label>
           </div>
@@ -285,14 +287,14 @@
           <div>
             <div class="flex justify-between text-[11px] mb-1">
               <span class="text-white/55" data-i18n="optConfidence">آستانه اطمینان</span>
-              <span id="confidenceVal" class="font-mono text-white/80" dir="ltr">45%</span>
+              <span id="confidenceVal" class="font-mono text-white/80" dir="ltr">50%</span>
             </div>
-            <input id="confidenceSlider" type="range" min="10" max="90" step="5" value="45" class="w-full h-1 bg-white/15 rounded-lg cursor-pointer" />
+            <input id="confidenceSlider" type="range" min="15" max="90" step="5" value="50" class="w-full h-1 bg-white/15 rounded-lg cursor-pointer" />
           </div>
         </div>
       </aside>
 
-      <!-- Minimal Bottom Dock (Stop Set -> Opens Report) -->
+      <!-- Minimal Bottom Dock -->
       <footer class="absolute bottom-0 left-0 right-0 z-20 p-4 pb-6 sm:pb-5 flex items-center justify-center pointer-events-none">
         <div class="surface rounded-full p-1.5 flex items-center gap-1.5 pointer-events-auto">
           <button id="flipCameraBtn" type="button" class="w-10 h-10 rounded-full hover:bg-white/10 active:scale-95 transition text-white/75 flex items-center justify-center disabled:opacity-30" aria-label="Flip Camera">
@@ -335,7 +337,6 @@
           </div>
         </div>
 
-        <!-- Score Ring + Coach Note -->
         <div class="card-minimal rounded-2xl p-5 flex items-center gap-5">
           <div class="relative w-20 h-20 shrink-0 flex items-center justify-center">
             <svg class="w-20 h-20 -rotate-90" viewBox="0 0 100 100">
@@ -356,7 +357,6 @@
           </div>
         </div>
 
-        <!-- 4 KPI Tiles: Speed/Tempo, Form Accuracy, ROM Completion, L/R Symmetry -->
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
           <div class="card-minimal rounded-2xl p-3.5 space-y-2">
             <span class="block text-[11px] text-white/45" data-i18n="kpiSpeed">سرعت و تمپو</span>
@@ -398,7 +398,6 @@
           </div>
         </div>
 
-        <!-- 4 Visualization Charts -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
           <div class="card-minimal rounded-2xl p-4">
             <h3 class="text-xs font-medium text-white/70 mb-3" data-i18n="chartAccuracyTitle">دقت و تکمیل هر تکرار (%)</h3>
@@ -436,13 +435,11 @@
       </div>
     </section>
 
-    <!-- Minimal Toast -->
     <div id="toastBanner" class="hidden fixed top-20 left-1/2 -translate-x-1/2 z-50 max-w-xs w-[88vw] surface-solid rounded-full px-4 py-2.5 text-xs text-white/90 flex items-center justify-between gap-2">
       <span id="toastMessage" class="truncate"></span>
       <button id="toastCloseBtn" type="button" class="text-white/50 hover:text-white leading-none" aria-label="Dismiss">&times;</button>
     </div>
 
-    <!-- Minimal Loading -->
     <div id="loadingOverlay" class="hidden fixed inset-0 z-50 bg-[#05070c]/88 backdrop-blur-md flex flex-col items-center justify-center p-6 text-center">
       <div class="w-7 h-7 rounded-full border-2 border-white/15 border-t-white animate-spin mb-3"></div>
       <p id="loadingTitle" class="text-xs font-medium text-white/85">در حال بارگذاری...</p>
@@ -454,10 +451,11 @@
     const MEDIAPIPE_WASM_URL = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm';
     const POSE_MODEL_URLS = {
       lite: 'https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task',
-      full: 'https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_full/float16/1/pose_landmarker_full.task'
+      full: 'https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_full/float16/1/pose_landmarker_full.task',
+      heavy: 'https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_heavy/float16/1/pose_landmarker_heavy.task'
     };
     const HAND_MODEL_URL = 'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task';
-    const FACE_MODEL_URL = 'https://storage.googleapis.com/mediapipe-models/face_detector/blaze_face_short_range/float16/1/blaze_face_short_range.tflite';
+    const FACE_LANDMARKER_URL = 'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task';
 
     const I18N = {
       fa: {
@@ -470,7 +468,7 @@
         statusDemo: 'نمایشی',
         statusReady: 'آماده',
         statusTracked: 'فعال',
-        statusFaceOnly: 'صورت نزدیک',
+        statusFaceOnly: 'نمای نزدیک',
         statusSearch: 'جستجو',
         startCamera: 'شروع دوربین',
         stopCamera: 'توقف',
@@ -480,6 +478,7 @@
         poseWave: 'سلام',
         postureLevel: 'تراز',
         cueReady: 'در کادر بایست و شروع کن',
+        cueStepBackFullBody: 'عقب‌تر برو تا کل بدن در کادر دیده شود',
         cueFaceStepBack: 'صورت دیده شد — گوشی را بگذار و عقب برو',
         cueShoulders: 'شانه‌ها را تراز نگه دار',
         cueSquatDown: 'با کنترل پایین برو',
@@ -499,18 +498,19 @@
         themeNeon: 'نئون',
         themeAnatomical: 'آناتومیک',
         themeThermal: 'حرارتی',
-        modelLabel: 'مدل',
+        modelLabel: 'دقت مدل',
         modelLite: 'سریع',
         modelFull: 'دقیق',
+        modelHeavy: 'فوق‌دقیق',
         peopleLabel: 'افراد',
         optCoachColor: 'رنگ هوشمند فرم',
         optSound: 'صدای تکرار مربی',
+        optFaceMesh: 'مش‌بندی دقیق صورت',
         optHands: 'انگشتان دست',
         optAngles: 'زاویه مفاصل',
         optMetrics: 'شمارنده حرکت',
         optMirror: 'آینه‌ای',
         optSkeletonOnly: 'فقط اسکلت',
-        optFace: 'نقاط صورت',
         optSmooth: 'نرم‌سازی',
         optThickness: 'ضخامت',
         optConfidence: 'آستانه اطمینان',
@@ -546,7 +546,7 @@
         btnNewSession: 'ست جدید',
         btnNextMove: 'ادامه با حرکت جدید',
         btnBackHome: 'صفحه اصلی',
-        loadingModel: 'در حال بارگذاری مدل...',
+        loadingModel: 'در حال بارگذاری مدل‌های دقیق...',
         loadingCam: 'فعال‌سازی دوربین...',
         errNoMedia: 'دوربین روی لینک HTTPS فعال می‌شود.',
         errModelFail: 'خطا در بارگذاری مدل.',
@@ -576,6 +576,7 @@
         poseWave: 'Wave',
         postureLevel: 'Level',
         cueReady: 'Step in frame to begin',
+        cueStepBackFullBody: 'Step back so your full body is in frame',
         cueFaceStepBack: 'Face detected — prop phone & step back',
         cueShoulders: 'Keep shoulders level',
         cueSquatDown: 'Control the descent',
@@ -595,18 +596,19 @@
         themeNeon: 'Neon',
         themeAnatomical: 'Anatomical',
         themeThermal: 'Thermal',
-        modelLabel: 'Model',
+        modelLabel: 'Model Precision',
         modelLite: 'Lite',
         modelFull: 'Full',
+        modelHeavy: 'Heavy',
         peopleLabel: 'Bodies',
         optCoachColor: 'Form-Reactive Color',
         optSound: 'Coach Rep Chime',
+        optFaceMesh: '478-pt Face Mesh',
         optHands: 'Finger Tracking',
         optAngles: 'Joint Angles',
         optMetrics: 'Rep Counter',
         optMirror: 'Mirror Camera',
         optSkeletonOnly: 'Skeleton Only',
-        optFace: 'Face Points',
         optSmooth: 'Smoothing',
         optThickness: 'Line Width',
         optConfidence: 'Min Confidence',
@@ -642,7 +644,7 @@
         btnNewSession: 'New Set',
         btnNextMove: 'Start Next Move',
         btnBackHome: 'Home',
-        loadingModel: 'Loading models...',
+        loadingModel: 'Loading precision models...',
         loadingCam: 'Starting camera...',
         errNoMedia: 'Camera requires HTTPS.',
         errModelFail: 'Could not load AI models.',
@@ -699,12 +701,12 @@
 
     const toggleCoachColor = document.getElementById('toggleCoachColor');
     const toggleSound = document.getElementById('toggleSound');
+    const toggleFaceMesh = document.getElementById('toggleFaceMesh');
     const toggleHands = document.getElementById('toggleHands');
     const toggleAngles = document.getElementById('toggleAngles');
     const toggleMetrics = document.getElementById('toggleMetrics');
     const toggleMirror = document.getElementById('toggleMirror');
     const toggleSkeletonOnly = document.getElementById('toggleSkeletonOnly');
-    const toggleFace = document.getElementById('toggleFace');
     const toggleSmooth = document.getElementById('toggleSmooth');
     const thicknessSlider = document.getElementById('thicknessSlider');
     const thicknessVal = document.getElementById('thicknessVal');
@@ -742,26 +744,26 @@
 
     function loadPrefs() {
       try {
-        const raw = localStorage.getItem('coachi_prefs_v2');
+        const raw = localStorage.getItem('coachi_prefs_v3');
         return raw ? JSON.parse(raw) : {};
       } catch (e) { return {}; }
     }
 
     function savePrefs() {
       try {
-        localStorage.setItem('coachi_prefs_v2', JSON.stringify({
+        localStorage.setItem('coachi_prefs_v3', JSON.stringify({
           lang: state.lang,
           theme: state.theme,
           modelQuality: state.modelQuality,
           numPoses: state.numPoses,
           coachColor: state.coachColor,
           soundCue: state.soundCue,
+          showFaceMesh: state.showFaceMesh,
           showHands: state.showHands,
           showAngles: state.showAngles,
           showMetrics: state.showMetrics,
           mirrorFront: state.mirrorFront,
           skeletonOnly: state.skeletonOnly,
-          showFace: state.showFace,
           smooth: state.smooth,
           boneThickness: state.boneThickness,
           minConfidence: state.minConfidence
@@ -779,36 +781,40 @@
       pendingNextExercise: null,
       facingMode: 'user',
       theme: saved.theme || 'minimal',
-      modelQuality: saved.modelQuality === 'full' ? 'full' : 'lite',
+      // Default to FULL model for noticeably better accuracy
+      modelQuality: ['lite', 'full', 'heavy'].includes(saved.modelQuality) ? saved.modelQuality : 'full',
       numPoses: [1, 2, 3].includes(saved.numPoses) ? saved.numPoses : 1,
       coachColor: saved.coachColor !== undefined ? saved.coachColor : true,
       soundCue: saved.soundCue !== undefined ? saved.soundCue : true,
+      showFaceMesh: saved.showFaceMesh !== undefined ? saved.showFaceMesh : true,
       showHands: saved.showHands !== undefined ? saved.showHands : true,
       showAngles: saved.showAngles !== undefined ? saved.showAngles : true,
       showMetrics: saved.showMetrics !== undefined ? saved.showMetrics : true,
       mirrorFront: saved.mirrorFront !== undefined ? saved.mirrorFront : true,
       skeletonOnly: saved.skeletonOnly !== undefined ? saved.skeletonOnly : false,
-      showFace: saved.showFace !== undefined ? saved.showFace : false,
       smooth: saved.smooth !== undefined ? saved.smooth : true,
       boneThickness: saved.boneThickness || 3,
-      minConfidence: saved.minConfidence || 0.45,
+      minConfidence: saved.minConfidence || 0.50,
       cameraActive: false,
       stream: null,
       poseLandmarker: null,
       handLandmarker: null,
-      faceDetector: null,
+      faceLandmarker: null,
+      faceOvalConns: null,
+      faceEyeConns: null,
+      faceEyebrowConns: null,
+      faceLipConns: null,
       loadedModelKey: null,
       modelLoading: false,
       lastVideoTime: -1,
       smoothedPoses: [],
       latestHands: [],
-      latestFaceBoxes: [],
+      latestFaceLandmarks: [],
       statusKey: 'statusDemo',
       statusDotClass: 'bg-emerald-400',
       formState: 'neutral',
       cueKey: 'cueReady',
       audioCtx: null,
-      // Rich biomechanical session state
       sessionStartMs: performance.now(),
       repCount: 0,
       repStage: 'down',
@@ -827,8 +833,8 @@
       wavePeakRight: null,
       waveLastSwingMs: 0,
       waveSwings: 0,
-      repLogs: [], // { index, durationSec, eccentricSec, concentricSec, speedRpm, accuracyPct, completionPct, symmetryPct, peakAngle }
-      angleTimeline: [], // { tSec, angle }
+      repLogs: [],
+      angleTimeline: [],
       postureSamples: [],
       lastSampleMs: 0,
       lastAngleSampleMs: 0,
@@ -843,7 +849,6 @@
       return (I18N[state.lang] && I18N[state.lang][key]) || I18N.en[key] || key;
     }
 
-    // Unlock Web Audio API on first user gesture so rep sounds always play on mobile
     function unlockAudio() {
       try {
         if (!state.audioCtx) {
@@ -851,13 +856,10 @@
           if (!AC) return;
           state.audioCtx = new AC();
         }
-        if (state.audioCtx.state === 'suspended') {
-          state.audioCtx.resume();
-        }
+        if (state.audioCtx.state === 'suspended') state.audioCtx.resume();
       } catch (e) {}
     }
 
-    // Crisp Web Audio coach chime on each completed rep
     function playRepSound(isClean = true) {
       if (!state.soundCue || state.view !== 'tracker') return;
       try {
@@ -868,7 +870,7 @@
         const osc1 = state.audioCtx.createOscillator();
         const gain1 = state.audioCtx.createGain();
         osc1.type = 'triangle';
-        osc1.frequency.setValueAtTime(isClean ? 587.33 : 440, now); // D5 or A4
+        osc1.frequency.setValueAtTime(isClean ? 587.33 : 440, now);
         gain1.gain.setValueAtTime(0.001, now);
         gain1.gain.exponentialRampToValueAtTime(0.14, now + 0.015);
         gain1.gain.exponentialRampToValueAtTime(0.0001, now + 0.14);
@@ -881,7 +883,7 @@
           const osc2 = state.audioCtx.createOscillator();
           const gain2 = state.audioCtx.createGain();
           osc2.type = 'triangle';
-          osc2.frequency.setValueAtTime(880, now + 0.075); // A5
+          osc2.frequency.setValueAtTime(880, now + 0.075);
           gain2.gain.setValueAtTime(0.001, now + 0.075);
           gain2.gain.exponentialRampToValueAtTime(0.14, now + 0.09);
           gain2.gain.exponentialRampToValueAtTime(0.0001, now + 0.25);
@@ -914,31 +916,32 @@
       [13, 17], [0, 17], [17, 18], [18, 19], [19, 20]
     ];
 
-    const FACE_CONNECTIONS = [
-      { a: 0, b: 1, part: 'face' }, { a: 1, b: 2, part: 'face' }, { a: 2, b: 3, part: 'face' },
-      { a: 3, b: 7, part: 'face' }, { a: 0, b: 4, part: 'face' }, { a: 4, b: 5, part: 'face' },
+    // Fallback subtle face contour connections if FaceLandmarker is disabled
+    const POSE_HEAD_CONNECTIONS = [
+      { a: 7, b: 3, part: 'face' }, { a: 3, b: 2, part: 'face' }, { a: 2, b: 1, part: 'face' },
+      { a: 1, b: 0, part: 'face' }, { a: 0, b: 4, part: 'face' }, { a: 4, b: 5, part: 'face' },
       { a: 5, b: 6, part: 'face' }, { a: 6, b: 8, part: 'face' }, { a: 9, b: 10, part: 'face' }
     ];
 
     const THEMES = {
       minimal: {
         torso: 'rgba(255,255,255,0.9)', leftArm: 'rgba(255,255,255,0.85)', rightArm: 'rgba(255,255,255,0.85)',
-        leftLeg: 'rgba(255,255,255,0.78)', rightLeg: 'rgba(255,255,255,0.78)', face: 'rgba(255,255,255,0.65)',
+        leftLeg: 'rgba(255,255,255,0.78)', rightLeg: 'rgba(255,255,255,0.78)', face: 'rgba(255,255,255,0.45)',
         hand: '#34d399', jointFill: '#ffffff', jointRing: '#05070c', glow: false
       },
       neon: {
         torso: '#22d3ee', leftArm: '#34d399', rightArm: '#a78bfa',
-        leftLeg: '#38bdf8', rightLeg: '#f472b6', face: '#67e8f9',
+        leftLeg: '#38bdf8', rightLeg: '#f472b6', face: 'rgba(103,232,249,0.65)',
         hand: '#fbbf24', jointFill: '#ffffff', jointRing: '#22d3ee', glow: true
       },
       anatomical: {
         torso: '#e2e8f0', leftArm: '#cbd5e1', rightArm: '#cbd5e1',
-        leftLeg: '#94a3b8', rightLeg: '#94a3b8', face: '#e2e8f0',
+        leftLeg: '#94a3b8', rightLeg: '#94a3b8', face: 'rgba(226,232,240,0.6)',
         hand: '#38bdf8', jointFill: '#f8fafc', jointRing: '#38bdf8', glow: false
       },
       thermal: {
         torso: '#facc15', leftArm: '#fb923c', rightArm: '#f97316',
-        leftLeg: '#f43f5e', rightLeg: '#e11d48', face: '#fde047',
+        leftLeg: '#f43f5e', rightLeg: '#e11d48', face: 'rgba(253,224,71,0.65)',
         hand: '#fef08a', jointFill: '#fef08a', jointRing: '#ef4444', glow: true
       }
     };
@@ -1048,12 +1051,12 @@
     function syncSettingsInputs() {
       toggleCoachColor.checked = state.coachColor;
       toggleSound.checked = state.soundCue;
+      toggleFaceMesh.checked = state.showFaceMesh;
       toggleHands.checked = state.showHands;
       toggleAngles.checked = state.showAngles;
       toggleMetrics.checked = state.showMetrics;
       toggleMirror.checked = state.mirrorFront;
       toggleSkeletonOnly.checked = state.skeletonOnly;
-      toggleFace.checked = state.showFace;
       toggleSmooth.checked = state.smooth;
       thicknessSlider.value = String(state.boneThickness);
       thicknessVal.textContent = `${state.boneThickness} px`;
@@ -1129,16 +1132,16 @@
           state.poseLandmarker = null;
         }
         const visionModule = await import(MEDIAPIPE_BUNDLE_URL);
-        const { FilesetResolver, PoseLandmarker, HandLandmarker, FaceDetector } = visionModule;
+        const { FilesetResolver, PoseLandmarker, HandLandmarker, FaceLandmarker } = visionModule;
         const vision = await FilesetResolver.forVisionTasks(MEDIAPIPE_WASM_URL);
-        const poseUrl = POSE_MODEL_URLS[state.modelQuality] || POSE_MODEL_URLS.lite;
+        const poseUrl = POSE_MODEL_URLS[state.modelQuality] || POSE_MODEL_URLS.full;
 
         const poseOpts = {
           runningMode: 'VIDEO',
           numPoses: state.numPoses,
-          minPoseDetectionConfidence: 0.45,
-          minPosePresenceConfidence: 0.45,
-          minTrackingConfidence: 0.45
+          minPoseDetectionConfidence: 0.5,
+          minPosePresenceConfidence: 0.5,
+          minTrackingConfidence: 0.5
         };
 
         try {
@@ -1176,22 +1179,38 @@
           }
         }
 
-        // Ultra-lightweight FaceDetector (0.23 MB) for close-up phone-in-hand framing
-        if (!state.faceDetector) {
+        // 478-point FaceLandmarker (3.6 MB) — crisp geometric face contour instead of cartoon circle
+        if (!state.faceLandmarker) {
+          state.faceOvalConns = FaceLandmarker.FACE_LANDMARKS_FACE_OVAL || [];
+          state.faceEyeConns = [
+            ...(FaceLandmarker.FACE_LANDMARKS_LEFT_EYE || []),
+            ...(FaceLandmarker.FACE_LANDMARKS_RIGHT_EYE || [])
+          ];
+          state.faceEyebrowConns = [
+            ...(FaceLandmarker.FACE_LANDMARKS_LEFT_EYEBROW || []),
+            ...(FaceLandmarker.FACE_LANDMARKS_RIGHT_EYEBROW || [])
+          ];
+          state.faceLipConns = FaceLandmarker.FACE_LANDMARKS_LIPS || [];
+
+          const faceOpts = {
+            runningMode: 'VIDEO',
+            numFaces: 1,
+            minFaceDetectionConfidence: 0.5,
+            minFacePresenceConfidence: 0.5,
+            minTrackingConfidence: 0.5
+          };
           try {
-            state.faceDetector = await FaceDetector.createFromOptions(vision, {
-              runningMode: 'VIDEO',
-              minDetectionConfidence: 0.5,
-              baseOptions: { modelAssetPath: FACE_MODEL_URL, delegate: 'GPU' }
+            state.faceLandmarker = await FaceLandmarker.createFromOptions(vision, {
+              ...faceOpts,
+              baseOptions: { modelAssetPath: FACE_LANDMARKER_URL, delegate: 'GPU' }
             });
           } catch (e) {
             try {
-              state.faceDetector = await FaceDetector.createFromOptions(vision, {
-                runningMode: 'VIDEO',
-                minDetectionConfidence: 0.5,
-                baseOptions: { modelAssetPath: FACE_MODEL_URL, delegate: 'CPU' }
+              state.faceLandmarker = await FaceLandmarker.createFromOptions(vision, {
+                ...faceOpts,
+                baseOptions: { modelAssetPath: FACE_LANDMARKER_URL, delegate: 'CPU' }
               });
-            } catch (e2) { state.faceDetector = null; }
+            } catch (e2) { state.faceLandmarker = null; }
           }
         }
 
@@ -1238,7 +1257,7 @@
         state.lastVideoTime = -1;
         state.smoothedPoses = [];
         state.latestHands = [];
-        state.latestFaceBoxes = [];
+        state.latestFaceLandmarks = [];
         resetSessionMetrics();
         updateControlsUI();
         setStatus('statusReady', 'bg-emerald-400');
@@ -1269,7 +1288,7 @@
       state.mode = 'demo';
       state.smoothedPoses = [];
       state.latestHands = [];
-      state.latestFaceBoxes = [];
+      state.latestFaceLandmarks = [];
       updateControlsUI();
       setStatus('statusDemo', 'bg-emerald-400');
     }
@@ -1293,6 +1312,13 @@
         }
       }
       return state.smoothedPoses;
+    }
+
+    // Check if landmark is genuinely inside the camera frame & visible (prevents hallucinated desk squats!)
+    function isInFrame(lm, minVis) {
+      if (!lm) return false;
+      const v = lm.visibility ?? 1;
+      return v >= minVis && lm.x >= 0.02 && lm.x <= 0.98 && lm.y >= 0.02 && lm.y <= 0.96;
     }
 
     function buildDemoHand(wristX, wristY, angleRad, scale = 0.05) {
@@ -1492,7 +1518,6 @@
       if (state.angleTimeline.length > 120) state.angleTimeline.shift();
     }
 
-    // Semi-Trainer Biomechanical Engine
     function updateCoachAnalytics(lm, hands, now) {
       if (state.view !== 'tracker' || !lm || lm.length < 29) return;
       const minVis = state.minConfidence;
@@ -1500,7 +1525,7 @@
       let framePostureAcc = 92;
       let shouldersTilted = false;
       const lSh = lm[11], rSh = lm[12];
-      if ((lSh.visibility ?? 1) >= minVis && (rSh.visibility ?? 1) >= minVis) {
+      if (isInFrame(lSh, minVis) && isInFrame(rSh, minVis)) {
         const tiltDeg = Math.round(Math.abs(Math.atan2(rSh.y - lSh.y, rSh.x - lSh.x) * (180 / Math.PI)));
         const normTilt = tiltDeg > 90 ? 180 - tiltDeg : tiltDeg;
         framePostureAcc = Math.max(58, Math.min(100, Math.round(100 - normTilt * 2.4)));
@@ -1531,125 +1556,138 @@
       if (state.exercise === 'squat') {
         const lHip = lm[23], lKnee = lm[25], lAnk = lm[27];
         const rHip = lm[24], rKnee = lm[26], rAnk = lm[28];
-        const lOk = (lHip.visibility ?? 1) >= minVis && (lKnee.visibility ?? 1) >= minVis && (lAnk.visibility ?? 1) >= minVis;
-        const rOk = (rHip.visibility ?? 1) >= minVis && (rKnee.visibility ?? 1) >= minVis && (rAnk.visibility ?? 1) >= minVis;
+        const lOk = isInFrame(lHip, minVis) && isInFrame(lKnee, minVis) && isInFrame(lAnk, minVis);
+        const rOk = isInFrame(rHip, minVis) && isInFrame(rKnee, minVis) && isInFrame(rAnk, minVis);
 
-        if (lOk || rOk) {
-          const degL = lOk ? computeAngleDeg(lHip, lKnee, lAnk) : null;
-          const degR = rOk ? computeAngleDeg(rHip, rKnee, rAnk) : null;
-          const kneeDeg = degL !== null && degR !== null ? Math.round((degL + degR) / 2) : (degL ?? degR);
+        // Guard: if knees/ankles aren't genuinely in frame (e.g., sitting close at desk), prompt to step back!
+        if (!lOk && !rOk) {
+          setCoachCue('cueStepBackFullBody', 'warn');
+          liveRomBar.style.width = '0%';
+          return;
+        }
 
-          if (kneeDeg !== null) {
-            pushAngleSample(now, kneeDeg);
-            if (state.currentPeakAngle === null || kneeDeg < state.currentPeakAngle) {
-              state.currentPeakAngle = kneeDeg;
-            }
-            const sym = (degL !== null && degR !== null) ? Math.max(55, 100 - Math.abs(degL - degR) * 1.4) : 92;
-            state.currentSymSum += sym;
-            state.currentSymSamples += 1;
+        const degL = lOk ? computeAngleDeg(lHip, lKnee, lAnk) : null;
+        const degR = rOk ? computeAngleDeg(rHip, rKnee, rAnk) : null;
+        const kneeDeg = degL !== null && degR !== null ? Math.round((degL + degR) / 2) : (degL ?? degR);
 
-            const depthPct = Math.max(0, Math.min(100, ((170 - kneeDeg) / 72) * 100));
-            liveRomBar.style.width = `${Math.round(depthPct)}%`;
-            if (depthPct > state.currentPeakRom) state.currentPeakRom = depthPct;
+        if (kneeDeg !== null) {
+          pushAngleSample(now, kneeDeg);
+          if (state.currentPeakAngle === null || kneeDeg < state.currentPeakAngle) {
+            state.currentPeakAngle = kneeDeg;
+          }
+          const sym = (degL !== null && degR !== null) ? Math.max(55, 100 - Math.abs(degL - degR) * 1.4) : 92;
+          state.currentSymSum += sym;
+          state.currentSymSamples += 1;
 
-            if (shouldersTilted) setCoachCue('cueShoulders', 'warn');
-            else if (kneeDeg <= 110) setCoachCue('cueSquatGood', 'good');
-            else if (kneeDeg < 145) setCoachCue('cueSquatDeeper', 'warn');
-            else setCoachCue('cueSquatDown', 'neutral');
+          const depthPct = Math.max(0, Math.min(100, ((170 - kneeDeg) / 72) * 100));
+          liveRomBar.style.width = `${Math.round(depthPct)}%`;
+          if (depthPct > state.currentPeakRom) state.currentPeakRom = depthPct;
 
-            if (kneeDeg < 135 && state.repStage === 'down') {
-              state.repStage = 'up';
-              state.eccentricSec = Math.max(0.25, (now - state.repStartMs) / 1000);
-              state.phaseSwitchMs = now;
-            } else if (kneeDeg > 158 && state.repStage === 'up') {
-              state.repStage = 'down';
-              const avgSym = state.currentSymSamples > 0 ? state.currentSymSum / state.currentSymSamples : 92;
-              const formAcc = Math.max(60, Math.min(100, avgAcc * 0.55 + avgSym * 0.45));
-              recordRep(now, Math.max(68, state.currentPeakRom), formAcc, avgSym, state.currentPeakAngle);
-            }
+          if (shouldersTilted) setCoachCue('cueShoulders', 'warn');
+          else if (kneeDeg <= 110) setCoachCue('cueSquatGood', 'good');
+          else if (kneeDeg < 145) setCoachCue('cueSquatDeeper', 'warn');
+          else setCoachCue('cueSquatDown', 'neutral');
+
+          if (kneeDeg < 135 && state.repStage === 'down') {
+            state.repStage = 'up';
+            state.eccentricSec = Math.max(0.25, (now - state.repStartMs) / 1000);
+            state.phaseSwitchMs = now;
+          } else if (kneeDeg > 158 && state.repStage === 'up') {
+            state.repStage = 'down';
+            const avgSym = state.currentSymSamples > 0 ? state.currentSymSum / state.currentSymSamples : 92;
+            const formAcc = Math.max(60, Math.min(100, avgAcc * 0.55 + avgSym * 0.45));
+            recordRep(now, Math.max(68, state.currentPeakRom), formAcc, avgSym, state.currentPeakAngle);
           }
         }
       } else if (state.exercise === 'press') {
         const lElb = lm[13], lWr = lm[15], rElb = lm[14], rWr = lm[16];
-        const lOk = (lElb.visibility ?? 1) >= minVis && (lWr.visibility ?? 1) >= minVis;
-        const rOk = (rElb.visibility ?? 1) >= minVis && (rWr.visibility ?? 1) >= minVis;
+        const lOk = isInFrame(lSh, minVis) && isInFrame(lElb, minVis) && isInFrame(lWr, minVis);
+        const rOk = isInFrame(rSh, minVis) && isInFrame(rElb, minVis) && isInFrame(rWr, minVis);
 
-        if (lOk && rOk) {
-          const degL = computeAngleDeg(lSh, lElb, lWr);
-          const degR = computeAngleDeg(rSh, rElb, rWr);
-          const avgElbDeg = (degL !== null && degR !== null) ? Math.round((degL + degR) / 2) : 90;
-          pushAngleSample(now, avgElbDeg);
-          if (state.currentPeakAngle === null || avgElbDeg > state.currentPeakAngle) {
-            state.currentPeakAngle = avgElbDeg;
-          }
+        if (!lOk || !rOk) {
+          setCoachCue('cueStepBackFullBody', 'warn');
+          liveRomBar.style.width = '0%';
+          return;
+        }
 
-          const elbowTilt = Math.abs(lElb.y - rElb.y);
-          const sym = Math.max(55, 100 - Math.abs((degL ?? 0) - (degR ?? 0)) * 1.2 - elbowTilt * 150);
-          state.currentSymSum += sym;
-          state.currentSymSamples += 1;
+        const degL = computeAngleDeg(lSh, lElb, lWr);
+        const degR = computeAngleDeg(rSh, rElb, rWr);
+        const avgElbDeg = (degL !== null && degR !== null) ? Math.round((degL + degR) / 2) : 90;
+        pushAngleSample(now, avgElbDeg);
+        if (state.currentPeakAngle === null || avgElbDeg > state.currentPeakAngle) {
+          state.currentPeakAngle = avgElbDeg;
+        }
 
-          const avgShY = (lSh.y + rSh.y) * 0.5;
-          const avgWrY = (lWr.y + rWr.y) * 0.5;
-          const overheadLift = avgShY - avgWrY;
-          const romPct = Math.max(0, Math.min(100, ((overheadLift - 0.06) / 0.21) * 100));
-          liveRomBar.style.width = `${Math.round(romPct)}%`;
-          if (romPct > state.currentPeakRom) state.currentPeakRom = romPct;
+        const elbowTilt = Math.abs(lElb.y - rElb.y);
+        const sym = Math.max(55, 100 - Math.abs((degL ?? 0) - (degR ?? 0)) * 1.2 - elbowTilt * 150);
+        state.currentSymSum += sym;
+        state.currentSymSamples += 1;
 
-          if (shouldersTilted) setCoachCue('cueShoulders', 'warn');
-          else if (elbowTilt > 0.055) setCoachCue('cuePressLevel', 'warn');
-          else if (avgElbDeg >= 152 && overheadLift > 0.2) setCoachCue('cuePressGood', 'good');
-          else setCoachCue('cuePressPush', 'neutral');
+        const avgShY = (lSh.y + rSh.y) * 0.5;
+        const avgWrY = (lWr.y + rWr.y) * 0.5;
+        const overheadLift = avgShY - avgWrY;
+        const romPct = Math.max(0, Math.min(100, ((overheadLift - 0.06) / 0.21) * 100));
+        liveRomBar.style.width = `${Math.round(romPct)}%`;
+        if (romPct > state.currentPeakRom) state.currentPeakRom = romPct;
 
-          if (avgElbDeg >= 148 && overheadLift > 0.18 && state.repStage === 'down') {
-            state.repStage = 'up';
-            state.eccentricSec = Math.max(0.25, (now - state.repStartMs) / 1000);
-            state.phaseSwitchMs = now;
-          } else if (avgElbDeg <= 112 && overheadLift < 0.15 && state.repStage === 'up') {
-            state.repStage = 'down';
-            const avgSym = state.currentSymSamples > 0 ? state.currentSymSum / state.currentSymSamples : 90;
-            const formAcc = Math.max(60, Math.min(100, avgAcc * 0.5 + avgSym * 0.5));
-            recordRep(now, Math.max(70, state.currentPeakRom), formAcc, avgSym, state.currentPeakAngle);
-          }
+        if (shouldersTilted) setCoachCue('cueShoulders', 'warn');
+        else if (elbowTilt > 0.055) setCoachCue('cuePressLevel', 'warn');
+        else if (avgElbDeg >= 152 && overheadLift > 0.2) setCoachCue('cuePressGood', 'good');
+        else setCoachCue('cuePressPush', 'neutral');
+
+        if (avgElbDeg >= 148 && overheadLift > 0.18 && state.repStage === 'down') {
+          state.repStage = 'up';
+          state.eccentricSec = Math.max(0.25, (now - state.repStartMs) / 1000);
+          state.phaseSwitchMs = now;
+        } else if (avgElbDeg <= 112 && overheadLift < 0.15 && state.repStage === 'up') {
+          state.repStage = 'down';
+          const avgSym = state.currentSymSamples > 0 ? state.currentSymSum / state.currentSymSamples : 90;
+          const formAcc = Math.max(60, Math.min(100, avgAcc * 0.5 + avgSym * 0.5));
+          recordRep(now, Math.max(70, state.currentPeakRom), formAcc, avgSym, state.currentPeakAngle);
         }
       } else if (state.exercise === 'jumpingJacks') {
         const lWr = lm[15], rWr = lm[16], lHip = lm[23], rHip = lm[24];
-        if ((lWr.visibility ?? 1) >= minVis && (rWr.visibility ?? 1) >= minVis) {
-          const degL = computeAngleDeg(lHip, lSh, lm[13]);
-          const degR = computeAngleDeg(rHip, rSh, lm[14]);
-          const shAngle = (degL !== null && degR !== null) ? Math.round((degL + degR) / 2) : null;
-          pushAngleSample(now, shAngle);
-          if (shAngle !== null && (state.currentPeakAngle === null || shAngle > state.currentPeakAngle)) {
-            state.currentPeakAngle = shAngle;
-          }
+        if (!isInFrame(lWr, minVis) || !isInFrame(rWr, minVis) || !isInFrame(lHip, minVis)) {
+          setCoachCue('cueStepBackFullBody', 'warn');
+          liveRomBar.style.width = '0%';
+          return;
+        }
 
-          const sym = Math.max(55, 100 - Math.abs(lWr.y - rWr.y) * 180);
-          state.currentSymSum += sym;
-          state.currentSymSamples += 1;
+        const degL = computeAngleDeg(lHip, lSh, lm[13]);
+        const degR = computeAngleDeg(rHip, rSh, lm[14]);
+        const shAngle = (degL !== null && degR !== null) ? Math.round((degL + degR) / 2) : null;
+        pushAngleSample(now, shAngle);
+        if (shAngle !== null && (state.currentPeakAngle === null || shAngle > state.currentPeakAngle)) {
+          state.currentPeakAngle = shAngle;
+        }
 
-          const avgShY = (lSh.y + rSh.y) * 0.5;
-          const avgWrY = (lWr.y + rWr.y) * 0.5;
-          const lift = avgShY - avgWrY;
-          const romPct = Math.max(0, Math.min(100, ((lift + 0.05) / 0.24) * 100));
-          liveRomBar.style.width = `${Math.round(romPct)}%`;
-          if (romPct > state.currentPeakRom) state.currentPeakRom = romPct;
+        const sym = Math.max(55, 100 - Math.abs(lWr.y - rWr.y) * 180);
+        state.currentSymSum += sym;
+        state.currentSymSamples += 1;
 
-          if (shouldersTilted) setCoachCue('cueShoulders', 'warn');
-          else if (romPct >= 82) setCoachCue('cueJacksGood', 'good');
-          else setCoachCue('cueJacksUp', 'neutral');
+        const avgShY = (lSh.y + rSh.y) * 0.5;
+        const avgWrY = (lWr.y + rWr.y) * 0.5;
+        const lift = avgShY - avgWrY;
+        const romPct = Math.max(0, Math.min(100, ((lift + 0.05) / 0.24) * 100));
+        liveRomBar.style.width = `${Math.round(romPct)}%`;
+        if (romPct > state.currentPeakRom) state.currentPeakRom = romPct;
 
-          const handsUp = lWr.y < lSh.y - 0.05 && rWr.y < rSh.y - 0.05;
-          const handsDown = lWr.y > lSh.y + 0.07 && rWr.y > rSh.y + 0.07;
+        if (shouldersTilted) setCoachCue('cueShoulders', 'warn');
+        else if (romPct >= 82) setCoachCue('cueJacksGood', 'good');
+        else setCoachCue('cueJacksUp', 'neutral');
 
-          if (handsUp && state.repStage === 'down') {
-            state.repStage = 'up';
-            state.eccentricSec = Math.max(0.25, (now - state.repStartMs) / 1000);
-            state.phaseSwitchMs = now;
-          } else if (handsDown && state.repStage === 'up') {
-            state.repStage = 'down';
-            const avgSym = state.currentSymSamples > 0 ? state.currentSymSum / state.currentSymSamples : 92;
-            const formAcc = Math.max(60, Math.min(100, avgAcc * 0.5 + avgSym * 0.5));
-            recordRep(now, Math.max(72, state.currentPeakRom), formAcc, avgSym, state.currentPeakAngle);
-          }
+        const handsUp = lWr.y < lSh.y - 0.05 && rWr.y < rSh.y - 0.05;
+        const handsDown = lWr.y > lSh.y + 0.07 && rWr.y > rSh.y + 0.07;
+
+        if (handsUp && state.repStage === 'down') {
+          state.repStage = 'up';
+          state.eccentricSec = Math.max(0.25, (now - state.repStartMs) / 1000);
+          state.phaseSwitchMs = now;
+        } else if (handsDown && state.repStage === 'up') {
+          state.repStage = 'down';
+          const avgSym = state.currentSymSamples > 0 ? state.currentSymSum / state.currentSymSamples : 92;
+          const formAcc = Math.max(60, Math.min(100, avgAcc * 0.5 + avgSym * 0.5));
+          recordRep(now, Math.max(72, state.currentPeakRom), formAcc, avgSym, state.currentPeakAngle);
         }
       } else if (state.exercise === 'wave') {
         let trackX = null;
@@ -1666,8 +1704,8 @@
           }
         } else {
           const lWr = lm[15], rWr = lm[16];
-          if ((rWr.visibility ?? 1) >= minVis && rWr.y < rSh.y + 0.04) trackX = rWr.x;
-          else if ((lWr.visibility ?? 1) >= minVis && lWr.y < lSh.y + 0.04) trackX = lWr.x;
+          if (isInFrame(rWr, minVis) && rWr.y < rSh.y + 0.04) trackX = rWr.x;
+          else if (isInFrame(lWr, minVis) && lWr.y < lSh.y + 0.04) trackX = lWr.x;
         }
 
         const elbDeg = computeAngleDeg(rSh, lm[14], lm[16]);
@@ -1722,25 +1760,34 @@
       ctx.fillRect(0, 0, w, h);
     }
 
-    // Draw close-up face detection box when user is holding phone close to face
-    function drawFaceDetections(detections, mapRawPoint) {
-      if (!detections || detections.length === 0) return;
-      ctx.save();
-      ctx.strokeStyle = 'rgba(52, 211, 153, 0.75)';
-      ctx.lineWidth = 1.6;
-      for (const det of detections) {
-        const bb = det.boundingBox;
-        if (!bb) continue;
-        const p1 = mapRawPoint(bb.originX, bb.originY);
-        const p2 = mapRawPoint(bb.originX + bb.width, bb.originY + bb.height);
-        const x = Math.min(p1.x, p2.x);
-        const y = Math.min(p1.y, p2.y);
-        const w = Math.abs(p2.x - p1.x);
-        const h = Math.abs(p2.y - p1.y);
+    // Crisp 478-point FaceLandmarker contour rendering (jawline/oval, brows, eyes, lips)
+    function drawFaceMesh(faceLandmarks, mapPoint) {
+      if (!state.showFaceMesh || !faceLandmarks || faceLandmarks.length < 468) return;
+      const theme = THEMES[state.theme] || THEMES.minimal;
+      const mapped = faceLandmarks.map(p => mapPoint(p.x, p.y));
+
+      const drawConns = (conns, color, width) => {
+        if (!conns || conns.length === 0) return;
+        ctx.strokeStyle = color;
+        ctx.lineWidth = width;
         ctx.beginPath();
-        ctx.roundRect(x, y, w, h, 14);
+        for (const c of conns) {
+          const pA = mapped[c.start];
+          const pB = mapped[c.end];
+          if (!pA || !pB) continue;
+          ctx.moveTo(pA.x, pA.y);
+          ctx.lineTo(pB.x, pB.y);
+        }
         ctx.stroke();
-      }
+      };
+
+      ctx.save();
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      drawConns(state.faceOvalConns, 'rgba(255, 255, 255, 0.36)', 1.2);
+      drawConns(state.faceEyebrowConns, 'rgba(34, 211, 238, 0.65)', 1.2);
+      drawConns(state.faceEyeConns, theme.hand || '#34d399', 1.2);
+      drawConns(state.faceLipConns, 'rgba(255, 255, 255, 0.5)', 1.1);
       ctx.restore();
     }
 
@@ -1775,7 +1822,7 @@
       ctx.restore();
     }
 
-    function drawSkeleton(landmarks, mapPoint) {
+    function drawSkeleton(landmarks, mapPoint, hasFaceMesh = false) {
       const theme = THEMES[state.theme] || THEMES.minimal;
       const minVis = state.minConfidence;
       const mapped = landmarks.map(lm => {
@@ -1789,21 +1836,17 @@
         else if (state.formState === 'warn') reactiveOverride = '#fbbf24';
       }
 
-      const connections = state.showFace
-        ? BODY_CONNECTIONS.concat(FACE_CONNECTIONS)
-        : BODY_CONNECTIONS;
-
       ctx.save();
       ctx.lineCap = 'round';
       ctx.lineJoin = 'round';
 
-      // Draw bones
-      for (const conn of connections) {
+      // Body bones
+      for (const conn of BODY_CONNECTIONS) {
         const pA = mapped[conn.a], pB = mapped[conn.b];
         if (!pA || !pB || pA.v < minVis || pB.v < minVis) continue;
         const color = reactiveOverride || theme[conn.part] || theme.torso;
         ctx.strokeStyle = color;
-        ctx.lineWidth = conn.part === 'face' ? Math.max(1.2, state.boneThickness * 0.45) : state.boneThickness;
+        ctx.lineWidth = state.boneThickness;
         ctx.shadowColor = (theme.glow || reactiveOverride) ? color : 'transparent';
         ctx.shadowBlur = theme.glow ? 8 : (reactiveOverride ? 5 : 0);
         ctx.beginPath();
@@ -1812,67 +1855,43 @@
         ctx.stroke();
       }
 
-      // Always draw a proper Head + Neck (never headless!)
-      const nose = mapped[0], lEye = mapped[2], rEye = mapped[5];
-      const lEar = mapped[7], rEar = mapped[8];
-      const lSh = mapped[11], rSh = mapped[12];
-      const headColor = reactiveOverride || theme.torso;
-
+      // Clean skeletal neck + subtle facial landmark lines (when FaceLandmarker isn't already drawn)
+      const nose = mapped[0], lSh = mapped[11], rSh = mapped[12];
+      const neckColor = reactiveOverride || theme.torso;
       if (nose && lSh && rSh && nose.v >= minVis && lSh.v >= minVis && rSh.v >= minVis) {
-        const shoulderMidX = (lSh.x + rSh.x) * 0.5;
-        const shoulderMidY = (lSh.y + rSh.y) * 0.5;
-        const shoulderWidth = Math.hypot(rSh.x - lSh.x, rSh.y - lSh.y);
-        const earWidth = (lEar && rEar && lEar.v >= minVis && rEar.v >= minVis)
-          ? Math.hypot(rEar.x - lEar.x, rEar.y - lEar.y)
-          : shoulderWidth * 0.44;
-        const headR = Math.max(12, Math.min(shoulderWidth * 0.34, earWidth * 0.62));
-
-        // Neck line stops cleanly at bottom of head circle
-        const dx = nose.x - shoulderMidX;
-        const dy = nose.y - shoulderMidY;
-        const neckLen = Math.hypot(dx, dy);
-        if (neckLen > headR) {
-          const ux = dx / neckLen, uy = dy / neckLen;
-          ctx.strokeStyle = headColor;
-          ctx.lineWidth = Math.max(1.6, state.boneThickness * 0.8);
-          ctx.beginPath();
-          ctx.moveTo(shoulderMidX, shoulderMidY);
-          ctx.lineTo(nose.x - ux * headR, nose.y - uy * headR);
-          ctx.stroke();
-        }
-
-        // Clean Head Circle
-        ctx.strokeStyle = headColor;
-        ctx.lineWidth = Math.max(1.8, state.boneThickness * 0.85);
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.05)';
+        ctx.strokeStyle = neckColor;
+        ctx.lineWidth = Math.max(1.5, state.boneThickness * 0.7);
         ctx.beginPath();
-        ctx.arc(nose.x, nose.y - headR * 0.08, headR, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.moveTo((lSh.x + rSh.x) * 0.5, (lSh.y + rSh.y) * 0.5);
+        ctx.lineTo(nose.x, nose.y);
         ctx.stroke();
+      }
 
-        // Subtle eye dots so orientation is immediately clear
-        if (!state.showFace && lEye && rEye && lEye.v >= minVis && rEye.v >= minVis) {
-          ctx.fillStyle = headColor;
+      if (!hasFaceMesh) {
+        for (const conn of POSE_HEAD_CONNECTIONS) {
+          const pA = mapped[conn.a], pB = mapped[conn.b];
+          if (!pA || !pB || pA.v < minVis || pB.v < minVis) continue;
+          ctx.strokeStyle = theme.face;
+          ctx.lineWidth = Math.max(1.1, state.boneThickness * 0.42);
           ctx.beginPath();
-          ctx.arc(lEye.x, lEye.y, Math.max(1.8, headR * 0.1), 0, Math.PI * 2);
-          ctx.arc(rEye.x, rEye.y, Math.max(1.8, headR * 0.1), 0, Math.PI * 2);
-          ctx.fill();
+          ctx.moveTo(pA.x, pA.y);
+          ctx.lineTo(pB.x, pB.y);
+          ctx.stroke();
         }
       }
 
-      // Body joints
-      const jointRadius = Math.max(2.6, state.boneThickness * 1.05);
+      // Body joints (clean, proportional)
+      const jointRadius = Math.max(2.5, state.boneThickness * 1.0);
       for (let i = 0; i < mapped.length; i++) {
-        if (!state.showFace && i <= 10) continue;
-        if (i >= 17 && i <= 22) continue;
+        if (i <= 10) continue; // Face handled cleanly by FaceLandmarker or pose lines
+        if (i >= 17 && i <= 22) continue; // Handled by HandLandmarker
         const p = mapped[i];
         if (p.v < minVis) continue;
-        const r = i <= 10 ? jointRadius * 0.5 : jointRadius;
         ctx.beginPath();
-        ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+        ctx.arc(p.x, p.y, jointRadius, 0, Math.PI * 2);
         ctx.fillStyle = theme.jointFill;
         ctx.fill();
-        ctx.lineWidth = 1.4;
+        ctx.lineWidth = 1.3;
         ctx.strokeStyle = reactiveOverride || theme.jointRing;
         ctx.stroke();
       }
@@ -1910,12 +1929,11 @@
       summaryTotalReps.textContent = String(totalReps);
       summaryDuration.textContent = `${durationSec}s`;
 
-      let avgSpeedRpm = 0, avgRepSec = 0, avgEcc = 0, avgCon = 0;
+      let avgSpeedRpm = 0, avgEcc = 0, avgCon = 0;
       let avgAccuracy = 0, avgCompletion = 0, avgSymmetry = 0, bestAngle = 0;
 
       if (totalReps > 0) {
         avgSpeedRpm = Math.round(reps.reduce((s, r) => s + r.speedRpm, 0) / totalReps);
-        avgRepSec = (reps.reduce((s, r) => s + r.durationSec, 0) / totalReps).toFixed(1);
         avgEcc = (reps.reduce((s, r) => s + r.eccentricSec, 0) / totalReps).toFixed(1);
         avgCon = (reps.reduce((s, r) => s + r.concentricSec, 0) / totalReps).toFixed(1);
         avgAccuracy = Math.round(reps.reduce((s, r) => s + r.accuracyPct, 0) / totalReps);
@@ -1999,7 +2017,6 @@
         }
       };
 
-      // 1. Form & Completion Bar Chart
       state.accuracyChartInst = new Chart(document.getElementById('accuracyChart').getContext('2d'), {
         type: 'bar',
         data: {
@@ -2017,7 +2034,6 @@
         }
       });
 
-      // 2. Speed Trend Line Chart
       state.speedChartInst = new Chart(document.getElementById('speedChart').getContext('2d'), {
         type: 'line',
         data: {
@@ -2042,7 +2058,6 @@
         }
       });
 
-      // 3. Biomechanical Radar Chart
       const stabilityScore = state.postureSamples.length > 0
         ? Math.round(state.postureSamples.reduce((s, p) => s + p.accuracyPct, 0) / state.postureSamples.length)
         : avgAccuracy;
@@ -2076,7 +2091,6 @@
         }
       });
 
-      // 4. Primary Joint Angle Timeline
       const tl = state.angleTimeline.length > 0
         ? state.angleTimeline
         : [{ tSec: 0, angle: 0 }, { tSec: 1, angle: 0 }];
@@ -2136,7 +2150,6 @@
           const py = offsetY + ny * drawH;
           return { x: shouldMirror ? viewW - px : px, y: py };
         };
-        const mapRawPixel = (rx, ry) => mapPoint(rx / vw, ry / vh);
 
         if (state.poseLandmarker && videoEl.currentTime !== state.lastVideoTime) {
           state.lastVideoTime = videoEl.currentTime;
@@ -2148,29 +2161,27 @@
             }
             state.latestHands = (handRes && handRes.landmarks) ? handRes.landmarks : [];
 
+            let faceRes = null;
+            if (state.showFaceMesh && state.faceLandmarker) {
+              faceRes = state.faceLandmarker.detectForVideo(videoEl, now);
+            }
+            state.latestFaceLandmarks = (faceRes && faceRes.faceLandmarks) ? faceRes.faceLandmarks : [];
+
+            const hasFaceMesh = state.latestFaceLandmarks.length > 0;
             if (poseRes && poseRes.landmarks && poseRes.landmarks.length > 0) {
-              state.latestFaceBoxes = [];
               const smoothed = smoothPoseList(poseRes.landmarks);
               setStatus('statusTracked', 'bg-emerald-400');
               updateCoachAnalytics(smoothed[0], state.latestHands, now);
-              smoothed.forEach(pose => drawSkeleton(pose, mapPoint));
+              smoothed.forEach(pose => drawSkeleton(pose, mapPoint, hasFaceMesh));
               state.latestHands.forEach(hand => drawHandSkeleton(hand, mapPoint));
+              state.latestFaceLandmarks.forEach(face => drawFaceMesh(face, mapPoint));
             } else {
               state.smoothedPoses = [];
               state.latestHands.forEach(hand => drawHandSkeleton(hand, mapPoint));
-
-              // Run ultra-fast FaceDetector when full body isn't visible yet (e.g. phone in hand)
-              if (state.faceDetector) {
-                const faceRes = state.faceDetector.detectForVideo(videoEl, now);
-                state.latestFaceBoxes = (faceRes && faceRes.detections) ? faceRes.detections : [];
-                if (state.latestFaceBoxes.length > 0) {
-                  drawFaceDetections(state.latestFaceBoxes, mapRawPixel);
-                  setStatus('statusFaceOnly', 'bg-cyan-400');
-                  setCoachCue('cueFaceStepBack', 'warn');
-                } else {
-                  setStatus('statusSearch', 'bg-amber-400');
-                  setCoachCue('cueReady', 'neutral');
-                }
+              state.latestFaceLandmarks.forEach(face => drawFaceMesh(face, mapPoint));
+              if (hasFaceMesh) {
+                setStatus('statusFaceOnly', 'bg-cyan-400');
+                setCoachCue('cueFaceStepBack', 'warn');
               } else {
                 setStatus('statusSearch', 'bg-amber-400');
                 setCoachCue('cueReady', 'neutral');
@@ -2178,11 +2189,10 @@
             }
           } catch (e) {}
         } else {
-          state.smoothedPoses.forEach(pose => drawSkeleton(pose, mapPoint));
+          const hasFaceMesh = state.latestFaceLandmarks.length > 0;
+          state.smoothedPoses.forEach(pose => drawSkeleton(pose, mapPoint, hasFaceMesh));
           state.latestHands.forEach(hand => drawHandSkeleton(hand, mapPoint));
-          if (state.smoothedPoses.length === 0 && state.latestFaceBoxes.length > 0) {
-            drawFaceDetections(state.latestFaceBoxes, mapRawPixel);
-          }
+          state.latestFaceLandmarks.forEach(face => drawFaceMesh(face, mapPoint));
         }
       } else {
         drawDarkBackdrop(viewW, viewH);
@@ -2195,19 +2205,16 @@
         if (state.view === 'tracker') {
           updateCoachAnalytics(demo.pose, demo.hands, now);
         }
-        drawSkeleton(demo.pose, mapPoint);
+        drawSkeleton(demo.pose, mapPoint, false);
         demo.hands.forEach(h => drawHandSkeleton(h, mapPoint));
       }
 
       state.rafId = requestAnimationFrame(renderLoop);
     }
 
-    // Stop active set & show report (also stops camera so user can review report comfortably)
     function stopAndOpenReport(nextExercise = null) {
       state.pendingNextExercise = nextExercise;
-      if (state.mode === 'camera') {
-        stopCameraToDemo();
-      }
+      if (state.mode === 'camera') stopCameraToDemo();
       setView('summary');
     }
 
@@ -2289,15 +2296,13 @@
     toastCloseBtn.addEventListener('click', hideToast);
     resetRepsBtn.addEventListener('click', resetSessionMetrics);
 
-    // Switching moves: if reps > 0, stop set & show report first; otherwise switch immediately
     document.querySelectorAll('.exercise-pill').forEach(btn => {
       btn.addEventListener('click', () => {
         unlockAudio();
         const nextEx = btn.dataset.exercise;
         if (nextEx === state.exercise) return;
-        if (state.repCount > 0) {
-          stopAndOpenReport(nextEx);
-        } else {
+        if (state.repCount > 0) stopAndOpenReport(nextEx);
+        else {
           state.exercise = nextEx;
           resetSessionMetrics();
           exerciseLabel.textContent = getExerciseLabel(state.exercise);
@@ -2337,6 +2342,7 @@
 
     toggleCoachColor.addEventListener('change', () => { state.coachColor = toggleCoachColor.checked; savePrefs(); });
     toggleSound.addEventListener('change', () => { unlockAudio(); state.soundCue = toggleSound.checked; savePrefs(); });
+    toggleFaceMesh.addEventListener('change', () => { state.showFaceMesh = toggleFaceMesh.checked; savePrefs(); });
     toggleHands.addEventListener('change', () => { state.showHands = toggleHands.checked; savePrefs(); });
     toggleAngles.addEventListener('change', () => { state.showAngles = toggleAngles.checked; savePrefs(); });
     toggleMetrics.addEventListener('change', () => {
@@ -2346,7 +2352,6 @@
     });
     toggleMirror.addEventListener('change', () => { state.mirrorFront = toggleMirror.checked; savePrefs(); });
     toggleSkeletonOnly.addEventListener('change', () => { state.skeletonOnly = toggleSkeletonOnly.checked; savePrefs(); });
-    toggleFace.addEventListener('change', () => { state.showFace = toggleFace.checked; savePrefs(); });
     toggleSmooth.addEventListener('change', () => { state.smooth = toggleSmooth.checked; savePrefs(); });
 
     thicknessSlider.addEventListener('input', () => {
