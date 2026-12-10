@@ -1,0 +1,1461 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#070b14" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>کوچی — مربی همراه شما | Coachi</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background-color: #070b14;
+      color: #f8fafc;
+      font-family: 'Vazirmatn', 'Inter', system-ui, -apple-system, sans-serif;
+      overflow: hidden;
+    }
+    html[lang="en"] body {
+      font-family: 'Inter', 'Vazirmatn', system-ui, -apple-system, sans-serif;
+    }
+    .glass {
+      background: rgba(10, 15, 28, 0.62);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .glass-panel {
+      background: rgba(11, 17, 32, 0.84);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    input[type="range"] {
+      accent-color: #22d3ee;
+    }
+    /* Minimal iOS-style switch */
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 38px;
+      height: 22px;
+      flex-shrink: 0;
+    }
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    .slider-track {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background-color: rgba(148, 163, 184, 0.28);
+      border-radius: 999px;
+      transition: background-color 0.2s ease;
+    }
+    .slider-track::before {
+      content: "";
+      position: absolute;
+      height: 16px;
+      width: 16px;
+      left: 3px;
+      bottom: 3px;
+      background-color: #ffffff;
+      border-radius: 50%;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+    }
+    .switch input:checked + .slider-track {
+      background-color: #06b6d4;
+    }
+    .switch input:checked + .slider-track::before {
+      transform: translateX(16px);
+    }
+    .pulse-dot {
+      animation: pulseDot 1.8s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.82); }
+    }
+    .flash-anim {
+      animation: flashEffect 0.32s ease-out forwards;
+    }
+    @keyframes flashEffect {
+      0% { opacity: 0.85; }
+      100% { opacity: 0; }
+    }
+    .panel-enter {
+      animation: panelSlide 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes panelSlide {
+      from { opacity: 0; transform: translateY(-8px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+  </style>
+</head>
+<body class="flex flex-col h-full w-full select-none">
+
+  <!-- Main Stage -->
+  <main class="relative flex-1 w-full h-full overflow-hidden bg-[#070b14]">
+    <!-- Raw hidden camera video -->
+    <video id="cameraVideo" class="hidden" autoplay playsinline muted></video>
+
+    <!-- Primary Display Canvas -->
+    <canvas id="stageCanvas" class="block w-full h-full"></canvas>
+
+    <!-- Subtle Camera Flash Layer -->
+    <div id="flashLayer" class="pointer-events-none fixed inset-0 bg-white opacity-0 z-40"></div>
+
+    <!-- Minimal Top Header -->
+    <header class="absolute top-0 left-0 right-0 z-20 px-3 pt-3 sm:px-5 sm:pt-4 flex items-center justify-between gap-2 pointer-events-none">
+      <!-- Status Pill -->
+      <div class="glass rounded-full px-3.5 py-2 flex items-center gap-2.5 pointer-events-auto shadow-lg">
+        <span id="statusDot" class="w-2 h-2 rounded-full bg-cyan-400 pulse-dot shrink-0"></span>
+        <span id="statusText" class="text-xs sm:text-sm font-medium tracking-tight text-slate-100 whitespace-nowrap">حالت نمایشی</span>
+        <span class="w-px h-3.5 bg-white/15"></span>
+        <span id="fpsBadge" class="text-[11px] font-mono text-cyan-300/95 whitespace-nowrap" dir="ltr">60 FPS</span>
+        <span class="hidden sm:inline w-px h-3.5 bg-white/15"></span>
+        <span id="landmarkBadge" class="hidden sm:inline text-[11px] font-mono text-slate-300/90 whitespace-nowrap" dir="ltr">33/33</span>
+      </div>
+
+      <!-- Right Action Pills -->
+      <div class="flex items-center gap-1.5 sm:gap-2 pointer-events-auto">
+        <!-- Language Toggle (FA / EN) -->
+        <button id="langToggleBtn" type="button" class="glass hover:bg-white/10 active:scale-95 transition h-9 px-3 rounded-full text-xs font-semibold text-slate-100 flex items-center gap-1 shadow-lg" aria-label="Change Language">
+          <span id="langToggleLabel">EN</span>
+        </button>
+
+        <!-- Mode Quick Toggle -->
+        <button id="demoToggleBtn" type="button" class="glass hover:bg-white/10 active:scale-95 transition h-9 px-3 rounded-full text-xs font-medium text-slate-200 flex items-center gap-1.5 shadow-lg">
+          <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
+          <span id="demoToggleLabel">دوربین</span>
+        </button>
+
+        <!-- Settings Trigger -->
+        <button id="settingsBtn" type="button" class="glass hover:bg-white/10 active:scale-95 transition w-9 h-9 rounded-full text-slate-200 flex items-center justify-center shadow-lg" aria-label="Settings">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Minimal Demo Pose Pills -->
+    <div id="demoBar" class="absolute top-16 left-1/2 -translate-x-1/2 z-20 glass rounded-full p-1 flex items-center gap-1 shadow-lg max-w-[92vw] overflow-x-auto no-scrollbar">
+      <button type="button" data-pose="jumpingJacks" class="demo-pose-btn px-3 py-1.5 rounded-full text-xs font-medium bg-white/15 text-white whitespace-nowrap transition" data-i18n="poseJumpingJacks">پروانه</button>
+      <button type="button" data-pose="squat" class="demo-pose-btn px-3 py-1.5 rounded-full text-xs font-medium text-slate-300 hover:text-white whitespace-nowrap transition" data-i18n="poseSquat">اسکات</button>
+      <button type="button" data-pose="wave" class="demo-pose-btn px-3 py-1.5 rounded-full text-xs font-medium text-slate-300 hover:text-white whitespace-nowrap transition" data-i18n="poseWave">سلام</button>
+      <button type="button" data-pose="yoga" class="demo-pose-btn px-3 py-1.5 rounded-full text-xs font-medium text-slate-300 hover:text-white whitespace-nowrap transition" data-i18n="poseYoga">یوگا</button>
+    </div>
+
+    <!-- Compact Live Metrics Card (Posture Balance + Rep Counter) -->
+    <section id="metricsCard" class="absolute bottom-24 start-3 sm:start-5 z-20 glass rounded-2xl px-3.5 py-2.5 flex items-center gap-3.5 shadow-xl">
+      <!-- Posture Alignment -->
+      <div class="flex flex-col">
+        <span class="text-[10px] text-slate-400 font-medium" data-i18n="postureLabel">تراز شانه</span>
+        <div class="flex items-center gap-1.5 mt-0.5">
+          <span id="postureDot" class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+          <span id="postureValue" class="text-xs font-semibold text-slate-100">تراز</span>
+        </div>
+      </div>
+
+      <span class="w-px h-7 bg-white/10"></span>
+
+      <!-- Rep Counter -->
+      <div class="flex items-center gap-2.5">
+        <div class="flex flex-col">
+          <button id="exerciseCycleBtn" type="button" class="text-[10px] text-cyan-300 hover:text-cyan-200 font-medium text-start flex items-center gap-1 transition" title="Switch Exercise">
+            <span id="exerciseLabel">پروانه</span>
+            <svg class="w-2.5 h-2.5 opacity-75" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 9l4-4 4 4m0 6l-4 4-4-4" />
+            </svg>
+          </button>
+          <span id="repCountValue" class="text-sm font-bold font-mono text-white leading-tight mt-0.5" dir="ltr">0</span>
+        </div>
+        <button id="resetRepsBtn" type="button" class="w-7 h-7 rounded-full bg-white/5 hover:bg-white/15 active:scale-95 transition flex items-center justify-center text-slate-300" aria-label="Reset Counter" title="Reset">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9" />
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- Toast Notification -->
+    <div id="toastBanner" class="hidden absolute top-28 left-1/2 -translate-x-1/2 z-30 w-[90vw] max-w-sm glass-panel rounded-2xl px-4 py-3 text-xs sm:text-sm text-slate-100 shadow-2xl flex items-start gap-2.5">
+      <span class="w-2 h-2 rounded-full bg-amber-400 shrink-0 mt-1.5"></span>
+      <div class="flex-1 leading-relaxed" id="toastMessage"></div>
+      <button id="toastCloseBtn" type="button" class="text-slate-400 hover:text-white px-1 text-base leading-none" aria-label="Dismiss">&times;</button>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="hidden absolute inset-0 z-30 bg-[#070b14]/80 backdrop-blur-md flex flex-col items-center justify-center p-6 text-center">
+      <div class="w-10 h-10 rounded-full border-2 border-white/15 border-t-cyan-400 animate-spin mb-4"></div>
+      <p id="loadingTitle" class="text-sm sm:text-base font-semibold text-white">در حال بارگذاری مدل...</p>
+      <p id="loadingSub" class="text-xs text-slate-400 mt-1.5 max-w-xs leading-relaxed">آماده‌سازی تشخیص ۳۳ نقطه اسکلت بدن روی دستگاه شما</p>
+    </div>
+
+    <!-- Minimal Floating Settings Drawer -->
+    <aside id="settingsPanel" class="hidden panel-enter absolute top-16 end-3 sm:end-5 z-30 w-72 max-w-[calc(100vw-1.5rem)] max-h-[calc(100vh-8.5rem)] overflow-y-auto no-scrollbar glass-panel rounded-3xl p-4 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b border-white/10 pb-2.5">
+        <h2 class="text-sm font-semibold text-white" data-i18n="settingsTitle">تنظیمات نمایش</h2>
+        <button id="closeSettingsBtn" type="button" class="w-7 h-7 rounded-full hover:bg-white/10 text-slate-400 hover:text-white flex items-center justify-center transition" aria-label="Close">&times;</button>
+      </div>
+
+      <!-- Theme Selector -->
+      <div>
+        <span class="block text-[11px] font-medium text-slate-400 mb-2" data-i18n="themeLabel">استایل اسکلت</span>
+        <div class="grid grid-cols-2 gap-1.5">
+          <button type="button" data-theme="neon" class="theme-btn px-2.5 py-2 rounded-xl text-xs font-medium bg-cyan-500/20 border border-cyan-400/50 text-cyan-200 transition" data-i18n="themeNeon">نئون فیروزه‌ای</button>
+          <button type="button" data-theme="anatomical" class="theme-btn px-2.5 py-2 rounded-xl text-xs font-medium bg-white/5 border border-white/10 text-slate-300 hover:text-white transition" data-i18n="themeAnatomical">آناتومیک</button>
+          <button type="button" data-theme="thermal" class="theme-btn px-2.5 py-2 rounded-xl text-xs font-medium bg-white/5 border border-white/10 text-slate-300 hover:text-white transition" data-i18n="themeThermal">حرارتی</button>
+          <button type="button" data-theme="minimal" class="theme-btn px-2.5 py-2 rounded-xl text-xs font-medium bg-white/5 border border-white/10 text-slate-300 hover:text-white transition" data-i18n="themeMinimal">مینیمال سفید</button>
+        </div>
+      </div>
+
+      <!-- Model & People Row -->
+      <div class="grid grid-cols-2 gap-2 pt-1 border-t border-white/10">
+        <div>
+          <span class="block text-[11px] font-medium text-slate-400 mb-1.5" data-i18n="modelLabel">دقت مدل</span>
+          <div class="grid grid-cols-2 gap-1 bg-white/5 p-1 rounded-xl">
+            <button type="button" data-model="lite" class="model-btn py-1 rounded-lg text-[11px] font-medium bg-white/15 text-white transition" data-i18n="modelLite">سریع</button>
+            <button type="button" data-model="full" class="model-btn py-1 rounded-lg text-[11px] font-medium text-slate-400 hover:text-white transition" data-i18n="modelFull">دقیق</button>
+          </div>
+        </div>
+        <div>
+          <span class="block text-[11px] font-medium text-slate-400 mb-1.5" data-i18n="peopleLabel">تعداد افراد</span>
+          <div class="grid grid-cols-3 gap-1 bg-white/5 p-1 rounded-xl" dir="ltr">
+            <button type="button" data-poses="1" class="poses-btn py-1 rounded-lg text-[11px] font-semibold bg-white/15 text-white transition">1</button>
+            <button type="button" data-poses="2" class="poses-btn py-1 rounded-lg text-[11px] font-semibold text-slate-400 hover:text-white transition">2</button>
+            <button type="button" data-poses="3" class="poses-btn py-1 rounded-lg text-[11px] font-semibold text-slate-400 hover:text-white transition">3</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Switches -->
+      <div class="space-y-2.5 pt-1 border-t border-white/10 text-xs">
+        <div class="flex items-center justify-between">
+          <span class="text-slate-200" data-i18n="optAngles">نمایش زاویه مفاصل</span>
+          <label class="switch"><input id="toggleAngles" type="checkbox" checked /><span class="slider-track"></span></label>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="text-slate-200" data-i18n="optMetrics">شمارنده حرکت و تراز</span>
+          <label class="switch"><input id="toggleMetrics" type="checkbox" checked /><span class="slider-track"></span></label>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="text-slate-200" data-i18n="optMirror">آینه‌ای (دوربین جلو)</span>
+          <label class="switch"><input id="toggleMirror" type="checkbox" checked /><span class="slider-track"></span></label>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="text-slate-200" data-i18n="optSkeletonOnly">فقط اسکلت (پس‌زمینه تیره)</span>
+          <label class="switch"><input id="toggleSkeletonOnly" type="checkbox" /><span class="slider-track"></span></label>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="text-slate-200" data-i18n="optFace">نقاط صورت</span>
+          <label class="switch"><input id="toggleFace" type="checkbox" /><span class="slider-track"></span></label>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="text-slate-200" data-i18n="optSmooth">نرم‌سازی حرکت</span>
+          <label class="switch"><input id="toggleSmooth" type="checkbox" checked /><span class="slider-track"></span></label>
+        </div>
+      </div>
+
+      <!-- Sliders -->
+      <div class="space-y-3 pt-2 border-t border-white/10">
+        <div>
+          <div class="flex justify-between text-[11px] mb-1">
+            <span class="text-slate-300" data-i18n="optThickness">ضخامت خطوط</span>
+            <span id="thicknessVal" class="font-mono text-cyan-300" dir="ltr">4 px</span>
+          </div>
+          <input id="thicknessSlider" type="range" min="2" max="10" step="1" value="4" class="w-full h-1.5 bg-white/15 rounded-lg cursor-pointer" />
+        </div>
+        <div>
+          <div class="flex justify-between text-[11px] mb-1">
+            <span class="text-slate-300" data-i18n="optConfidence">آستانه اطمینان</span>
+            <span id="confidenceVal" class="font-mono text-cyan-300" dir="ltr">45%</span>
+          </div>
+          <input id="confidenceSlider" type="range" min="10" max="90" step="5" value="45" class="w-full h-1.5 bg-white/15 rounded-lg cursor-pointer" />
+        </div>
+      </div>
+    </aside>
+
+    <!-- Minimal Floating Bottom Dock -->
+    <footer class="absolute bottom-0 left-0 right-0 z-20 p-4 pb-6 sm:pb-5 flex items-center justify-center pointer-events-none">
+      <div class="glass rounded-full p-1.5 flex items-center gap-2 shadow-2xl pointer-events-auto">
+        <!-- Flip Camera -->
+        <button id="flipCameraBtn" type="button" class="w-11 h-11 rounded-full bg-white/5 hover:bg-white/15 active:scale-95 transition text-slate-200 flex items-center justify-center disabled:opacity-35" aria-label="Flip Camera">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+        </button>
+
+        <!-- Primary Start / Stop Camera Pill -->
+        <button id="cameraBtn" type="button" class="h-11 px-6 rounded-full bg-white text-slate-950 hover:bg-slate-100 active:scale-95 transition font-semibold text-sm flex items-center gap-2 shadow-lg">
+          <svg id="cameraIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+          </svg>
+          <span id="cameraBtnLabel">شروع دوربین</span>
+        </button>
+
+        <!-- Snapshot -->
+        <button id="snapshotBtn" type="button" class="w-11 h-11 rounded-full bg-white/5 hover:bg-white/15 active:scale-95 transition text-slate-200 flex items-center justify-center" aria-label="Save Snapshot">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+        </button>
+      </div>
+    </footer>
+  </main>
+
+  <script type="module">
+    const MEDIAPIPE_BUNDLE_URL = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs';
+    const MEDIAPIPE_WASM_URL = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm';
+    const MODEL_URLS = {
+      lite: 'https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task',
+      full: 'https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_full/float16/1/pose_landmarker_full.task'
+    };
+
+    // Full Persian & English dictionary
+    const I18N = {
+      fa: {
+        title: 'کوچی — مربی همراه شما',
+        statusDemo: 'حالت نمایشی',
+        statusReady: 'دوربین آماده',
+        statusTracked: 'بدن شناسایی شد',
+        statusSearch: 'جلوی دوربین بایستید',
+        startCamera: 'شروع دوربین',
+        stopCamera: 'توقف دوربین',
+        demoBtnLive: 'دوربین',
+        demoBtnDemo: 'نمایشی',
+        poseJumpingJacks: 'پروانه',
+        poseSquat: 'اسکات',
+        poseWave: 'سلام',
+        poseYoga: 'یوگا',
+        postureLabel: 'تراز شانه',
+        postureLevel: 'تراز',
+        postureTilt: 'انحراف',
+        exJumpingJacks: 'پروانه',
+        exSquat: 'اسکات',
+        settingsTitle: 'تنظیمات نمایش',
+        themeLabel: 'استایل اسکلت',
+        themeNeon: 'نئون فیروزه‌ای',
+        themeAnatomical: 'آناتومیک',
+        themeThermal: 'حرارتی',
+        themeMinimal: 'مینیمال سفید',
+        modelLabel: 'دقت مدل',
+        modelLite: 'سریع',
+        modelFull: 'دقیق',
+        peopleLabel: 'تعداد افراد',
+        optAngles: 'نمایش زاویه مفاصل',
+        optMetrics: 'شمارنده حرکت و تراز',
+        optMirror: 'آینه‌ای (دوربین جلو)',
+        optSkeletonOnly: 'فقط اسکلت (پس‌زمینه تیره)',
+        optFace: 'نقاط صورت',
+        optSmooth: 'نرم‌سازی حرکت',
+        optThickness: 'ضخامت خطوط',
+        optConfidence: 'آستانه اطمینان',
+        loadingModelTitle: 'در حال بارگذاری مدل...',
+        loadingModelSub: 'آماده‌سازی تشخیص ۳۳ نقطه اسکلت بدن روی دستگاه شما',
+        loadingCamTitle: 'در حال فعال‌سازی دوربین...',
+        loadingCamSub: 'لطفاً دسترسی به دوربین را در مرورگر تایید کنید.',
+        errNoMedia: 'مرورگر در این حالت به دوربین دسترسی ندارد. برنامه را با لینک HTTPS روی گوشی باز کنید.',
+        errModelFail: 'بارگذاری مدل MediaPipe ناموفق بود. اتصال اینترنت را بررسی کنید و دوباره بزنید.',
+        errPermDenied: 'دسترسی دوربین رد شد. از تنظیمات مرورگر اجازه دوربین را فعال کنید.',
+        errNoCam: 'دوربینی روی این دستگاه پیدا نشد. می‌توانید در حالت نمایشی تست کنید.',
+        errCamGeneric: 'خطا در باز کردن دوربین. مطمئن شوید برنامه دیگری از دوربین استفاده نمی‌کند.',
+        snapshotSaved: 'تصویر با موفقیت ذخیره شد.',
+        snapshotErr: 'امکان ذخیره تصویر وجود نداشت.'
+      },
+      en: {
+        title: 'Coachi — Your Semi Personal Trainer',
+        statusDemo: 'Demo Mode',
+        statusReady: 'Camera Ready',
+        statusTracked: 'Body Tracked',
+        statusSearch: 'Step Into Frame',
+        startCamera: 'Start Camera',
+        stopCamera: 'Stop Camera',
+        demoBtnLive: 'Live',
+        demoBtnDemo: 'Demo',
+        poseJumpingJacks: 'Jumping Jacks',
+        poseSquat: 'Squat',
+        poseWave: 'Wave',
+        poseYoga: 'Yoga Tree',
+        postureLabel: 'Shoulder Level',
+        postureLevel: 'Balanced',
+        postureTilt: 'Tilt',
+        exJumpingJacks: 'Jacks',
+        exSquat: 'Squats',
+        settingsTitle: 'Display Settings',
+        themeLabel: 'Skeleton Style',
+        themeNeon: 'Neon Cyan',
+        themeAnatomical: 'Anatomical',
+        themeThermal: 'Thermal',
+        themeMinimal: 'Minimal White',
+        modelLabel: 'Model Speed',
+        modelLite: 'Lite',
+        modelFull: 'Full',
+        peopleLabel: 'Max Bodies',
+        optAngles: 'Joint Angles',
+        optMetrics: 'Rep Counter & Balance',
+        optMirror: 'Mirror Front Camera',
+        optSkeletonOnly: 'Skeleton Only (Dark BG)',
+        optFace: 'Face Landmarks',
+        optSmooth: 'Smooth Tracking',
+        optThickness: 'Bone Thickness',
+        optConfidence: 'Min Confidence',
+        loadingModelTitle: 'Loading Pose Model...',
+        loadingModelSub: 'Initializing on-device 33-point MediaPipe skeleton detector.',
+        loadingCamTitle: 'Starting Camera...',
+        loadingCamSub: 'Please allow camera access when prompted.',
+        errNoMedia: 'Camera access requires a secure HTTPS page. Open this app via HTTPS on your phone.',
+        errModelFail: 'Could not load the MediaPipe pose model. Please check your internet connection.',
+        errPermDenied: 'Camera permission was denied. Enable camera access in browser settings and try again.',
+        errNoCam: 'No camera found on this device. You can keep testing in Demo Mode.',
+        errCamGeneric: 'Unable to start camera. Make sure no other app is using it.',
+        snapshotSaved: 'Snapshot saved as PNG.',
+        snapshotErr: 'Could not save snapshot.'
+      }
+    };
+
+    // DOM elements
+    const videoEl = document.getElementById('cameraVideo');
+    const canvasEl = document.getElementById('stageCanvas');
+    const ctx = canvasEl.getContext('2d');
+    const flashLayer = document.getElementById('flashLayer');
+
+    const statusDot = document.getElementById('statusDot');
+    const statusText = document.getElementById('statusText');
+    const fpsBadge = document.getElementById('fpsBadge');
+    const landmarkBadge = document.getElementById('landmarkBadge');
+    const langToggleBtn = document.getElementById('langToggleBtn');
+    const langToggleLabel = document.getElementById('langToggleLabel');
+    const demoBar = document.getElementById('demoBar');
+    const demoToggleBtn = document.getElementById('demoToggleBtn');
+    const demoToggleLabel = document.getElementById('demoToggleLabel');
+    const settingsBtn = document.getElementById('settingsBtn');
+    const settingsPanel = document.getElementById('settingsPanel');
+    const closeSettingsBtn = document.getElementById('closeSettingsBtn');
+    const cameraBtn = document.getElementById('cameraBtn');
+    const cameraBtnLabel = document.getElementById('cameraBtnLabel');
+    const flipCameraBtn = document.getElementById('flipCameraBtn');
+    const snapshotBtn = document.getElementById('snapshotBtn');
+    const loadingOverlay = document.getElementById('loadingOverlay');
+    const loadingTitle = document.getElementById('loadingTitle');
+    const loadingSub = document.getElementById('loadingSub');
+    const toastBanner = document.getElementById('toastBanner');
+    const toastMessage = document.getElementById('toastMessage');
+    const toastCloseBtn = document.getElementById('toastCloseBtn');
+
+    const metricsCard = document.getElementById('metricsCard');
+    const postureDot = document.getElementById('postureDot');
+    const postureValue = document.getElementById('postureValue');
+    const exerciseCycleBtn = document.getElementById('exerciseCycleBtn');
+    const exerciseLabel = document.getElementById('exerciseLabel');
+    const repCountValue = document.getElementById('repCountValue');
+    const resetRepsBtn = document.getElementById('resetRepsBtn');
+
+    const toggleAngles = document.getElementById('toggleAngles');
+    const toggleMetrics = document.getElementById('toggleMetrics');
+    const toggleMirror = document.getElementById('toggleMirror');
+    const toggleSkeletonOnly = document.getElementById('toggleSkeletonOnly');
+    const toggleFace = document.getElementById('toggleFace');
+    const toggleSmooth = document.getElementById('toggleSmooth');
+    const thicknessSlider = document.getElementById('thicknessSlider');
+    const thicknessVal = document.getElementById('thicknessVal');
+    const confidenceSlider = document.getElementById('confidenceSlider');
+    const confidenceVal = document.getElementById('confidenceVal');
+
+    // Load saved preferences safely
+    function loadPrefs() {
+      try {
+        const raw = localStorage.getItem('skeleton_tracker_prefs_v2');
+        return raw ? JSON.parse(raw) : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function savePrefs() {
+      try {
+        localStorage.setItem('skeleton_tracker_prefs_v2', JSON.stringify({
+          lang: state.lang,
+          theme: state.theme,
+          modelQuality: state.modelQuality,
+          numPoses: state.numPoses,
+          showAngles: state.showAngles,
+          showMetrics: state.showMetrics,
+          mirrorFront: state.mirrorFront,
+          skeletonOnly: state.skeletonOnly,
+          showFace: state.showFace,
+          smooth: state.smooth,
+          boneThickness: state.boneThickness,
+          minConfidence: state.minConfidence
+        }));
+      } catch (e) {
+        // Ignore storage errors in restricted environments
+      }
+    }
+
+    const saved = loadPrefs();
+
+    const state = {
+      lang: saved.lang === 'en' ? 'en' : 'fa',
+      mode: 'demo', // 'demo' | 'camera'
+      demoPose: 'jumpingJacks',
+      facingMode: 'user',
+      theme: saved.theme || 'neon',
+      modelQuality: saved.modelQuality === 'full' ? 'full' : 'lite',
+      numPoses: [1, 2, 3].includes(saved.numPoses) ? saved.numPoses : 1,
+      showAngles: saved.showAngles !== undefined ? saved.showAngles : true,
+      showMetrics: saved.showMetrics !== undefined ? saved.showMetrics : true,
+      mirrorFront: saved.mirrorFront !== undefined ? saved.mirrorFront : true,
+      skeletonOnly: saved.skeletonOnly !== undefined ? saved.skeletonOnly : false,
+      showFace: saved.showFace !== undefined ? saved.showFace : false,
+      smooth: saved.smooth !== undefined ? saved.smooth : true,
+      boneThickness: saved.boneThickness || 4,
+      minConfidence: saved.minConfidence || 0.45,
+      cameraActive: false,
+      stream: null,
+      poseLandmarker: null,
+      loadedModelKey: null,
+      modelLoading: false,
+      lastVideoTime: -1,
+      smoothedPoses: [],
+      statusKey: 'statusDemo',
+      statusDotClass: 'bg-cyan-400',
+      exercise: 'jumpingJacks', // 'jumpingJacks' | 'squat'
+      repCount: 0,
+      repStage: 'down',
+      rafId: null,
+      frameCount: 0,
+      lastFpsTime: performance.now(),
+      fps: 60
+    };
+
+    function t(key) {
+      return (I18N[state.lang] && I18N[state.lang][key]) || I18N.en[key] || key;
+    }
+
+    // Skeleton connections
+    const BODY_CONNECTIONS = [
+      { a: 11, b: 12, part: 'torso' }, { a: 11, b: 23, part: 'torso' },
+      { a: 12, b: 24, part: 'torso' }, { a: 23, b: 24, part: 'torso' },
+      { a: 11, b: 13, part: 'leftArm' }, { a: 13, b: 15, part: 'leftArm' },
+      { a: 15, b: 17, part: 'leftArm' }, { a: 15, b: 19, part: 'leftArm' },
+      { a: 15, b: 21, part: 'leftArm' }, { a: 17, b: 19, part: 'leftArm' },
+      { a: 12, b: 14, part: 'rightArm' }, { a: 14, b: 16, part: 'rightArm' },
+      { a: 16, b: 18, part: 'rightArm' }, { a: 16, b: 20, part: 'rightArm' },
+      { a: 16, b: 22, part: 'rightArm' }, { a: 18, b: 20, part: 'rightArm' },
+      { a: 23, b: 25, part: 'leftLeg' }, { a: 25, b: 27, part: 'leftLeg' },
+      { a: 27, b: 29, part: 'leftLeg' }, { a: 27, b: 31, part: 'leftLeg' },
+      { a: 29, b: 31, part: 'leftLeg' },
+      { a: 24, b: 26, part: 'rightLeg' }, { a: 26, b: 28, part: 'rightLeg' },
+      { a: 28, b: 30, part: 'rightLeg' }, { a: 28, b: 32, part: 'rightLeg' },
+      { a: 30, b: 32, part: 'rightLeg' }
+    ];
+
+    const FACE_CONNECTIONS = [
+      { a: 0, b: 1, part: 'face' }, { a: 1, b: 2, part: 'face' }, { a: 2, b: 3, part: 'face' },
+      { a: 3, b: 7, part: 'face' }, { a: 0, b: 4, part: 'face' }, { a: 4, b: 5, part: 'face' },
+      { a: 5, b: 6, part: 'face' }, { a: 6, b: 8, part: 'face' }, { a: 9, b: 10, part: 'face' }
+    ];
+
+    const THEMES = {
+      neon: {
+        torso: '#22d3ee', leftArm: '#34d399', rightArm: '#a78bfa',
+        leftLeg: '#38bdf8', rightLeg: '#f472b6', face: '#67e8f9',
+        jointFill: '#ffffff', jointRing: '#22d3ee', arc: 'rgba(34, 211, 238, 0.25)', glow: true
+      },
+      anatomical: {
+        torso: '#e2e8f0', leftArm: '#cbd5e1', rightArm: '#cbd5e1',
+        leftLeg: '#94a3b8', rightLeg: '#94a3b8', face: '#e2e8f0',
+        jointFill: '#f8fafc', jointRing: '#38bdf8', arc: 'rgba(56, 189, 248, 0.22)', glow: false
+      },
+      thermal: {
+        torso: '#facc15', leftArm: '#fb923c', rightArm: '#f97316',
+        leftLeg: '#f43f5e', rightLeg: '#e11d48', face: '#fde047',
+        jointFill: '#fef08a', jointRing: '#ef4444', arc: 'rgba(250, 204, 21, 0.24)', glow: true
+      },
+      minimal: {
+        torso: '#ffffff', leftArm: '#ffffff', rightArm: '#ffffff',
+        leftLeg: '#ffffff', rightLeg: '#ffffff', face: '#e2e8f0',
+        jointFill: '#ffffff', jointRing: '#0f172a', arc: 'rgba(255, 255, 255, 0.2)', glow: false
+      }
+    };
+
+    const ANGLE_JOINTS = [
+      { a: 11, b: 13, c: 15 },
+      { a: 12, b: 14, c: 16 },
+      { a: 23, b: 25, c: 27 },
+      { a: 24, b: 26, c: 28 }
+    ];
+
+    // Toast
+    let toastTimer = null;
+    function showToast(msg, durationMs = 5500) {
+      toastMessage.textContent = msg;
+      toastBanner.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      if (durationMs > 0) {
+        toastTimer = setTimeout(() => toastBanner.classList.add('hidden'), durationMs);
+      }
+    }
+
+    function hideToast() {
+      toastBanner.classList.add('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+    }
+
+    function setStatus(statusKey, dotClass) {
+      state.statusKey = statusKey;
+      state.statusDotClass = dotClass;
+      statusText.textContent = t(statusKey);
+      statusDot.className = `w-2 h-2 rounded-full ${dotClass} pulse-dot shrink-0`;
+    }
+
+    function applyLanguage() {
+      document.documentElement.lang = state.lang;
+      document.documentElement.dir = state.lang === 'fa' ? 'rtl' : 'ltr';
+      document.title = t('title');
+      langToggleLabel.textContent = state.lang === 'fa' ? 'EN' : 'فا';
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.dataset.i18n;
+        if (key) el.textContent = t(key);
+      });
+
+      statusText.textContent = t(state.statusKey);
+      exerciseLabel.textContent = state.exercise === 'squat' ? t('exSquat') : t('exJumpingJacks');
+      updateControlsUI();
+    }
+
+    function syncSettingsInputs() {
+      toggleAngles.checked = state.showAngles;
+      toggleMetrics.checked = state.showMetrics;
+      toggleMirror.checked = state.mirrorFront;
+      toggleSkeletonOnly.checked = state.skeletonOnly;
+      toggleFace.checked = state.showFace;
+      toggleSmooth.checked = state.smooth;
+      thicknessSlider.value = String(state.boneThickness);
+      thicknessVal.textContent = `${state.boneThickness} px`;
+      confidenceSlider.value = String(Math.round(state.minConfidence * 100));
+      confidenceVal.textContent = `${Math.round(state.minConfidence * 100)}%`;
+      metricsCard.classList.toggle('hidden', !state.showMetrics);
+
+      document.querySelectorAll('.theme-btn').forEach(b => {
+        const active = b.dataset.theme === state.theme;
+        b.className = active
+          ? 'theme-btn px-2.5 py-2 rounded-xl text-xs font-medium bg-cyan-500/20 border border-cyan-400/50 text-cyan-200 transition'
+          : 'theme-btn px-2.5 py-2 rounded-xl text-xs font-medium bg-white/5 border border-white/10 text-slate-300 hover:text-white transition';
+      });
+
+      document.querySelectorAll('.model-btn').forEach(b => {
+        const active = b.dataset.model === state.modelQuality;
+        b.className = active
+          ? 'model-btn py-1 rounded-lg text-[11px] font-medium bg-white/15 text-white transition'
+          : 'model-btn py-1 rounded-lg text-[11px] font-medium text-slate-400 hover:text-white transition';
+      });
+
+      document.querySelectorAll('.poses-btn').forEach(b => {
+        const active = Number(b.dataset.poses) === state.numPoses;
+        b.className = active
+          ? 'poses-btn py-1 rounded-lg text-[11px] font-semibold bg-white/15 text-white transition'
+          : 'poses-btn py-1 rounded-lg text-[11px] font-semibold text-slate-400 hover:text-white transition';
+      });
+    }
+
+    function updateControlsUI() {
+      if (state.mode === 'camera') {
+        cameraBtnLabel.textContent = t('stopCamera');
+        cameraBtn.classList.remove('bg-white', 'text-slate-950', 'hover:bg-slate-100');
+        cameraBtn.classList.add('bg-rose-500', 'text-white', 'hover:bg-rose-400');
+        demoBar.classList.add('hidden');
+        demoToggleLabel.textContent = t('demoBtnDemo');
+        flipCameraBtn.disabled = false;
+      } else {
+        cameraBtnLabel.textContent = t('startCamera');
+        cameraBtn.classList.remove('bg-rose-500', 'text-white', 'hover:bg-rose-400');
+        cameraBtn.classList.add('bg-white', 'text-slate-950', 'hover:bg-slate-100');
+        demoBar.classList.remove('hidden');
+        demoToggleLabel.textContent = t('demoBtnLive');
+        flipCameraBtn.disabled = true;
+      }
+    }
+
+    // Canvas resize
+    function resizeCanvas() {
+      const rect = canvasEl.parentElement.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvasEl.width = Math.max(1, Math.floor(rect.width * dpr));
+      canvasEl.height = Math.max(1, Math.floor(rect.height * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    // Load or reload MediaPipe Pose Landmarker
+    async function ensurePoseLandmarker(forceReload = false) {
+      const desiredKey = `${state.modelQuality}_${state.numPoses}`;
+      if (!forceReload && state.poseLandmarker && state.loadedModelKey === desiredKey) {
+        return state.poseLandmarker;
+      }
+      if (state.modelLoading) return null;
+
+      state.modelLoading = true;
+      loadingOverlay.classList.remove('hidden');
+      loadingTitle.textContent = t('loadingModelTitle');
+      loadingSub.textContent = t('loadingModelSub');
+
+      try {
+        if (state.poseLandmarker) {
+          try { state.poseLandmarker.close(); } catch (e) {}
+          state.poseLandmarker = null;
+        }
+
+        const visionModule = await import(MEDIAPIPE_BUNDLE_URL);
+        const { FilesetResolver, PoseLandmarker } = visionModule;
+        const vision = await FilesetResolver.forVisionTasks(MEDIAPIPE_WASM_URL);
+        const modelUrl = MODEL_URLS[state.modelQuality] || MODEL_URLS.lite;
+
+        const baseOpts = {
+          runningMode: 'VIDEO',
+          numPoses: state.numPoses,
+          minPoseDetectionConfidence: 0.5,
+          minPosePresenceConfidence: 0.5,
+          minTrackingConfidence: 0.5
+        };
+
+        try {
+          state.poseLandmarker = await PoseLandmarker.createFromOptions(vision, {
+            ...baseOpts,
+            baseOptions: { modelAssetPath: modelUrl, delegate: 'GPU' }
+          });
+        } catch (gpuErr) {
+          state.poseLandmarker = await PoseLandmarker.createFromOptions(vision, {
+            ...baseOpts,
+            baseOptions: { modelAssetPath: modelUrl, delegate: 'CPU' }
+          });
+        }
+
+        state.loadedModelKey = desiredKey;
+        return state.poseLandmarker;
+      } catch (err) {
+        showToast(t('errModelFail'));
+        return null;
+      } finally {
+        state.modelLoading = false;
+        loadingOverlay.classList.add('hidden');
+      }
+    }
+
+    async function startCamera() {
+      hideToast();
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        showToast(t('errNoMedia'));
+        return;
+      }
+
+      const landmarker = await ensurePoseLandmarker();
+      if (!landmarker) return;
+
+      stopCameraStreamOnly();
+
+      try {
+        loadingOverlay.classList.remove('hidden');
+        loadingTitle.textContent = t('loadingCamTitle');
+        loadingSub.textContent = t('loadingCamSub');
+
+        const stream = await navigator.mediaDevices.getUserMedia({
+          video: {
+            facingMode: { ideal: state.facingMode },
+            width: { ideal: 1280 },
+            height: { ideal: 720 }
+          },
+          audio: false
+        });
+
+        state.stream = stream;
+        videoEl.srcObject = stream;
+        await videoEl.play();
+
+        state.mode = 'camera';
+        state.cameraActive = true;
+        state.lastVideoTime = -1;
+        state.smoothedPoses = [];
+        updateControlsUI();
+        setStatus('statusReady', 'bg-emerald-400');
+      } catch (err) {
+        const name = err && err.name ? err.name : '';
+        if (name === 'NotAllowedError' || name === 'PermissionDeniedError') {
+          showToast(t('errPermDenied'));
+        } else if (name === 'NotFoundError' || name === 'DevicesNotFoundError') {
+          showToast(t('errNoCam'));
+        } else {
+          showToast(t('errCamGeneric'));
+        }
+        state.mode = 'demo';
+        state.cameraActive = false;
+        updateControlsUI();
+      } finally {
+        loadingOverlay.classList.add('hidden');
+      }
+    }
+
+    function stopCameraStreamOnly() {
+      if (state.stream) {
+        state.stream.getTracks().forEach(track => track.stop());
+        state.stream = null;
+      }
+      videoEl.srcObject = null;
+    }
+
+    function stopCameraToDemo() {
+      stopCameraStreamOnly();
+      state.cameraActive = false;
+      state.mode = 'demo';
+      state.smoothedPoses = [];
+      updateControlsUI();
+      setStatus('statusDemo', 'bg-cyan-400');
+    }
+
+    function smoothPoseList(rawPoses) {
+      if (!state.smooth || state.smoothedPoses.length !== rawPoses.length) {
+        state.smoothedPoses = rawPoses.map(pose =>
+          pose.map(p => ({ x: p.x, y: p.y, z: p.z, visibility: p.visibility ?? 1 }))
+        );
+        return state.smoothedPoses;
+      }
+      const alpha = 0.55;
+      for (let k = 0; k < rawPoses.length; k++) {
+        const prevPose = state.smoothedPoses[k];
+        const currPose = rawPoses[k];
+        for (let i = 0; i < currPose.length; i++) {
+          prevPose[i].x += alpha * (currPose[i].x - prevPose[i].x);
+          prevPose[i].y += alpha * (currPose[i].y - prevPose[i].y);
+          prevPose[i].z += alpha * (currPose[i].z - prevPose[i].z);
+          prevPose[i].visibility = currPose[i].visibility ?? 1;
+        }
+      }
+      return state.smoothedPoses;
+    }
+
+    // Animated demo pose generator
+    function getDemoLandmarks(timeSec) {
+      const pts = Array.from({ length: 33 }, () => ({ x: 0.5, y: 0.5, z: 0, visibility: 0.98 }));
+      const set = (idx, x, y) => { pts[idx] = { x, y, z: 0, visibility: 0.99 }; };
+
+      const phase = timeSec * 2.5;
+      const s = Math.sin(phase);
+      const u = (s + 1) * 0.5;
+
+      let hipY = 0.54, shoulderY = 0.31, headY = 0.21;
+      let lShoulderX = 0.43, rShoulderX = 0.57;
+      let lHipX = 0.45, rHipX = 0.55;
+      let lElbow = [0.36, 0.43], rElbow = [0.64, 0.43];
+      let lWrist = [0.33, 0.55], rWrist = [0.67, 0.55];
+      let lKnee = [0.44, 0.70], rKnee = [0.56, 0.70];
+      let lAnkle = [0.44, 0.86], rAnkle = [0.56, 0.86];
+
+      if (state.demoPose === 'jumpingJacks') {
+        const bounce = -Math.abs(s) * 0.032;
+        hipY += bounce; shoulderY += bounce; headY += bounce;
+        const armAngle = -0.35 + u * 2.65;
+        const upperArm = 0.135, foreArm = 0.125;
+
+        lElbow = [lShoulderX - Math.sin(armAngle) * upperArm, shoulderY + Math.cos(armAngle) * upperArm];
+        lWrist = [lElbow[0] - Math.sin(armAngle + 0.15) * foreArm, lElbow[1] + Math.cos(armAngle + 0.15) * foreArm];
+        rElbow = [rShoulderX + Math.sin(armAngle) * upperArm, shoulderY + Math.cos(armAngle) * upperArm];
+        rWrist = [rElbow[0] + Math.sin(armAngle + 0.15) * foreArm, rElbow[1] + Math.cos(armAngle + 0.15) * foreArm];
+
+        const legSpread = 0.02 + u * 0.11;
+        lKnee = [lHipX - legSpread * 0.55, hipY + 0.165];
+        lAnkle = [lHipX - legSpread, hipY + 0.325];
+        rKnee = [rHipX + legSpread * 0.55, hipY + 0.165];
+        rAnkle = [rHipX + legSpread, hipY + 0.325];
+      } else if (state.demoPose === 'squat') {
+        const depth = u * 0.15;
+        hipY = 0.54 + depth;
+        shoulderY = 0.31 + depth * 0.9;
+        headY = 0.21 + depth * 0.88;
+
+        lElbow = [lShoulderX - 0.05 - u * 0.04, shoulderY + 0.11 - u * 0.06];
+        lWrist = [lElbow[0] - 0.03, lElbow[1] + 0.09 - u * 0.11];
+        rElbow = [rShoulderX + 0.05 + u * 0.04, shoulderY + 0.11 - u * 0.06];
+        rWrist = [rElbow[0] + 0.03, rElbow[1] + 0.09 - u * 0.11];
+
+        lKnee = [lHipX - 0.06 - u * 0.065, 0.70 + depth * 0.12];
+        rKnee = [rHipX + 0.06 + u * 0.065, 0.70 + depth * 0.12];
+        lAnkle = [lHipX - 0.06, 0.87];
+        rAnkle = [rHipX + 0.06, 0.87];
+      } else if (state.demoPose === 'wave') {
+        const sway = s * 0.014;
+        lShoulderX += sway; rShoulderX += sway;
+        lElbow = [lShoulderX - 0.05, shoulderY + 0.13];
+        lWrist = [lElbow[0] - 0.02, lElbow[1] + 0.12];
+        rElbow = [rShoulderX + 0.11, shoulderY - 0.03];
+        rWrist = [rElbow[0] + 0.03 + Math.sin(timeSec * 7.5) * 0.065, rElbow[1] - 0.125];
+        lKnee = [lHipX - 0.02, 0.70]; rKnee = [rHipX + 0.02, 0.70];
+        lAnkle = [lHipX - 0.03, 0.87]; rAnkle = [rHipX + 0.03, 0.87];
+      } else if (state.demoPose === 'yoga') {
+        const breathe = s * 0.008;
+        shoulderY += breathe; headY += breathe;
+        lElbow = [lShoulderX - 0.09, shoulderY - 0.07];
+        lWrist = [0.49, headY - 0.11];
+        rElbow = [rShoulderX + 0.09, shoulderY - 0.07];
+        rWrist = [0.51, headY - 0.11];
+        lKnee = [lHipX, 0.70]; lAnkle = [lHipX, 0.87];
+        rKnee = [rHipX + 0.12, 0.63]; rAnkle = [lHipX + 0.025, 0.69];
+      }
+
+      const headX = (lShoulderX + rShoulderX) * 0.5;
+      set(0, headX, headY);
+      set(1, headX - 0.012, headY - 0.012); set(2, headX - 0.020, headY - 0.012);
+      set(3, headX - 0.028, headY - 0.010); set(4, headX + 0.012, headY - 0.012);
+      set(5, headX + 0.020, headY - 0.012); set(6, headX + 0.028, headY - 0.010);
+      set(7, headX - 0.038, headY - 0.004); set(8, headX + 0.038, headY - 0.004);
+      set(9, headX - 0.014, headY + 0.018); set(10, headX + 0.014, headY + 0.018);
+
+      set(11, lShoulderX, shoulderY); set(12, rShoulderX, shoulderY);
+      set(23, lHipX, hipY); set(24, rHipX, hipY);
+
+      set(13, lElbow[0], lElbow[1]); set(15, lWrist[0], lWrist[1]);
+      set(17, lWrist[0] - 0.014, lWrist[1] + 0.022); set(19, lWrist[0] - 0.004, lWrist[1] + 0.028);
+      set(21, lWrist[0] + 0.010, lWrist[1] + 0.018);
+
+      set(14, rElbow[0], rElbow[1]); set(16, rWrist[0], rWrist[1]);
+      set(18, rWrist[0] + 0.014, rWrist[1] + 0.022); set(20, rWrist[0] + 0.004, rWrist[1] + 0.028);
+      set(22, rWrist[0] - 0.010, rWrist[1] + 0.018);
+
+      set(25, lKnee[0], lKnee[1]); set(27, lAnkle[0], lAnkle[1]);
+      set(29, lAnkle[0] - 0.01, lAnkle[1] + 0.022); set(31, lAnkle[0] - 0.035, lAnkle[1] + 0.025);
+
+      set(26, rKnee[0], rKnee[1]); set(28, rAnkle[0], rAnkle[1]);
+      set(30, rAnkle[0] + 0.01, rAnkle[1] + 0.022); set(32, rAnkle[0] + 0.035, rAnkle[1] + 0.025);
+
+      return pts;
+    }
+
+    function computeAngleDeg(a, b, c) {
+      const baX = a.x - b.x, baY = a.y - b.y;
+      const bcX = c.x - b.x, bcY = c.y - b.y;
+      const magBA = Math.hypot(baX, baY);
+      const magBC = Math.hypot(bcX, bcY);
+      if (magBA < 1e-4 || magBC < 1e-4) return null;
+      const cosVal = Math.max(-1, Math.min(1, (baX * bcX + baY * bcY) / (magBA * magBC)));
+      return Math.round((Math.acos(cosVal) * 180) / Math.PI);
+    }
+
+    // Update live shoulder balance & rep counter from primary body
+    function updatePostureAndReps(lm) {
+      if (!state.showMetrics || !lm || lm.length < 29) return;
+      const minVis = state.minConfidence;
+
+      // Shoulder levelness
+      const lSh = lm[11], rSh = lm[12];
+      if ((lSh.visibility ?? 1) >= minVis && (rSh.visibility ?? 1) >= minVis) {
+        const tiltDeg = Math.round(Math.abs(Math.atan2(rSh.y - lSh.y, rSh.x - lSh.x) * (180 / Math.PI)));
+        const normTilt = tiltDeg > 90 ? 180 - tiltDeg : tiltDeg;
+        if (normTilt <= 5) {
+          postureDot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-400';
+          postureValue.textContent = t('postureLevel');
+        } else {
+          postureDot.className = 'w-1.5 h-1.5 rounded-full bg-amber-400';
+          postureValue.textContent = `${t('postureTilt')} ${normTilt}°`;
+        }
+      }
+
+      // Exercise rep counter
+      if (state.exercise === 'jumpingJacks') {
+        const lWr = lm[15], rWr = lm[16];
+        if ((lWr.visibility ?? 1) >= minVis && (rWr.visibility ?? 1) >= minVis &&
+            (lSh.visibility ?? 1) >= minVis && (rSh.visibility ?? 1) >= minVis) {
+          const handsUp = lWr.y < lSh.y - 0.06 && rWr.y < rSh.y - 0.06;
+          const handsDown = lWr.y > lSh.y + 0.08 && rWr.y > rSh.y + 0.08;
+          if (handsUp && state.repStage === 'down') {
+            state.repStage = 'up';
+          } else if (handsDown && state.repStage === 'up') {
+            state.repStage = 'down';
+            state.repCount += 1;
+            repCountValue.textContent = String(state.repCount);
+          }
+        }
+      } else if (state.exercise === 'squat') {
+        const lHip = lm[23], lKnee = lm[25], lAnk = lm[27];
+        const rHip = lm[24], rKnee = lm[26], rAnk = lm[28];
+        const leftOk = (lHip.visibility ?? 1) >= minVis && (lKnee.visibility ?? 1) >= minVis && (lAnk.visibility ?? 1) >= minVis;
+        const rightOk = (rHip.visibility ?? 1) >= minVis && (rKnee.visibility ?? 1) >= minVis && (rAnk.visibility ?? 1) >= minVis;
+        if (leftOk || rightOk) {
+          const degL = leftOk ? computeAngleDeg(lHip, lKnee, lAnk) : null;
+          const degR = rightOk ? computeAngleDeg(rHip, rKnee, rAnk) : null;
+          const kneeDeg = degL !== null && degR !== null ? (degL + degR) / 2 : (degL ?? degR);
+          if (kneeDeg !== null) {
+            if (kneeDeg < 130 && state.repStage === 'down') {
+              state.repStage = 'up';
+            } else if (kneeDeg > 160 && state.repStage === 'up') {
+              state.repStage = 'down';
+              state.repCount += 1;
+              repCountValue.textContent = String(state.repCount);
+            }
+          }
+        }
+      }
+    }
+
+    function drawDarkBackdrop(w, h) {
+      const grad = ctx.createRadialGradient(w * 0.5, h * 0.45, 24, w * 0.5, h * 0.5, Math.max(w, h) * 0.8);
+      grad.addColorStop(0, '#111a2e');
+      grad.addColorStop(1, '#060912');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.045)';
+      ctx.lineWidth = 1;
+      const step = 48;
+      ctx.beginPath();
+      for (let x = (w % step) / 2; x < w; x += step) {
+        ctx.moveTo(x, 0); ctx.lineTo(x, h);
+      }
+      for (let y = (h % step) / 2; y < h; y += step) {
+        ctx.moveTo(0, y); ctx.lineTo(w, y);
+      }
+      ctx.stroke();
+    }
+
+    function drawViewfinderCorners(w, h) {
+      const pad = 20;
+      const len = 18;
+      ctx.save();
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
+      ctx.lineWidth = 1.5;
+      ctx.lineCap = 'round';
+      const corners = [
+        [[pad, pad + len], [pad, pad], [pad + len, pad]],
+        [[w - pad - len, pad], [w - pad, pad], [w - pad, pad + len]],
+        [[pad, h - pad - len], [pad, h - pad], [pad + len, h - pad]],
+        [[w - pad - len, h - pad], [w - pad, h - pad], [w - pad, h - pad - len]]
+      ];
+      for (const pts of corners) {
+        ctx.beginPath();
+        ctx.moveTo(pts[0][0], pts[0][1]);
+        ctx.lineTo(pts[1][0], pts[1][1]);
+        ctx.lineTo(pts[2][0], pts[2][1]);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    function drawDemoSilhouette(mapped) {
+      if (state.skeletonOnly) return;
+      ctx.save();
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.11)';
+      ctx.fillStyle = 'rgba(148, 163, 184, 0.11)';
+
+      const nose = mapped[0], lSh = mapped[11], rSh = mapped[12];
+      const shoulderDist = Math.hypot(rSh.x - lSh.x, rSh.y - lSh.y);
+      ctx.beginPath();
+      ctx.arc(nose.x, nose.y, shoulderDist * 0.34, 0, Math.PI * 2);
+      ctx.fill();
+
+      const lHip = mapped[23], rHip = mapped[24];
+      ctx.beginPath();
+      ctx.moveTo(lSh.x, lSh.y);
+      ctx.lineTo(rSh.x, rSh.y);
+      ctx.lineTo(rHip.x, rHip.y);
+      ctx.lineTo(lHip.x, lHip.y);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.lineWidth = Math.max(12, shoulderDist * 0.24);
+      const limbs = [[11, 13, 15], [12, 14, 16], [23, 25, 27], [24, 26, 28]];
+      for (const [a, b, c] of limbs) {
+        ctx.beginPath();
+        ctx.moveTo(mapped[a].x, mapped[a].y);
+        ctx.lineTo(mapped[b].x, mapped[b].y);
+        ctx.lineTo(mapped[c].x, mapped[c].y);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    function drawSkeleton(landmarks, mapPoint, isPrimary = true) {
+      const theme = THEMES[state.theme] || THEMES.neon;
+      const minVis = state.minConfidence;
+      const mapped = landmarks.map(lm => {
+        const p = mapPoint(lm.x, lm.y);
+        return { x: p.x, y: p.y, v: lm.visibility ?? 1 };
+      });
+
+      if (state.mode === 'demo' && isPrimary) {
+        drawDemoSilhouette(mapped);
+      }
+
+      const connections = state.showFace
+        ? BODY_CONNECTIONS.concat(FACE_CONNECTIONS)
+        : BODY_CONNECTIONS;
+
+      // Draw translucent geometric angle arcs first (behind bones)
+      if (state.showAngles) {
+        ctx.save();
+        for (const j of ANGLE_JOINTS) {
+          const pA = mapped[j.a], pB = mapped[j.b], pC = mapped[j.c];
+          if (!pA || !pB || !pC || pA.v < minVis || pB.v < minVis || pC.v < minVis) continue;
+          const a1 = Math.atan2(pA.y - pB.y, pA.x - pB.x);
+          const a2 = Math.atan2(pC.y - pB.y, pC.x - pB.x);
+          let diff = a2 - a1;
+          while (diff > Math.PI) diff -= Math.PI * 2;
+          while (diff < -Math.PI) diff += Math.PI * 2;
+
+          ctx.beginPath();
+          ctx.moveTo(pB.x, pB.y);
+          ctx.arc(pB.x, pB.y, 18, a1, a1 + diff, diff < 0);
+          ctx.closePath();
+          ctx.fillStyle = theme.arc;
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      // Draw bones
+      ctx.save();
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+
+      for (const conn of connections) {
+        const pA = mapped[conn.a], pB = mapped[conn.b];
+        if (!pA || !pB || pA.v < minVis || pB.v < minVis) continue;
+
+        const color = theme[conn.part] || theme.torso;
+        ctx.strokeStyle = color;
+        ctx.lineWidth = conn.part === 'face' ? Math.max(1.5, state.boneThickness * 0.5) : state.boneThickness;
+        ctx.shadowColor = theme.glow ? color : 'transparent';
+        ctx.shadowBlur = theme.glow ? 12 : 0;
+
+        ctx.beginPath();
+        ctx.moveTo(pA.x, pA.y);
+        ctx.lineTo(pB.x, pB.y);
+        ctx.stroke();
+      }
+
+      // Neck connector when face hidden
+      if (!state.showFace) {
+        const nose = mapped[0], lSh = mapped[11], rSh = mapped[12];
+        if (nose && lSh && rSh && nose.v >= minVis && lSh.v >= minVis && rSh.v >= minVis) {
+          ctx.strokeStyle = theme.torso;
+          ctx.lineWidth = Math.max(2, state.boneThickness * 0.8);
+          ctx.shadowColor = theme.glow ? theme.torso : 'transparent';
+          ctx.shadowBlur = theme.glow ? 10 : 0;
+          ctx.beginPath();
+          ctx.moveTo((lSh.x + rSh.x) * 0.5, (lSh.y + rSh.y) * 0.5);
+          ctx.lineTo(nose.x, nose.y);
+          ctx.stroke();
+        }
+      }
+
+      // Joints
+      const jointRadius = Math.max(3.2, state.boneThickness * 1.1);
+      for (let i = 0; i < mapped.length; i++) {
+        if (!state.showFace && i > 0 && i <= 10) continue;
+        const p = mapped[i];
+        if (p.v < minVis) continue;
+
+        const r = i === 0 ? jointRadius * 1.15 : (i <= 10 ? jointRadius * 0.55 : jointRadius);
+        ctx.shadowColor = theme.glow ? theme.jointRing : 'transparent';
+        ctx.shadowBlur = theme.glow ? 8 : 0;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+        ctx.fillStyle = theme.jointFill;
+        ctx.fill();
+        ctx.lineWidth = 1.8;
+        ctx.strokeStyle = theme.jointRing;
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      // Angle degree badges
+      if (state.showAngles) {
+        ctx.save();
+        ctx.font = '600 10.5px Inter, system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+
+        for (const j of ANGLE_JOINTS) {
+          const pA = mapped[j.a], pB = mapped[j.b], pC = mapped[j.c];
+          if (!pA || !pB || !pC || pA.v < minVis || pB.v < minVis || pC.v < minVis) continue;
+          const deg = computeAngleDeg(pA, pB, pC);
+          if (deg === null) continue;
+
+          const ox = pB.x + (j.b % 2 === 1 ? -26 : 26);
+          const oy = pB.y - 11;
+          ctx.fillStyle = 'rgba(10, 15, 28, 0.8)';
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.16)';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.roundRect(ox - 17, oy - 9.5, 34, 19, 9.5);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = '#f1f5f9';
+          ctx.fillText(`${deg}°`, ox, oy + 0.5);
+        }
+        ctx.restore();
+      }
+
+      if (isPrimary) {
+        let visibleCount = 0;
+        for (let i = 0; i < mapped.length; i++) {
+          if (mapped[i].v >= minVis) visibleCount++;
+        }
+        landmarkBadge.textContent = `${visibleCount}/33`;
+      }
+    }
+
+    function renderLoop(now) {
+      const rect = canvasEl.parentElement.getBoundingClientRect();
+      const viewW = rect.width;
+      const viewH = rect.height;
+
+      state.frameCount++;
+      if (now - state.lastFpsTime >= 500) {
+        state.fps = Math.round((state.frameCount * 1000) / (now - state.lastFpsTime));
+        fpsBadge.textContent = `${state.fps} FPS`;
+        state.frameCount = 0;
+        state.lastFpsTime = now;
+      }
+
+      if (state.mode === 'camera' && state.cameraActive && videoEl.readyState >= 2) {
+        const vw = videoEl.videoWidth || 640;
+        const vh = videoEl.videoHeight || 480;
+        const scale = Math.max(viewW / vw, viewH / vh);
+        const drawW = vw * scale;
+        const drawH = vh * scale;
+        const offsetX = (viewW - drawW) * 0.5;
+        const offsetY = (viewH - drawH) * 0.5;
+        const shouldMirror = state.facingMode === 'user' && state.mirrorFront;
+
+        if (state.skeletonOnly) {
+          drawDarkBackdrop(viewW, viewH);
+        } else {
+          ctx.save();
+          if (shouldMirror) {
+            ctx.translate(viewW, 0);
+            ctx.scale(-1, 1);
+          }
+          ctx.drawImage(videoEl, offsetX, offsetY, drawW, drawH);
+          ctx.restore();
+        }
+
+        const mapPoint = (nx, ny) => {
+          const px = offsetX + nx * drawW;
+          const py = offsetY + ny * drawH;
+          return { x: shouldMirror ? viewW - px : px, y: py };
+        };
+
+        if (state.poseLandmarker && videoEl.currentTime !== state.lastVideoTime) {
+          state.lastVideoTime = videoEl.currentTime;
+          try {
+            const result = state.poseLandmarker.detectForVideo(videoEl, now);
+            if (result && result.landmarks && result.landmarks.length > 0) {
+              const smoothed = smoothPoseList(result.landmarks);
+              setStatus('statusTracked', 'bg-emerald-400');
+              smoothed.forEach((pose, idx) => drawSkeleton(pose, mapPoint, idx === 0));
+              updatePostureAndReps(smoothed[0]);
+            } else {
+              state.smoothedPoses = [];
+              setStatus('statusSearch', 'bg-amber-400');
+              landmarkBadge.textContent = '0/33';
+            }
+          } catch (e) {}
+        } else if (state.smoothedPoses.length > 0) {
+          state.smoothedPoses.forEach((pose, idx) => drawSkeleton(pose, mapPoint, idx === 0));
+        }
+      } else {
+        drawDarkBackdrop(viewW, viewH);
+        drawViewfinderCorners(viewW, viewH);
+        const demoPts = getDemoLandmarks(now * 0.001);
+        const boxSize = Math.min(viewW * 0.9, viewH * 0.76);
+        const ox = (viewW - boxSize) * 0.5;
+        const oy = (viewH - boxSize) * 0.51;
+        const mapPoint = (nx, ny) => ({ x: ox + nx * boxSize, y: oy + ny * boxSize });
+
+        drawSkeleton(demoPts, mapPoint, true);
+        updatePostureAndReps(demoPts);
+      }
+
+      state.rafId = requestAnimationFrame(renderLoop);
+    }
+
+    // Event Listeners
+    cameraBtn.addEventListener('click', () => {
+      if (state.mode === 'camera') stopCameraToDemo();
+      else startCamera();
+    });
+
+    demoToggleBtn.addEventListener('click', () => {
+      if (state.mode === 'camera') stopCameraToDemo();
+      else startCamera();
+    });
+
+    flipCameraBtn.addEventListener('click', async () => {
+      if (state.mode !== 'camera') return;
+      state.facingMode = state.facingMode === 'user' ? 'environment' : 'user';
+      await startCamera();
+    });
+
+    snapshotBtn.addEventListener('click', () => {
+      try {
+        flashLayer.classList.remove('flash-anim');
+        void flashLayer.offsetWidth;
+        flashLayer.classList.add('flash-anim');
+
+        const dataUrl = canvasEl.toDataURL('image/png');
+        const link = document.createElement('a');
+        link.download = `coachi-${Date.now()}.png`;
+        link.href = dataUrl;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        showToast(t('snapshotSaved'), 2400);
+      } catch (e) {
+        showToast(t('snapshotErr'));
+      }
+    });
+
+    langToggleBtn.addEventListener('click', () => {
+      state.lang = state.lang === 'fa' ? 'en' : 'fa';
+      applyLanguage();
+      savePrefs();
+    });
+
+    settingsBtn.addEventListener('click', () => {
+      settingsPanel.classList.toggle('hidden');
+    });
+
+    closeSettingsBtn.addEventListener('click', () => {
+      settingsPanel.classList.add('hidden');
+    });
+
+    toastCloseBtn.addEventListener('click', hideToast);
+
+    exerciseCycleBtn.addEventListener('click', () => {
+      state.exercise = state.exercise === 'jumpingJacks' ? 'squat' : 'jumpingJacks';
+      state.repCount = 0;
+      state.repStage = 'down';
+      repCountValue.textContent = '0';
+      exerciseLabel.textContent = state.exercise === 'squat' ? t('exSquat') : t('exJumpingJacks');
+    });
+
+    resetRepsBtn.addEventListener('click', () => {
+      state.repCount = 0;
+      state.repStage = 'down';
+      repCountValue.textContent = '0';
+    });
+
+    // Demo pose selector
+    document.querySelectorAll('.demo-pose-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.demoPose = btn.dataset.pose;
+        if (state.demoPose === 'squat' || state.demoPose === 'jumpingJacks') {
+          state.exercise = state.demoPose;
+          state.repCount = 0;
+          state.repStage = 'down';
+          repCountValue.textContent = '0';
+          exerciseLabel.textContent = state.exercise === 'squat' ? t('exSquat') : t('exJumpingJacks');
+        }
+        document.querySelectorAll('.demo-pose-btn').forEach(b => {
+          b.className = 'demo-pose-btn px-3 py-1.5 rounded-full text-xs font-medium text-slate-300 hover:text-white whitespace-nowrap transition';
+        });
+        btn.className = 'demo-pose-btn px-3 py-1.5 rounded-full text-xs font-medium bg-white/15 text-white whitespace-nowrap transition';
+      });
+    });
+
+    // Theme selector
+    document.querySelectorAll('.theme-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.theme = btn.dataset.theme;
+        syncSettingsInputs();
+        savePrefs();
+      });
+    });
+
+    // Model quality selector
+    document.querySelectorAll('.model-btn').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        if (state.modelQuality === btn.dataset.model) return;
+        state.modelQuality = btn.dataset.model;
+        syncSettingsInputs();
+        savePrefs();
+        if (state.mode === 'camera') {
+          await ensurePoseLandmarker(true);
+        }
+      });
+    });
+
+    // Max people selector
+    document.querySelectorAll('.poses-btn').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const n = Number(btn.dataset.poses);
+        if (state.numPoses === n) return;
+        state.numPoses = n;
+        syncSettingsInputs();
+        savePrefs();
+        if (state.mode === 'camera') {
+          await ensurePoseLandmarker(true);
+        }
+      });
+    });
+
+    // Switches & Sliders
+    toggleAngles.addEventListener('change', () => { state.showAngles = toggleAngles.checked; savePrefs(); });
+    toggleMetrics.addEventListener('change', () => {
+      state.showMetrics = toggleMetrics.checked;
+      metricsCard.classList.toggle('hidden', !state.showMetrics);
+      savePrefs();
+    });
+    toggleMirror.addEventListener('change', () => { state.mirrorFront = toggleMirror.checked; savePrefs(); });
+    toggleSkeletonOnly.addEventListener('change', () => { state.skeletonOnly = toggleSkeletonOnly.checked; savePrefs(); });
+    toggleFace.addEventListener('change', () => { state.showFace = toggleFace.checked; savePrefs(); });
+    toggleSmooth.addEventListener('change', () => { state.smooth = toggleSmooth.checked; savePrefs(); });
+
+    thicknessSlider.addEventListener('input', () => {
+      state.boneThickness = Number(thicknessSlider.value);
+      thicknessVal.textContent = `${state.boneThickness} px`;
+      savePrefs();
+    });
+
+    confidenceSlider.addEventListener('input', () => {
+      state.minConfidence = Number(confidenceSlider.value) / 100;
+      confidenceVal.textContent = `${confidenceSlider.value}%`;
+      savePrefs();
+    });
+
+    // Init
+    syncSettingsInputs();
+    applyLanguage();
+    state.rafId = requestAnimationFrame(renderLoop);
+  </script>
+</body>
+</html>

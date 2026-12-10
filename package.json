@@ -1,0 +1,9 @@
+{
+  "name": "coachi",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Coachi - a semi personal trainer that watches your workout through the camera and helps athletes perform every rep with correct form (MediaPipe Pose Landmarker, live skeleton, joint angles, rep counter; FA/EN)",
+  "scripts": {
+    "dev": "npx serve ."
+  }
+}
