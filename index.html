@@ -129,7 +129,6 @@
 
     <!-- ==================== VIEW 2: MINIMAL SEMI-TRAINER HUD ==================== -->
     <div id="trackerView" class="hidden absolute inset-0 z-20 pointer-events-none">
-      <!-- Top Bar -->
       <header class="absolute top-0 left-0 right-0 z-20 p-3.5 sm:p-5 flex items-center justify-between gap-2 pointer-events-none">
         <div class="flex items-center gap-2 pointer-events-auto">
           <button id="homeBtn" type="button" class="surface hover:bg-white/10 active:scale-95 transition w-9 h-9 rounded-full text-white/80 flex items-center justify-center" aria-label="Home">
@@ -174,11 +173,11 @@
       <!-- Minimal Single-Line Live Coach Cue -->
       <div id="coachCuePill" class="absolute top-28 sm:top-20 left-1/2 -translate-x-1/2 z-20 surface rounded-full px-4 py-1.5 flex items-center gap-2 transition-colors duration-200 max-w-[88vw]">
         <span id="coachCueDot" class="w-1.5 h-1.5 rounded-full bg-white/70 shrink-0"></span>
-        <span id="coachCueText" class="text-[11px] sm:text-xs font-medium text-white/90 truncate">آماده برای شروع</span>
+        <span id="coachCueText" class="text-[11px] sm:text-xs font-medium text-white/90 truncate">در کادر بایست و شروع کن</span>
       </div>
 
-      <!-- Minimal Floating Rep + Live ROM Hairline Pill -->
-      <div id="metricsCard" class="absolute bottom-24 left-1/2 -translate-x-1/2 z-20 surface rounded-2xl px-4 py-2 flex flex-col gap-1.5 min-w-[190px] pointer-events-auto">
+      <!-- Minimal Floating Rep + Speed + ROM Hairline Pill -->
+      <div id="metricsCard" class="absolute bottom-24 left-1/2 -translate-x-1/2 z-20 surface rounded-2xl px-4 py-2 flex flex-col gap-1.5 min-w-[220px] pointer-events-auto">
         <div class="flex items-center justify-between gap-3">
           <div class="flex items-center gap-1.5">
             <span id="postureDot" class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
@@ -187,6 +186,7 @@
           <div class="flex items-center gap-1.5">
             <span id="exerciseLabel" class="text-[11px] text-white/50">اسکات</span>
             <span id="repCountValue" class="text-xs font-semibold font-mono text-white" dir="ltr">0</span>
+            <span id="liveSpeedPill" class="text-[10px] font-mono text-cyan-300/90" dir="ltr"></span>
             <span id="lastCompletionPill" class="text-[10px] font-mono text-emerald-300" dir="ltr"></span>
           </div>
           <button id="resetRepsBtn" type="button" class="text-white/40 hover:text-white transition" aria-label="Reset">
@@ -195,7 +195,6 @@
             </svg>
           </button>
         </div>
-        <!-- Live ROM Depth / Extension Hairline -->
         <div class="w-full h-0.5 rounded-full bg-white/10 overflow-hidden">
           <div id="liveRomBar" class="h-full bg-emerald-400 transition-all duration-75" style="width: 0%"></div>
         </div>
@@ -208,7 +207,6 @@
           <button id="closeSettingsBtn" type="button" class="text-white/45 hover:text-white text-base leading-none px-1" aria-label="Close">&times;</button>
         </div>
 
-        <!-- Theme -->
         <div>
           <span class="block text-[11px] text-white/45 mb-2" data-i18n="themeLabel">استایل</span>
           <div class="grid grid-cols-2 gap-1.5">
@@ -219,7 +217,6 @@
           </div>
         </div>
 
-        <!-- Model & People -->
         <div class="grid grid-cols-2 gap-2 pt-2 border-t border-white/10">
           <div>
             <span class="block text-[11px] text-white/45 mb-1.5" data-i18n="modelLabel">مدل</span>
@@ -238,7 +235,6 @@
           </div>
         </div>
 
-        <!-- Switches -->
         <div class="space-y-2.5 pt-2 border-t border-white/10 text-xs">
           <div class="flex items-center justify-between">
             <span class="text-white/80" data-i18n="optCoachColor">رنگ هوشمند فرم</span>
@@ -278,7 +274,6 @@
           </div>
         </div>
 
-        <!-- Sliders -->
         <div class="space-y-3 pt-2 border-t border-white/10">
           <div>
             <div class="flex justify-between text-[11px] mb-1">
@@ -297,7 +292,7 @@
         </div>
       </aside>
 
-      <!-- Minimal Bottom Dock -->
+      <!-- Minimal Bottom Dock (Stop Set -> Opens Report) -->
       <footer class="absolute bottom-0 left-0 right-0 z-20 p-4 pb-6 sm:pb-5 flex items-center justify-center pointer-events-none">
         <div class="surface rounded-full p-1.5 flex items-center gap-1.5 pointer-events-auto">
           <button id="flipCameraBtn" type="button" class="w-10 h-10 rounded-full hover:bg-white/10 active:scale-95 transition text-white/75 flex items-center justify-center disabled:opacity-30" aria-label="Flip Camera">
@@ -317,16 +312,16 @@
             </svg>
           </button>
 
-          <button id="finishSessionBtn" type="button" class="h-10 px-4 rounded-full bg-white/10 hover:bg-white/15 active:scale-95 transition text-white font-medium text-xs">
-            <span data-i18n="finishBtn">گزارش</span>
+          <button id="finishSessionBtn" type="button" class="h-10 px-4 rounded-full bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/35 active:scale-95 transition text-rose-200 font-medium text-xs">
+            <span data-i18n="finishBtn">توقف و گزارش</span>
           </button>
         </div>
       </footer>
     </div>
 
-    <!-- ==================== VIEW 3: MINIMAL COACH REPORT ==================== -->
+    <!-- ==================== VIEW 3: COACH REPORT & BIOMECHANICAL CHARTS ==================== -->
     <section id="summaryView" class="hidden absolute inset-0 z-30 bg-[#05070c]/96 backdrop-blur-xl overflow-y-auto no-scrollbar p-5 sm:p-8">
-      <div class="max-w-2xl w-full mx-auto pb-10 space-y-6 fade-in">
+      <div class="max-w-3xl w-full mx-auto pb-12 space-y-5 fade-in">
         <div class="flex items-center justify-between">
           <div>
             <span id="summaryExerciseTag" class="text-[11px] font-medium text-emerald-300">اسکات</span>
@@ -353,64 +348,88 @@
           <div class="flex-1 min-w-0">
             <div id="summaryVerdict" class="text-sm sm:text-base font-semibold text-white">عملکرد عالی</div>
             <p id="coachSummaryTip" class="text-xs text-white/55 mt-1 leading-relaxed"></p>
-            <div class="flex items-center gap-4 mt-2.5 text-xs text-white/50">
+            <div class="flex flex-wrap items-center gap-x-4 gap-y-1 mt-2.5 text-xs text-white/50">
               <span><span data-i18n="metaReps">تعداد:</span> <strong id="summaryTotalReps" class="font-mono text-white ms-1" dir="ltr">0</strong></span>
               <span><span data-i18n="metaDuration">زمان:</span> <strong id="summaryDuration" class="font-mono text-white ms-1" dir="ltr">0s</strong></span>
+              <span><span data-i18n="metaPeakAngle">اوج زاویه:</span> <strong id="summaryPeakAngle" class="font-mono text-cyan-300 ms-1" dir="ltr">0°</strong></span>
             </div>
           </div>
         </div>
 
-        <!-- 3 Minimal KPI Tiles -->
-        <div class="grid grid-cols-3 gap-2.5 sm:gap-3">
-          <div class="card-minimal rounded-2xl p-3.5 sm:p-4 space-y-2">
-            <span class="block text-[11px] text-white/45" data-i18n="kpiSpeed">سرعت</span>
+        <!-- 4 KPI Tiles: Speed/Tempo, Form Accuracy, ROM Completion, L/R Symmetry -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
+          <div class="card-minimal rounded-2xl p-3.5 space-y-2">
+            <span class="block text-[11px] text-white/45" data-i18n="kpiSpeed">سرعت و تمپو</span>
             <div class="flex items-baseline gap-1" dir="ltr">
               <span id="kpiSpeedVal" class="text-xl sm:text-2xl font-bold font-mono text-white">0</span>
-              <span class="text-[10px] text-white/40">/m</span>
+              <span class="text-[10px] text-white/40">rep/m</span>
             </div>
             <div class="w-full h-0.5 bg-white/10 rounded-full overflow-hidden">
               <div id="kpiSpeedBar" class="h-full bg-cyan-400 transition-all duration-500" style="width: 0%"></div>
             </div>
-            <div id="kpiSpeedSub" class="text-[10px] text-white/40 truncate">0s</div>
+            <div id="kpiSpeedSub" class="text-[10px] text-white/45 truncate">0s</div>
           </div>
 
-          <div class="card-minimal rounded-2xl p-3.5 sm:p-4 space-y-2">
+          <div class="card-minimal rounded-2xl p-3.5 space-y-2">
             <span class="block text-[11px] text-white/45" data-i18n="kpiAccuracy">دقت فرم</span>
             <div class="text-xl sm:text-2xl font-bold font-mono text-white" id="kpiAccuracyVal" dir="ltr">0%</div>
             <div class="w-full h-0.5 bg-white/10 rounded-full overflow-hidden">
               <div id="kpiAccuracyBar" class="h-full bg-emerald-400 transition-all duration-500" style="width: 0%"></div>
             </div>
-            <div class="text-[10px] text-white/40 truncate" data-i18n="kpiAccuracySub">تقارن و تراز</div>
+            <div class="text-[10px] text-white/45 truncate" data-i18n="kpiAccuracySub">تراز شانه و بدن</div>
           </div>
 
-          <div class="card-minimal rounded-2xl p-3.5 sm:p-4 space-y-2">
-            <span class="block text-[11px] text-white/45" data-i18n="kpiCompletion">تکمیل</span>
+          <div class="card-minimal rounded-2xl p-3.5 space-y-2">
+            <span class="block text-[11px] text-white/45" data-i18n="kpiCompletion">کامل زدن</span>
             <div class="text-xl sm:text-2xl font-bold font-mono text-white" id="kpiCompletionVal" dir="ltr">0%</div>
             <div class="w-full h-0.5 bg-white/10 rounded-full overflow-hidden">
               <div id="kpiCompletionBar" class="h-full bg-violet-400 transition-all duration-500" style="width: 0%"></div>
             </div>
-            <div class="text-[10px] text-white/40 truncate" data-i18n="kpiCompletionSub">دامنه حرکت</div>
+            <div class="text-[10px] text-white/45 truncate" data-i18n="kpiCompletionSub">دامنه حرکتی</div>
+          </div>
+
+          <div class="card-minimal rounded-2xl p-3.5 space-y-2">
+            <span class="block text-[11px] text-white/45" data-i18n="kpiSymmetry">تقارن چپ/راست</span>
+            <div class="text-xl sm:text-2xl font-bold font-mono text-white" id="kpiSymmetryVal" dir="ltr">0%</div>
+            <div class="w-full h-0.5 bg-white/10 rounded-full overflow-hidden">
+              <div id="kpiSymmetryBar" class="h-full bg-amber-400 transition-all duration-500" style="width: 0%"></div>
+            </div>
+            <div class="text-[10px] text-white/45 truncate" data-i18n="kpiSymmetrySub">تعادل دو طرف</div>
           </div>
         </div>
 
-        <!-- 2 Minimal Charts -->
+        <!-- 4 Visualization Charts -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
           <div class="card-minimal rounded-2xl p-4">
-            <h3 class="text-xs font-medium text-white/70 mb-3" data-i18n="chartAccuracyTitle">دقت و تکمیل (%)</h3>
+            <h3 class="text-xs font-medium text-white/70 mb-3" data-i18n="chartAccuracyTitle">دقت و تکمیل هر تکرار (%)</h3>
             <div class="relative h-44 w-full">
               <canvas id="accuracyChart"></canvas>
             </div>
           </div>
 
           <div class="card-minimal rounded-2xl p-4">
-            <h3 class="text-xs font-medium text-white/70 mb-3" data-i18n="chartSpeedTitle">روند سرعت</h3>
+            <h3 class="text-xs font-medium text-white/70 mb-3" data-i18n="chartSpeedTitle">سرعت و تمپو (تکرار/دقیقه)</h3>
             <div class="relative h-44 w-full">
               <canvas id="speedChart"></canvas>
             </div>
           </div>
+
+          <div class="card-minimal rounded-2xl p-4">
+            <h3 class="text-xs font-medium text-white/70 mb-3" data-i18n="chartRadarTitle">پروفایل بیومکانیکی ست</h3>
+            <div class="relative h-48 w-full">
+              <canvas id="radarChart"></canvas>
+            </div>
+          </div>
+
+          <div class="card-minimal rounded-2xl p-4">
+            <h3 class="text-xs font-medium text-white/70 mb-3" data-i18n="chartAngleTitle">منحنی زاویه مفصل در زمان (°)</h3>
+            <div class="relative h-48 w-full">
+              <canvas id="angleChart"></canvas>
+            </div>
+          </div>
         </div>
 
-        <div class="flex items-center justify-center gap-2.5 pt-1">
+        <div class="flex flex-wrap items-center justify-center gap-2.5 pt-1">
           <button id="newSessionBtn" type="button" class="h-10 px-6 rounded-full bg-white text-slate-950 hover:bg-white/90 active:scale-95 transition font-semibold text-xs sm:text-sm" data-i18n="btnNewSession">ست جدید</button>
           <button id="summaryHomeBtn" type="button" class="h-10 px-5 rounded-full surface hover:bg-white/10 active:scale-95 transition font-medium text-xs sm:text-sm text-white/80" data-i18n="btnBackHome">صفحه اصلی</button>
         </div>
@@ -438,6 +457,7 @@
       full: 'https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_full/float16/1/pose_landmarker_full.task'
     };
     const HAND_MODEL_URL = 'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task';
+    const FACE_MODEL_URL = 'https://storage.googleapis.com/mediapipe-models/face_detector/blaze_face_short_range/float16/1/blaze_face_short_range.tflite';
 
     const I18N = {
       fa: {
@@ -450,6 +470,7 @@
         statusDemo: 'نمایشی',
         statusReady: 'آماده',
         statusTracked: 'فعال',
+        statusFaceOnly: 'صورت نزدیک',
         statusSearch: 'جستجو',
         startCamera: 'شروع دوربین',
         stopCamera: 'توقف',
@@ -459,6 +480,7 @@
         poseWave: 'سلام',
         postureLevel: 'تراز',
         cueReady: 'در کادر بایست و شروع کن',
+        cueFaceStepBack: 'صورت دیده شد — گوشی را بگذار و عقب برو',
         cueShoulders: 'شانه‌ها را تراز نگه دار',
         cueSquatDown: 'با کنترل پایین برو',
         cueSquatDeeper: 'کمی پایین‌تر برو تا ۹۰ درجه',
@@ -470,7 +492,7 @@
         cueJacksGood: 'ریتم و دامنه عالی!',
         cueWaveOpen: 'کف دست باز و حرکت روان',
         cueWaveGood: 'سلام تشخیص داده شد!',
-        finishBtn: 'گزارش',
+        finishBtn: 'توقف و گزارش',
         settingsTitle: 'تنظیمات',
         themeLabel: 'استایل',
         themeMinimal: 'سفید',
@@ -495,17 +517,25 @@
         summaryTitle: 'گزارش کوچی',
         metaReps: 'تعداد:',
         metaDuration: 'زمان:',
-        kpiSpeed: 'سرعت',
+        metaPeakAngle: 'اوج زاویه:',
+        kpiSpeed: 'سرعت و تمپو',
         kpiAccuracy: 'دقت فرم',
-        kpiAccuracySub: 'تقارن و تراز',
-        kpiCompletion: 'تکمیل',
-        kpiCompletionSub: 'دامنه حرکت',
-        chartAccuracyTitle: 'دقت و تکمیل (%)',
-        chartSpeedTitle: 'روند سرعت',
+        kpiAccuracySub: 'تراز شانه و بدن',
+        kpiCompletion: 'کامل زدن',
+        kpiCompletionSub: 'دامنه حرکتی',
+        kpiSymmetry: 'تقارن چپ/راست',
+        kpiSymmetrySub: 'تعادل دو طرف',
+        chartAccuracyTitle: 'دقت و تکمیل هر تکرار (%)',
+        chartSpeedTitle: 'سرعت و تمپو (تکرار/دقیقه)',
+        chartRadarTitle: 'پروفایل بیومکانیکی ست',
+        chartAngleTitle: 'منحنی زاویه مفصل در زمان (°)',
         chartAccLabel: 'دقت %',
         chartCompLabel: 'تکمیل %',
         chartSpeedLabel: 'سرعت',
-        secUnit: 'ثانیه / تکرار',
+        radarLabels: ['سرعت', 'دقت فرم', 'دامنه حرکت', 'تقارن', 'ثبات'],
+        tempoDown: 'پایین',
+        tempoUp: 'بالا',
+        secUnit: 'ثانیه/تکرار',
         verdictGreat: 'ست تمیز و دقیق!',
         verdictGood: 'ست خوب — قابل ارتقا',
         verdictStart: 'چند تکرار بزن تا کوچی تحلیل کند',
@@ -514,6 +544,7 @@
         tipForm: 'در حین حرکت، تراز شانه‌ها و تقارن دو سمت بدن را ثابت‌تر نگه دار.',
         tipStart: 'برای دریافت تحلیل مربی، حداقل ۲ تا ۳ تکرار کامل انجام بده.',
         btnNewSession: 'ست جدید',
+        btnNextMove: 'ادامه با حرکت جدید',
         btnBackHome: 'صفحه اصلی',
         loadingModel: 'در حال بارگذاری مدل...',
         loadingCam: 'فعال‌سازی دوربین...',
@@ -535,6 +566,7 @@
         statusDemo: 'Demo',
         statusReady: 'Ready',
         statusTracked: 'Active',
+        statusFaceOnly: 'Close-Up',
         statusSearch: 'Searching',
         startCamera: 'Start Camera',
         stopCamera: 'Stop',
@@ -544,6 +576,7 @@
         poseWave: 'Wave',
         postureLevel: 'Level',
         cueReady: 'Step in frame to begin',
+        cueFaceStepBack: 'Face detected — prop phone & step back',
         cueShoulders: 'Keep shoulders level',
         cueSquatDown: 'Control the descent',
         cueSquatDeeper: 'Go slightly deeper toward 90°',
@@ -555,7 +588,7 @@
         cueJacksGood: 'Great rhythm & range!',
         cueWaveOpen: 'Open palm, smooth wave',
         cueWaveGood: 'Wave detected!',
-        finishBtn: 'Report',
+        finishBtn: 'Stop & Report',
         settingsTitle: 'Settings',
         themeLabel: 'Style',
         themeMinimal: 'White',
@@ -580,17 +613,25 @@
         summaryTitle: 'Coachi Report',
         metaReps: 'Reps:',
         metaDuration: 'Time:',
-        kpiSpeed: 'Speed',
+        metaPeakAngle: 'Peak Angle:',
+        kpiSpeed: 'Speed & Tempo',
         kpiAccuracy: 'Form',
-        kpiAccuracySub: 'Symmetry & balance',
+        kpiAccuracySub: 'Posture & balance',
         kpiCompletion: 'Completion',
         kpiCompletionSub: 'Range of motion',
-        chartAccuracyTitle: 'Form & Completion (%)',
-        chartSpeedTitle: 'Speed Trend',
+        kpiSymmetry: 'L/R Symmetry',
+        kpiSymmetrySub: 'Left vs Right',
+        chartAccuracyTitle: 'Form & Completion per Rep (%)',
+        chartSpeedTitle: 'Speed & Tempo (reps/min)',
+        chartRadarTitle: 'Biomechanical Profile',
+        chartAngleTitle: 'Primary Joint Angle Timeline (°)',
         chartAccLabel: 'Form %',
         chartCompLabel: 'Completion %',
         chartSpeedLabel: 'Speed',
-        secUnit: 's / rep',
+        radarLabels: ['Speed', 'Form', 'Depth', 'Symmetry', 'Stability'],
+        tempoDown: 'down',
+        tempoUp: 'up',
+        secUnit: 's/rep',
         verdictGreat: 'Clean, disciplined set!',
         verdictGood: 'Solid set — room to sharpen',
         verdictStart: 'Complete a few reps for analysis',
@@ -599,6 +640,7 @@
         tipForm: 'Keep shoulders and elbows more symmetrical under movement.',
         tipStart: 'Perform at least 2–3 reps so Coachi can score your speed, form, and range.',
         btnNewSession: 'New Set',
+        btnNextMove: 'Start Next Move',
         btnBackHome: 'Home',
         loadingModel: 'Loading models...',
         loadingCam: 'Starting camera...',
@@ -644,6 +686,7 @@
     const postureValue = document.getElementById('postureValue');
     const exerciseLabel = document.getElementById('exerciseLabel');
     const repCountValue = document.getElementById('repCountValue');
+    const liveSpeedPill = document.getElementById('liveSpeedPill');
     const lastCompletionPill = document.getElementById('lastCompletionPill');
     const resetRepsBtn = document.getElementById('resetRepsBtn');
     const liveRomBar = document.getElementById('liveRomBar');
@@ -678,6 +721,7 @@
     const coachSummaryTip = document.getElementById('coachSummaryTip');
     const summaryTotalReps = document.getElementById('summaryTotalReps');
     const summaryDuration = document.getElementById('summaryDuration');
+    const summaryPeakAngle = document.getElementById('summaryPeakAngle');
     const kpiSpeedVal = document.getElementById('kpiSpeedVal');
     const kpiSpeedBar = document.getElementById('kpiSpeedBar');
     const kpiSpeedSub = document.getElementById('kpiSpeedSub');
@@ -685,6 +729,8 @@
     const kpiAccuracyBar = document.getElementById('kpiAccuracyBar');
     const kpiCompletionVal = document.getElementById('kpiCompletionVal');
     const kpiCompletionBar = document.getElementById('kpiCompletionBar');
+    const kpiSymmetryVal = document.getElementById('kpiSymmetryVal');
+    const kpiSymmetryBar = document.getElementById('kpiSymmetryBar');
     const newSessionBtn = document.getElementById('newSessionBtn');
     const summaryHomeBtn = document.getElementById('summaryHomeBtn');
 
@@ -696,14 +742,14 @@
 
     function loadPrefs() {
       try {
-        const raw = localStorage.getItem('coachi_prefs_v1');
+        const raw = localStorage.getItem('coachi_prefs_v2');
         return raw ? JSON.parse(raw) : {};
       } catch (e) { return {}; }
     }
 
     function savePrefs() {
       try {
-        localStorage.setItem('coachi_prefs_v1', JSON.stringify({
+        localStorage.setItem('coachi_prefs_v2', JSON.stringify({
           lang: state.lang,
           theme: state.theme,
           modelQuality: state.modelQuality,
@@ -729,7 +775,8 @@
       view: 'landing',
       lang: saved.lang === 'en' ? 'en' : 'fa',
       mode: 'demo',
-      exercise: 'squat', // 'squat' | 'press' | 'jumpingJacks' | 'wave'
+      exercise: 'squat',
+      pendingNextExercise: null,
       facingMode: 'user',
       theme: saved.theme || 'minimal',
       modelQuality: saved.modelQuality === 'full' ? 'full' : 'lite',
@@ -749,35 +796,46 @@
       stream: null,
       poseLandmarker: null,
       handLandmarker: null,
+      faceDetector: null,
       loadedModelKey: null,
       modelLoading: false,
       lastVideoTime: -1,
       smoothedPoses: [],
       latestHands: [],
+      latestFaceBoxes: [],
       statusKey: 'statusDemo',
       statusDotClass: 'bg-emerald-400',
-      formState: 'neutral', // 'neutral' | 'good' | 'warn'
+      formState: 'neutral',
       cueKey: 'cueReady',
       audioCtx: null,
-      // Session analytics
+      // Rich biomechanical session state
       sessionStartMs: performance.now(),
       repCount: 0,
       repStage: 'down',
       repStartMs: performance.now(),
+      phaseSwitchMs: performance.now(),
+      eccentricSec: 0,
       currentPeakRom: 0,
+      currentPeakAngle: null,
       currentTiltSum: 0,
       currentTiltSamples: 0,
+      currentSymSum: 0,
+      currentSymSamples: 0,
       waveDir: 0,
       waveLastX: null,
       wavePeakLeft: null,
       wavePeakRight: null,
       waveLastSwingMs: 0,
       waveSwings: 0,
-      repLogs: [],
+      repLogs: [], // { index, durationSec, eccentricSec, concentricSec, speedRpm, accuracyPct, completionPct, symmetryPct, peakAngle }
+      angleTimeline: [], // { tSec, angle }
       postureSamples: [],
       lastSampleMs: 0,
+      lastAngleSampleMs: 0,
       accuracyChartInst: null,
       speedChartInst: null,
+      radarChartInst: null,
+      angleChartInst: null,
       rafId: null
     };
 
@@ -785,29 +843,53 @@
       return (I18N[state.lang] && I18N[state.lang][key]) || I18N.en[key] || key;
     }
 
-    // Web Audio API subtle coach rep chime
-    function playCoachChime(isClean) {
-      if (!state.soundCue || state.view !== 'tracker') return;
+    // Unlock Web Audio API on first user gesture so rep sounds always play on mobile
+    function unlockAudio() {
       try {
         if (!state.audioCtx) {
           const AC = window.AudioContext || window.webkitAudioContext;
           if (!AC) return;
           state.audioCtx = new AC();
         }
-        if (state.audioCtx.state === 'suspended') state.audioCtx.resume();
+        if (state.audioCtx.state === 'suspended') {
+          state.audioCtx.resume();
+        }
+      } catch (e) {}
+    }
+
+    // Crisp Web Audio coach chime on each completed rep
+    function playRepSound(isClean = true) {
+      if (!state.soundCue || state.view !== 'tracker') return;
+      try {
+        unlockAudio();
+        if (!state.audioCtx) return;
         const now = state.audioCtx.currentTime;
-        const osc = state.audioCtx.createOscillator();
-        const gain = state.audioCtx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(isClean ? 660 : 390, now);
-        if (isClean) osc.frequency.exponentialRampToValueAtTime(880, now + 0.09);
-        gain.gain.setValueAtTime(0.001, now);
-        gain.gain.exponentialRampToValueAtTime(0.08, now + 0.02);
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.18);
-        osc.connect(gain);
-        gain.connect(state.audioCtx.destination);
-        osc.start(now);
-        osc.stop(now + 0.2);
+
+        const osc1 = state.audioCtx.createOscillator();
+        const gain1 = state.audioCtx.createGain();
+        osc1.type = 'triangle';
+        osc1.frequency.setValueAtTime(isClean ? 587.33 : 440, now); // D5 or A4
+        gain1.gain.setValueAtTime(0.001, now);
+        gain1.gain.exponentialRampToValueAtTime(0.14, now + 0.015);
+        gain1.gain.exponentialRampToValueAtTime(0.0001, now + 0.14);
+        osc1.connect(gain1);
+        gain1.connect(state.audioCtx.destination);
+        osc1.start(now);
+        osc1.stop(now + 0.15);
+
+        if (isClean) {
+          const osc2 = state.audioCtx.createOscillator();
+          const gain2 = state.audioCtx.createGain();
+          osc2.type = 'triangle';
+          osc2.frequency.setValueAtTime(880, now + 0.075); // A5
+          gain2.gain.setValueAtTime(0.001, now + 0.075);
+          gain2.gain.exponentialRampToValueAtTime(0.14, now + 0.09);
+          gain2.gain.exponentialRampToValueAtTime(0.0001, now + 0.25);
+          osc2.connect(gain2);
+          gain2.connect(state.audioCtx.destination);
+          osc2.start(now + 0.075);
+          osc2.stop(now + 0.26);
+        }
       } catch (e) {}
     }
 
@@ -882,13 +964,9 @@
       state.cueKey = cueKey;
       state.formState = level;
       coachCueText.textContent = t(cueKey);
-      if (level === 'good') {
-        coachCueDot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0';
-      } else if (level === 'warn') {
-        coachCueDot.className = 'w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0';
-      } else {
-        coachCueDot.className = 'w-1.5 h-1.5 rounded-full bg-white/60 shrink-0';
-      }
+      if (level === 'good') coachCueDot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0';
+      else if (level === 'warn') coachCueDot.className = 'w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0';
+      else coachCueDot.className = 'w-1.5 h-1.5 rounded-full bg-white/60 shrink-0';
     }
 
     function setStatus(statusKey, dotClass) {
@@ -913,18 +991,26 @@
       state.repCount = 0;
       state.repStage = 'down';
       state.repStartMs = now;
+      state.phaseSwitchMs = now;
+      state.eccentricSec = 0;
       state.currentPeakRom = 0;
+      state.currentPeakAngle = null;
       state.currentTiltSum = 0;
       state.currentTiltSamples = 0;
+      state.currentSymSum = 0;
+      state.currentSymSamples = 0;
       state.waveDir = 0;
       state.waveLastX = null;
       state.wavePeakLeft = null;
       state.wavePeakRight = null;
       state.waveSwings = 0;
       state.repLogs = [];
+      state.angleTimeline = [];
       state.postureSamples = [];
       state.lastSampleMs = now;
+      state.lastAngleSampleMs = now;
       repCountValue.textContent = '0';
+      liveSpeedPill.textContent = '';
       lastCompletionPill.textContent = '';
       liveRomBar.style.width = '0%';
       setCoachCue('cueReady', 'neutral');
@@ -954,6 +1040,7 @@
       statusText.textContent = t(state.statusKey);
       coachCueText.textContent = t(state.cueKey);
       exerciseLabel.textContent = getExerciseLabel(state.exercise);
+      newSessionBtn.textContent = state.pendingNextExercise ? t('btnNextMove') : t('btnNewSession');
       updateControlsUI();
       if (state.view === 'summary') renderSummaryView();
     }
@@ -1042,16 +1129,16 @@
           state.poseLandmarker = null;
         }
         const visionModule = await import(MEDIAPIPE_BUNDLE_URL);
-        const { FilesetResolver, PoseLandmarker, HandLandmarker } = visionModule;
+        const { FilesetResolver, PoseLandmarker, HandLandmarker, FaceDetector } = visionModule;
         const vision = await FilesetResolver.forVisionTasks(MEDIAPIPE_WASM_URL);
         const poseUrl = POSE_MODEL_URLS[state.modelQuality] || POSE_MODEL_URLS.lite;
 
         const poseOpts = {
           runningMode: 'VIDEO',
           numPoses: state.numPoses,
-          minPoseDetectionConfidence: 0.5,
-          minPosePresenceConfidence: 0.5,
-          minTrackingConfidence: 0.5
+          minPoseDetectionConfidence: 0.45,
+          minPosePresenceConfidence: 0.45,
+          minTrackingConfidence: 0.45
         };
 
         try {
@@ -1089,6 +1176,25 @@
           }
         }
 
+        // Ultra-lightweight FaceDetector (0.23 MB) for close-up phone-in-hand framing
+        if (!state.faceDetector) {
+          try {
+            state.faceDetector = await FaceDetector.createFromOptions(vision, {
+              runningMode: 'VIDEO',
+              minDetectionConfidence: 0.5,
+              baseOptions: { modelAssetPath: FACE_MODEL_URL, delegate: 'GPU' }
+            });
+          } catch (e) {
+            try {
+              state.faceDetector = await FaceDetector.createFromOptions(vision, {
+                runningMode: 'VIDEO',
+                minDetectionConfidence: 0.5,
+                baseOptions: { modelAssetPath: FACE_MODEL_URL, delegate: 'CPU' }
+              });
+            } catch (e2) { state.faceDetector = null; }
+          }
+        }
+
         state.loadedModelKey = desiredKey;
         return true;
       } catch (err) {
@@ -1101,6 +1207,7 @@
     }
 
     async function startCamera() {
+      unlockAudio();
       hideToast();
       setView('tracker');
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
@@ -1131,6 +1238,7 @@
         state.lastVideoTime = -1;
         state.smoothedPoses = [];
         state.latestHands = [];
+        state.latestFaceBoxes = [];
         resetSessionMetrics();
         updateControlsUI();
         setStatus('statusReady', 'bg-emerald-400');
@@ -1161,6 +1269,7 @@
       state.mode = 'demo';
       state.smoothedPoses = [];
       state.latestHands = [];
+      state.latestFaceBoxes = [];
       updateControlsUI();
       setStatus('statusDemo', 'bg-emerald-400');
     }
@@ -1205,7 +1314,6 @@
       return pts;
     }
 
-    // Demo animations for Squat, Overhead Press, Jumping Jacks, Wave
     function getDemoFrame(timeSec) {
       const pts = Array.from({ length: 33 }, () => ({ x: 0.5, y: 0.5, z: 0, visibility: 0.98 }));
       const set = (idx, x, y) => { pts[idx] = { x, y, z: 0, visibility: 0.99 }; };
@@ -1244,7 +1352,6 @@
           buildDemoHand(rWrist[0], rWrist[1], 0.4, 0.035)
         );
       } else if (state.exercise === 'press') {
-        // Athletic Overhead Shoulder Press (rack at shoulder -> full vertical lockout)
         const lift = u;
         lElbow = [lShoulderX - 0.11 + lift * 0.07, shoulderY + 0.02 - lift * 0.14];
         rElbow = [rShoulderX + 0.11 - lift * 0.07, shoulderY + 0.02 - lift * 0.14];
@@ -1339,32 +1446,53 @@
       return openCount;
     }
 
-    function recordRep(now, completionPct, accuracyPct) {
+    function recordRep(now, completionPct, accuracyPct, symmetryPct, peakAngle) {
       const durationSec = Math.max(0.4, (now - state.repStartMs) / 1000);
+      const concentricSec = Math.max(0.2, (now - state.phaseSwitchMs) / 1000);
+      const eccentricSec = state.eccentricSec > 0 ? state.eccentricSec : Number((durationSec * 0.55).toFixed(2));
       const speedRpm = Math.min(95, Math.round(60 / durationSec));
       const comp = Math.max(55, Math.min(100, Math.round(completionPct)));
       const acc = Math.max(55, Math.min(100, Math.round(accuracyPct)));
+      const sym = Math.max(55, Math.min(100, Math.round(symmetryPct)));
 
       state.repCount += 1;
       state.repStartMs = now;
+      state.phaseSwitchMs = now;
+      state.eccentricSec = 0;
       state.currentPeakRom = 0;
+      state.currentPeakAngle = null;
       state.currentTiltSum = 0;
       state.currentTiltSamples = 0;
+      state.currentSymSum = 0;
+      state.currentSymSamples = 0;
 
       state.repLogs.push({
         index: state.repCount,
         durationSec: Number(durationSec.toFixed(2)),
+        eccentricSec: Number(eccentricSec.toFixed(2)),
+        concentricSec: Number(concentricSec.toFixed(2)),
         speedRpm,
         accuracyPct: acc,
-        completionPct: comp
+        completionPct: comp,
+        symmetryPct: sym,
+        peakAngle: peakAngle ?? 0
       });
 
       repCountValue.textContent = String(state.repCount);
+      liveSpeedPill.textContent = `${speedRpm}/m`;
       lastCompletionPill.textContent = `${comp}%`;
-      playCoachChime(comp >= 80 && acc >= 80);
+      playRepSound(comp >= 78 && acc >= 75);
     }
 
-    // Semi-Trainer Biomechanical Form & Rep Engine
+    function pushAngleSample(now, angleDeg) {
+      if (angleDeg === null || now - state.lastAngleSampleMs < 180) return;
+      state.lastAngleSampleMs = now;
+      const tSec = Number(((now - state.sessionStartMs) / 1000).toFixed(1));
+      state.angleTimeline.push({ tSec, angle: angleDeg });
+      if (state.angleTimeline.length > 120) state.angleTimeline.shift();
+    }
+
+    // Semi-Trainer Biomechanical Engine
     function updateCoachAnalytics(lm, hands, now) {
       if (state.view !== 'tracker' || !lm || lm.length < 29) return;
       const minVis = state.minConfidence;
@@ -1409,9 +1537,17 @@
         if (lOk || rOk) {
           const degL = lOk ? computeAngleDeg(lHip, lKnee, lAnk) : null;
           const degR = rOk ? computeAngleDeg(rHip, rKnee, rAnk) : null;
-          const kneeDeg = degL !== null && degR !== null ? (degL + degR) / 2 : (degL ?? degR);
+          const kneeDeg = degL !== null && degR !== null ? Math.round((degL + degR) / 2) : (degL ?? degR);
 
           if (kneeDeg !== null) {
+            pushAngleSample(now, kneeDeg);
+            if (state.currentPeakAngle === null || kneeDeg < state.currentPeakAngle) {
+              state.currentPeakAngle = kneeDeg;
+            }
+            const sym = (degL !== null && degR !== null) ? Math.max(55, 100 - Math.abs(degL - degR) * 1.4) : 92;
+            state.currentSymSum += sym;
+            state.currentSymSamples += 1;
+
             const depthPct = Math.max(0, Math.min(100, ((170 - kneeDeg) / 72) * 100));
             liveRomBar.style.width = `${Math.round(depthPct)}%`;
             if (depthPct > state.currentPeakRom) state.currentPeakRom = depthPct;
@@ -1423,11 +1559,13 @@
 
             if (kneeDeg < 135 && state.repStage === 'down') {
               state.repStage = 'up';
+              state.eccentricSec = Math.max(0.25, (now - state.repStartMs) / 1000);
+              state.phaseSwitchMs = now;
             } else if (kneeDeg > 158 && state.repStage === 'up') {
               state.repStage = 'down';
-              const kneeSym = (degL !== null && degR !== null) ? Math.abs(degL - degR) : 0;
-              const formAcc = Math.max(60, Math.min(100, avgAcc - kneeSym * 0.9));
-              recordRep(now, Math.max(68, state.currentPeakRom), formAcc);
+              const avgSym = state.currentSymSamples > 0 ? state.currentSymSum / state.currentSymSamples : 92;
+              const formAcc = Math.max(60, Math.min(100, avgAcc * 0.55 + avgSym * 0.45));
+              recordRep(now, Math.max(68, state.currentPeakRom), formAcc, avgSym, state.currentPeakAngle);
             }
           }
         }
@@ -1439,15 +1577,24 @@
         if (lOk && rOk) {
           const degL = computeAngleDeg(lSh, lElb, lWr);
           const degR = computeAngleDeg(rSh, rElb, rWr);
-          const avgElbDeg = (degL !== null && degR !== null) ? (degL + degR) / 2 : 90;
+          const avgElbDeg = (degL !== null && degR !== null) ? Math.round((degL + degR) / 2) : 90;
+          pushAngleSample(now, avgElbDeg);
+          if (state.currentPeakAngle === null || avgElbDeg > state.currentPeakAngle) {
+            state.currentPeakAngle = avgElbDeg;
+          }
+
+          const elbowTilt = Math.abs(lElb.y - rElb.y);
+          const sym = Math.max(55, 100 - Math.abs((degL ?? 0) - (degR ?? 0)) * 1.2 - elbowTilt * 150);
+          state.currentSymSum += sym;
+          state.currentSymSamples += 1;
+
           const avgShY = (lSh.y + rSh.y) * 0.5;
           const avgWrY = (lWr.y + rWr.y) * 0.5;
-          const overheadLift = avgShY - avgWrY; // ~0.08 at rack -> ~0.27 at lockout
+          const overheadLift = avgShY - avgWrY;
           const romPct = Math.max(0, Math.min(100, ((overheadLift - 0.06) / 0.21) * 100));
           liveRomBar.style.width = `${Math.round(romPct)}%`;
           if (romPct > state.currentPeakRom) state.currentPeakRom = romPct;
 
-          const elbowTilt = Math.abs(lElb.y - rElb.y);
           if (shouldersTilted) setCoachCue('cueShoulders', 'warn');
           else if (elbowTilt > 0.055) setCoachCue('cuePressLevel', 'warn');
           else if (avgElbDeg >= 152 && overheadLift > 0.2) setCoachCue('cuePressGood', 'good');
@@ -1455,16 +1602,30 @@
 
           if (avgElbDeg >= 148 && overheadLift > 0.18 && state.repStage === 'down') {
             state.repStage = 'up';
+            state.eccentricSec = Math.max(0.25, (now - state.repStartMs) / 1000);
+            state.phaseSwitchMs = now;
           } else if (avgElbDeg <= 112 && overheadLift < 0.15 && state.repStage === 'up') {
             state.repStage = 'down';
-            const symPenalty = Math.abs((degL ?? 0) - (degR ?? 0)) * 0.8 + elbowTilt * 160;
-            const formAcc = Math.max(60, Math.min(100, avgAcc - symPenalty));
-            recordRep(now, Math.max(70, state.currentPeakRom), formAcc);
+            const avgSym = state.currentSymSamples > 0 ? state.currentSymSum / state.currentSymSamples : 90;
+            const formAcc = Math.max(60, Math.min(100, avgAcc * 0.5 + avgSym * 0.5));
+            recordRep(now, Math.max(70, state.currentPeakRom), formAcc, avgSym, state.currentPeakAngle);
           }
         }
       } else if (state.exercise === 'jumpingJacks') {
-        const lWr = lm[15], rWr = lm[16];
+        const lWr = lm[15], rWr = lm[16], lHip = lm[23], rHip = lm[24];
         if ((lWr.visibility ?? 1) >= minVis && (rWr.visibility ?? 1) >= minVis) {
+          const degL = computeAngleDeg(lHip, lSh, lm[13]);
+          const degR = computeAngleDeg(rHip, rSh, lm[14]);
+          const shAngle = (degL !== null && degR !== null) ? Math.round((degL + degR) / 2) : null;
+          pushAngleSample(now, shAngle);
+          if (shAngle !== null && (state.currentPeakAngle === null || shAngle > state.currentPeakAngle)) {
+            state.currentPeakAngle = shAngle;
+          }
+
+          const sym = Math.max(55, 100 - Math.abs(lWr.y - rWr.y) * 180);
+          state.currentSymSum += sym;
+          state.currentSymSamples += 1;
+
           const avgShY = (lSh.y + rSh.y) * 0.5;
           const avgWrY = (lWr.y + rWr.y) * 0.5;
           const lift = avgShY - avgWrY;
@@ -1481,11 +1642,13 @@
 
           if (handsUp && state.repStage === 'down') {
             state.repStage = 'up';
+            state.eccentricSec = Math.max(0.25, (now - state.repStartMs) / 1000);
+            state.phaseSwitchMs = now;
           } else if (handsDown && state.repStage === 'up') {
             state.repStage = 'down';
-            const symDiff = Math.abs(lWr.y - rWr.y);
-            const formAcc = Math.max(60, Math.min(100, avgAcc - symDiff * 140));
-            recordRep(now, Math.max(72, state.currentPeakRom), formAcc);
+            const avgSym = state.currentSymSamples > 0 ? state.currentSymSum / state.currentSymSamples : 92;
+            const formAcc = Math.max(60, Math.min(100, avgAcc * 0.5 + avgSym * 0.5));
+            recordRep(now, Math.max(72, state.currentPeakRom), formAcc, avgSym, state.currentPeakAngle);
           }
         }
       } else if (state.exercise === 'wave') {
@@ -1506,6 +1669,9 @@
           if ((rWr.visibility ?? 1) >= minVis && rWr.y < rSh.y + 0.04) trackX = rWr.x;
           else if ((lWr.visibility ?? 1) >= minVis && lWr.y < lSh.y + 0.04) trackX = lWr.x;
         }
+
+        const elbDeg = computeAngleDeg(rSh, lm[14], lm[16]);
+        pushAngleSample(now, elbDeg);
 
         if (trackX !== null) {
           if (state.waveLastX === null) {
@@ -1534,7 +1700,7 @@
                     state.wavePeakRight = trackX;
                     const acc = Math.round((avgAcc * 0.45) + (fingerScore * 0.55));
                     setCoachCue('cueWaveGood', 'good');
-                    recordRep(now, Math.max(76, state.currentPeakRom), acc);
+                    recordRep(now, Math.max(76, state.currentPeakRom), acc, fingerScore, elbDeg ?? 90);
                   }
                 }
               }
@@ -1554,6 +1720,28 @@
     function drawDarkBackdrop(w, h) {
       ctx.fillStyle = '#05070c';
       ctx.fillRect(0, 0, w, h);
+    }
+
+    // Draw close-up face detection box when user is holding phone close to face
+    function drawFaceDetections(detections, mapRawPoint) {
+      if (!detections || detections.length === 0) return;
+      ctx.save();
+      ctx.strokeStyle = 'rgba(52, 211, 153, 0.75)';
+      ctx.lineWidth = 1.6;
+      for (const det of detections) {
+        const bb = det.boundingBox;
+        if (!bb) continue;
+        const p1 = mapRawPoint(bb.originX, bb.originY);
+        const p2 = mapRawPoint(bb.originX + bb.width, bb.originY + bb.height);
+        const x = Math.min(p1.x, p2.x);
+        const y = Math.min(p1.y, p2.y);
+        const w = Math.abs(p2.x - p1.x);
+        const h = Math.abs(p2.y - p1.y);
+        ctx.beginPath();
+        ctx.roundRect(x, y, w, h, 14);
+        ctx.stroke();
+      }
+      ctx.restore();
     }
 
     function drawHandSkeleton(handLandmarks, mapPoint) {
@@ -1595,7 +1783,6 @@
         return { x: p.x, y: p.y, v: lm.visibility ?? 1 };
       });
 
-      // Form-reactive color override when Coach Color is enabled
       let reactiveOverride = null;
       if (state.coachColor && state.view === 'tracker') {
         if (state.formState === 'good') reactiveOverride = '#34d399';
@@ -1610,6 +1797,7 @@
       ctx.lineCap = 'round';
       ctx.lineJoin = 'round';
 
+      // Draw bones
       for (const conn of connections) {
         const pA = mapped[conn.a], pB = mapped[conn.b];
         if (!pA || !pB || pA.v < minVis || pB.v < minVis) continue;
@@ -1624,25 +1812,62 @@
         ctx.stroke();
       }
 
-      if (!state.showFace) {
-        const nose = mapped[0], lSh = mapped[11], rSh = mapped[12];
-        if (nose && lSh && rSh && nose.v >= minVis && lSh.v >= minVis && rSh.v >= minVis) {
-          ctx.strokeStyle = reactiveOverride || theme.torso;
-          ctx.lineWidth = Math.max(1.6, state.boneThickness * 0.75);
+      // Always draw a proper Head + Neck (never headless!)
+      const nose = mapped[0], lEye = mapped[2], rEye = mapped[5];
+      const lEar = mapped[7], rEar = mapped[8];
+      const lSh = mapped[11], rSh = mapped[12];
+      const headColor = reactiveOverride || theme.torso;
+
+      if (nose && lSh && rSh && nose.v >= minVis && lSh.v >= minVis && rSh.v >= minVis) {
+        const shoulderMidX = (lSh.x + rSh.x) * 0.5;
+        const shoulderMidY = (lSh.y + rSh.y) * 0.5;
+        const shoulderWidth = Math.hypot(rSh.x - lSh.x, rSh.y - lSh.y);
+        const earWidth = (lEar && rEar && lEar.v >= minVis && rEar.v >= minVis)
+          ? Math.hypot(rEar.x - lEar.x, rEar.y - lEar.y)
+          : shoulderWidth * 0.44;
+        const headR = Math.max(12, Math.min(shoulderWidth * 0.34, earWidth * 0.62));
+
+        // Neck line stops cleanly at bottom of head circle
+        const dx = nose.x - shoulderMidX;
+        const dy = nose.y - shoulderMidY;
+        const neckLen = Math.hypot(dx, dy);
+        if (neckLen > headR) {
+          const ux = dx / neckLen, uy = dy / neckLen;
+          ctx.strokeStyle = headColor;
+          ctx.lineWidth = Math.max(1.6, state.boneThickness * 0.8);
           ctx.beginPath();
-          ctx.moveTo((lSh.x + rSh.x) * 0.5, (lSh.y + rSh.y) * 0.5);
-          ctx.lineTo(nose.x, nose.y);
+          ctx.moveTo(shoulderMidX, shoulderMidY);
+          ctx.lineTo(nose.x - ux * headR, nose.y - uy * headR);
           ctx.stroke();
+        }
+
+        // Clean Head Circle
+        ctx.strokeStyle = headColor;
+        ctx.lineWidth = Math.max(1.8, state.boneThickness * 0.85);
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.05)';
+        ctx.beginPath();
+        ctx.arc(nose.x, nose.y - headR * 0.08, headR, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        // Subtle eye dots so orientation is immediately clear
+        if (!state.showFace && lEye && rEye && lEye.v >= minVis && rEye.v >= minVis) {
+          ctx.fillStyle = headColor;
+          ctx.beginPath();
+          ctx.arc(lEye.x, lEye.y, Math.max(1.8, headR * 0.1), 0, Math.PI * 2);
+          ctx.arc(rEye.x, rEye.y, Math.max(1.8, headR * 0.1), 0, Math.PI * 2);
+          ctx.fill();
         }
       }
 
+      // Body joints
       const jointRadius = Math.max(2.6, state.boneThickness * 1.05);
       for (let i = 0; i < mapped.length; i++) {
-        if (!state.showFace && i > 0 && i <= 10) continue;
+        if (!state.showFace && i <= 10) continue;
         if (i >= 17 && i <= 22) continue;
         const p = mapped[i];
         if (p.v < minVis) continue;
-        const r = i === 0 ? jointRadius * 1.1 : (i <= 10 ? jointRadius * 0.5 : jointRadius);
+        const r = i <= 10 ? jointRadius * 0.5 : jointRadius;
         ctx.beginPath();
         ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
         ctx.fillStyle = theme.jointFill;
@@ -1685,20 +1910,30 @@
       summaryTotalReps.textContent = String(totalReps);
       summaryDuration.textContent = `${durationSec}s`;
 
-      let avgSpeedRpm = 0, avgRepSec = 0, avgAccuracy = 0, avgCompletion = 0;
+      let avgSpeedRpm = 0, avgRepSec = 0, avgEcc = 0, avgCon = 0;
+      let avgAccuracy = 0, avgCompletion = 0, avgSymmetry = 0, bestAngle = 0;
 
       if (totalReps > 0) {
         avgSpeedRpm = Math.round(reps.reduce((s, r) => s + r.speedRpm, 0) / totalReps);
         avgRepSec = (reps.reduce((s, r) => s + r.durationSec, 0) / totalReps).toFixed(1);
+        avgEcc = (reps.reduce((s, r) => s + r.eccentricSec, 0) / totalReps).toFixed(1);
+        avgCon = (reps.reduce((s, r) => s + r.concentricSec, 0) / totalReps).toFixed(1);
         avgAccuracy = Math.round(reps.reduce((s, r) => s + r.accuracyPct, 0) / totalReps);
         avgCompletion = Math.round(reps.reduce((s, r) => s + r.completionPct, 0) / totalReps);
+        avgSymmetry = Math.round(reps.reduce((s, r) => s + r.symmetryPct, 0) / totalReps);
+        bestAngle = state.exercise === 'squat'
+          ? Math.min(...reps.map(r => r.peakAngle || 180))
+          : Math.max(...reps.map(r => r.peakAngle || 0));
       } else if (state.postureSamples.length > 0) {
         avgAccuracy = Math.round(state.postureSamples.reduce((s, p) => s + p.accuracyPct, 0) / state.postureSamples.length);
+        avgSymmetry = avgAccuracy;
       }
+
+      summaryPeakAngle.textContent = `${bestAngle}°`;
 
       const speedScore = totalReps > 0 ? Math.min(100, Math.round((avgSpeedRpm / 40) * 100)) : 0;
       const overall = totalReps > 0
-        ? Math.round(avgAccuracy * 0.4 + avgCompletion * 0.4 + speedScore * 0.2)
+        ? Math.round(avgAccuracy * 0.35 + avgCompletion * 0.35 + avgSymmetry * 0.15 + speedScore * 0.15)
         : avgAccuracy;
 
       const dashOffset = 264 - (264 * Math.max(0, Math.min(100, overall))) / 100;
@@ -1718,7 +1953,9 @@
 
       kpiSpeedVal.textContent = String(avgSpeedRpm);
       kpiSpeedBar.style.width = `${speedScore}%`;
-      kpiSpeedSub.textContent = `${avgRepSec} ${t('secUnit')}`;
+      kpiSpeedSub.textContent = totalReps > 0
+        ? `${avgEcc}s ${t('tempoDown')} / ${avgCon}s ${t('tempoUp')}`
+        : `0 ${t('secUnit')}`;
 
       kpiAccuracyVal.textContent = `${avgAccuracy}%`;
       kpiAccuracyBar.style.width = `${avgAccuracy}%`;
@@ -1726,9 +1963,16 @@
       kpiCompletionVal.textContent = `${avgCompletion}%`;
       kpiCompletionBar.style.width = `${avgCompletion}%`;
 
+      kpiSymmetryVal.textContent = `${avgSymmetry}%`;
+      kpiSymmetryBar.style.width = `${avgSymmetry}%`;
+
+      newSessionBtn.textContent = state.pendingNextExercise ? t('btnNextMove') : t('btnNewSession');
+
       if (typeof Chart === 'undefined') return;
       if (state.accuracyChartInst) { state.accuracyChartInst.destroy(); state.accuracyChartInst = null; }
       if (state.speedChartInst) { state.speedChartInst.destroy(); state.speedChartInst = null; }
+      if (state.radarChartInst) { state.radarChartInst.destroy(); state.radarChartInst = null; }
+      if (state.angleChartInst) { state.angleChartInst.destroy(); state.angleChartInst = null; }
 
       const labels = totalReps > 0
         ? reps.map(r => `#${r.index}`)
@@ -1755,8 +1999,8 @@
         }
       };
 
-      const accCtx = document.getElementById('accuracyChart').getContext('2d');
-      state.accuracyChartInst = new Chart(accCtx, {
+      // 1. Form & Completion Bar Chart
+      state.accuracyChartInst = new Chart(document.getElementById('accuracyChart').getContext('2d'), {
         type: 'bar',
         data: {
           labels,
@@ -1773,30 +2017,92 @@
         }
       });
 
-      const spdCtx = document.getElementById('speedChart').getContext('2d');
-      state.speedChartInst = new Chart(spdCtx, {
+      // 2. Speed Trend Line Chart
+      state.speedChartInst = new Chart(document.getElementById('speedChart').getContext('2d'), {
         type: 'line',
         data: {
           labels,
-          datasets: [
-            {
-              label: t('chartSpeedLabel'),
-              data: speedSeries,
-              borderColor: '#22d3ee',
-              backgroundColor: 'rgba(34, 211, 238, 0.1)',
-              fill: true,
-              tension: 0.35,
-              pointRadius: 2.5,
-              pointBackgroundColor: '#ffffff',
-              borderWidth: 1.8
-            }
-          ]
+          datasets: [{
+            label: t('chartSpeedLabel'),
+            data: speedSeries,
+            borderColor: '#22d3ee',
+            backgroundColor: 'rgba(34, 211, 238, 0.1)',
+            fill: true,
+            tension: 0.35,
+            pointRadius: 2.5,
+            pointBackgroundColor: '#ffffff',
+            borderWidth: 1.8
+          }]
         },
         options: {
           responsive: true,
           maintainAspectRatio: false,
           plugins: { legend: { display: false } },
           scales: minimalScales
+        }
+      });
+
+      // 3. Biomechanical Radar Chart
+      const stabilityScore = state.postureSamples.length > 0
+        ? Math.round(state.postureSamples.reduce((s, p) => s + p.accuracyPct, 0) / state.postureSamples.length)
+        : avgAccuracy;
+      state.radarChartInst = new Chart(document.getElementById('radarChart').getContext('2d'), {
+        type: 'radar',
+        data: {
+          labels: t('radarLabels'),
+          datasets: [{
+            data: [speedScore, avgAccuracy, avgCompletion, avgSymmetry, stabilityScore],
+            backgroundColor: 'rgba(52, 211, 153, 0.16)',
+            borderColor: '#34d399',
+            borderWidth: 1.8,
+            pointBackgroundColor: '#ffffff',
+            pointRadius: 2.5
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            r: {
+              min: 0,
+              max: 100,
+              ticks: { display: false, stepSize: 25 },
+              grid: { color: 'rgba(255,255,255,0.08)' },
+              angleLines: { color: 'rgba(255,255,255,0.08)' },
+              pointLabels: { color: 'rgba(255,255,255,0.65)', font: { size: 10 } }
+            }
+          }
+        }
+      });
+
+      // 4. Primary Joint Angle Timeline
+      const tl = state.angleTimeline.length > 0
+        ? state.angleTimeline
+        : [{ tSec: 0, angle: 0 }, { tSec: 1, angle: 0 }];
+      state.angleChartInst = new Chart(document.getElementById('angleChart').getContext('2d'), {
+        type: 'line',
+        data: {
+          labels: tl.map(p => `${p.tSec}s`),
+          datasets: [{
+            data: tl.map(p => p.angle),
+            borderColor: '#a78bfa',
+            backgroundColor: 'rgba(167, 139, 250, 0.12)',
+            fill: true,
+            tension: 0.3,
+            pointRadius: 0,
+            borderWidth: 1.8
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            ...minimalScales,
+            x: { ...minimalScales.x, ticks: { ...minimalScales.x.ticks, maxTicksLimit: 6 } },
+            y: { ...minimalScales.y, max: 185 }
+          }
         }
       });
     }
@@ -1830,6 +2136,7 @@
           const py = offsetY + ny * drawH;
           return { x: shouldMirror ? viewW - px : px, y: py };
         };
+        const mapRawPixel = (rx, ry) => mapPoint(rx / vw, ry / vh);
 
         if (state.poseLandmarker && videoEl.currentTime !== state.lastVideoTime) {
           state.lastVideoTime = videoEl.currentTime;
@@ -1842,6 +2149,7 @@
             state.latestHands = (handRes && handRes.landmarks) ? handRes.landmarks : [];
 
             if (poseRes && poseRes.landmarks && poseRes.landmarks.length > 0) {
+              state.latestFaceBoxes = [];
               const smoothed = smoothPoseList(poseRes.landmarks);
               setStatus('statusTracked', 'bg-emerald-400');
               updateCoachAnalytics(smoothed[0], state.latestHands, now);
@@ -1850,13 +2158,31 @@
             } else {
               state.smoothedPoses = [];
               state.latestHands.forEach(hand => drawHandSkeleton(hand, mapPoint));
-              setStatus('statusSearch', 'bg-amber-400');
-              setCoachCue('cueReady', 'neutral');
+
+              // Run ultra-fast FaceDetector when full body isn't visible yet (e.g. phone in hand)
+              if (state.faceDetector) {
+                const faceRes = state.faceDetector.detectForVideo(videoEl, now);
+                state.latestFaceBoxes = (faceRes && faceRes.detections) ? faceRes.detections : [];
+                if (state.latestFaceBoxes.length > 0) {
+                  drawFaceDetections(state.latestFaceBoxes, mapRawPixel);
+                  setStatus('statusFaceOnly', 'bg-cyan-400');
+                  setCoachCue('cueFaceStepBack', 'warn');
+                } else {
+                  setStatus('statusSearch', 'bg-amber-400');
+                  setCoachCue('cueReady', 'neutral');
+                }
+              } else {
+                setStatus('statusSearch', 'bg-amber-400');
+                setCoachCue('cueReady', 'neutral');
+              }
             }
           } catch (e) {}
         } else {
           state.smoothedPoses.forEach(pose => drawSkeleton(pose, mapPoint));
           state.latestHands.forEach(hand => drawHandSkeleton(hand, mapPoint));
+          if (state.smoothedPoses.length === 0 && state.latestFaceBoxes.length > 0) {
+            drawFaceDetections(state.latestFaceBoxes, mapRawPixel);
+          }
         }
       } else {
         drawDarkBackdrop(viewW, viewH);
@@ -1876,9 +2202,19 @@
       state.rafId = requestAnimationFrame(renderLoop);
     }
 
+    // Stop active set & show report (also stops camera so user can review report comfortably)
+    function stopAndOpenReport(nextExercise = null) {
+      state.pendingNextExercise = nextExercise;
+      if (state.mode === 'camera') {
+        stopCameraToDemo();
+      }
+      setView('summary');
+    }
+
     // Event Listeners
-    landingCameraBtn.addEventListener('click', () => startCamera());
+    landingCameraBtn.addEventListener('click', () => { unlockAudio(); startCamera(); });
     landingDemoBtn.addEventListener('click', () => {
+      unlockAudio();
       stopCameraToDemo();
       resetSessionMetrics();
       setView('tracker');
@@ -1899,7 +2235,8 @@
     summaryLangBtn.addEventListener('click', toggleLanguage);
 
     cameraBtn.addEventListener('click', () => {
-      if (state.mode === 'camera') stopCameraToDemo();
+      unlockAudio();
+      if (state.mode === 'camera') stopAndOpenReport(null);
       else startCamera();
     });
 
@@ -1924,22 +2261,48 @@
       } catch (e) { showToast(t('snapshotErr')); }
     });
 
-    finishSessionBtn.addEventListener('click', () => setView('summary'));
-    summaryCloseBtn.addEventListener('click', () => setView('tracker'));
-    newSessionBtn.addEventListener('click', () => { resetSessionMetrics(); setView('tracker'); });
-    summaryHomeBtn.addEventListener('click', () => { stopCameraToDemo(); resetSessionMetrics(); setView('landing'); });
+    finishSessionBtn.addEventListener('click', () => stopAndOpenReport(null));
+    summaryCloseBtn.addEventListener('click', () => {
+      state.pendingNextExercise = null;
+      setView('tracker');
+    });
+    newSessionBtn.addEventListener('click', () => {
+      unlockAudio();
+      if (state.pendingNextExercise) {
+        state.exercise = state.pendingNextExercise;
+        state.pendingNextExercise = null;
+        exerciseLabel.textContent = getExerciseLabel(state.exercise);
+      }
+      resetSessionMetrics();
+      syncSettingsInputs();
+      setView('tracker');
+    });
+    summaryHomeBtn.addEventListener('click', () => {
+      state.pendingNextExercise = null;
+      stopCameraToDemo();
+      resetSessionMetrics();
+      setView('landing');
+    });
 
     settingsBtn.addEventListener('click', () => settingsPanel.classList.toggle('hidden'));
     closeSettingsBtn.addEventListener('click', () => settingsPanel.classList.add('hidden'));
     toastCloseBtn.addEventListener('click', hideToast);
     resetRepsBtn.addEventListener('click', resetSessionMetrics);
 
+    // Switching moves: if reps > 0, stop set & show report first; otherwise switch immediately
     document.querySelectorAll('.exercise-pill').forEach(btn => {
       btn.addEventListener('click', () => {
-        state.exercise = btn.dataset.exercise;
-        resetSessionMetrics();
-        exerciseLabel.textContent = getExerciseLabel(state.exercise);
-        syncSettingsInputs();
+        unlockAudio();
+        const nextEx = btn.dataset.exercise;
+        if (nextEx === state.exercise) return;
+        if (state.repCount > 0) {
+          stopAndOpenReport(nextEx);
+        } else {
+          state.exercise = nextEx;
+          resetSessionMetrics();
+          exerciseLabel.textContent = getExerciseLabel(state.exercise);
+          syncSettingsInputs();
+        }
       });
     });
 
@@ -1973,7 +2336,7 @@
     });
 
     toggleCoachColor.addEventListener('change', () => { state.coachColor = toggleCoachColor.checked; savePrefs(); });
-    toggleSound.addEventListener('change', () => { state.soundCue = toggleSound.checked; savePrefs(); });
+    toggleSound.addEventListener('change', () => { unlockAudio(); state.soundCue = toggleSound.checked; savePrefs(); });
     toggleHands.addEventListener('change', () => { state.showHands = toggleHands.checked; savePrefs(); });
     toggleAngles.addEventListener('change', () => { state.showAngles = toggleAngles.checked; savePrefs(); });
     toggleMetrics.addEventListener('change', () => {

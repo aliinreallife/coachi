@@ -7,7 +7,7 @@ On-device AI form coach using MediaPipe Pose (33 pts) & Hand (21 pts) Landmarker
 - Real-time biomechanical form cues & form-reactive skeleton coloring
 - Squat, Overhead Press, Jumping Jacks, and Finger-Tracked Wave modes
 - Live ROM (range-of-motion) progress bar, optional rep chime, shoulder balance check
-- Post-set visual analytics (Speed, Form, Completion)
+- Post-set coach report: KPI tiles (Speed/Tempo, Form Accuracy, ROM Completion, L/R Symmetry) and biomechanical charts (per-rep accuracy, tempo, radar profile, joint-angle curve)
 - Full Persian (FA) & English (EN) support
 - **Private by design** — pose detection runs entirely in the browser; camera video never leaves your device
 
