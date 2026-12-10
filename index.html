@@ -118,9 +118,6 @@
           <button id="landingCameraBtn" type="button" class="h-11 px-6 rounded-full bg-white text-slate-950 hover:bg-white/90 active:scale-[0.98] transition font-semibold text-sm">
             <span data-i18n="landingStartCam">شروع تمرین</span>
           </button>
-          <button id="landingDemoBtn" type="button" class="h-11 px-5 rounded-full surface hover:bg-white/10 active:scale-[0.98] transition font-medium text-sm text-white/85">
-            <span data-i18n="landingTryDemo">نمایشی</span>
-          </button>
         </div>
       </div>
 
@@ -703,7 +700,6 @@
     const landingLangBtn = document.getElementById('landingLangBtn');
     const landingLangLabel = document.getElementById('landingLangLabel');
     const landingCameraBtn = document.getElementById('landingCameraBtn');
-    const landingDemoBtn = document.getElementById('landingDemoBtn');
 
     const homeBtn = document.getElementById('homeBtn');
     const statusDot = document.getElementById('statusDot');
@@ -1283,6 +1279,57 @@
       state.latestFaceLandmarks = [];
       updateControlsUI();
       setStatus('statusDemo', 'bg-emerald-400');
+    }
+
+    let flipCameraInProgress = false;
+
+    // Flip front/back camera in place: keep the current set & metrics intact.
+    async function flipCamera() {
+      if (state.mode !== 'camera' || state.modelLoading || flipCameraInProgress) return;
+      flipCameraInProgress = true;
+      const prevFacing = state.facingMode;
+      state.facingMode = prevFacing === 'user' ? 'environment' : 'user';
+      loadingOverlay.classList.remove('hidden');
+      loadingTitle.textContent = t('loadingCam');
+      const openStream = async (facing) => {
+        const stream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: { ideal: facing }, width: { ideal: 1280 }, height: { ideal: 720 } },
+          audio: false
+        });
+        state.stream = stream;
+        videoEl.srcObject = stream;
+        try { await videoEl.play(); }
+        catch (e) { await new Promise(r => setTimeout(r, 150)); await videoEl.play(); }
+      };
+      try {
+        stopCameraStreamOnly();
+        await new Promise(r => setTimeout(r, 250));
+        await openStream(state.facingMode);
+        state.cameraActive = true;
+        state.mode = 'camera';
+        state.lastVideoTime = -1;
+        state.smoothedPoses = [];
+        state.latestFaceLandmarks = [];
+        setStatus('statusReady', 'bg-emerald-400');
+      } catch (err) {
+        try {
+          state.facingMode = prevFacing;
+          await new Promise(r => setTimeout(r, 200));
+          await openStream(prevFacing);
+          state.cameraActive = true;
+          state.mode = 'camera';
+          state.lastVideoTime = -1;
+          state.smoothedPoses = [];
+        } catch (e2) {
+          state.mode = 'demo';
+          state.cameraActive = false;
+        }
+        showToast(t('errCamGeneric'));
+      } finally {
+        flipCameraInProgress = false;
+        loadingOverlay.classList.add('hidden');
+        updateControlsUI();
+      }
     }
 
     function smoothPoseList(rawPoses) {
@@ -2061,12 +2108,6 @@
     // Start Train -> demo preview of the chosen move (switch by pills or swipe);
     // the real camera opens from the tracker Start Camera button.
     landingCameraBtn.addEventListener('click', () => { unlockAudio(); stopCameraToDemo(); resetSessionMetrics(); setView('tracker'); });
-    landingDemoBtn.addEventListener('click', () => {
-      unlockAudio();
-      stopCameraToDemo();
-      resetSessionMetrics();
-      setView('tracker');
-    });
 
     homeBtn.addEventListener('click', () => {
       stopCameraToDemo();
@@ -2088,11 +2129,7 @@
       else startCamera();
     });
 
-    flipCameraBtn.addEventListener('click', async () => {
-      if (state.mode !== 'camera') return;
-      state.facingMode = state.facingMode === 'user' ? 'environment' : 'user';
-      await startCamera();
-    });
+    flipCameraBtn.addEventListener('click', () => flipCamera());
 
     snapshotBtn.addEventListener('click', () => {
       try {
