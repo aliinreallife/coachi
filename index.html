@@ -145,9 +145,8 @@
         <!-- Desktop Workout Switcher -->
         <div id="exerciseBar" class="hidden sm:flex surface rounded-full p-1 items-center gap-0.5 pointer-events-auto">
           <button type="button" data-exercise="squat" class="exercise-pill px-3 py-1 rounded-full text-xs font-medium bg-white/14 text-white transition" data-i18n="poseSquat">اسکات</button>
-          <button type="button" data-exercise="press" class="exercise-pill px-3 py-1 rounded-full text-xs font-medium text-white/55 hover:text-white transition" data-i18n="posePress">پرس سرشانه</button>
-          <button type="button" data-exercise="jumpingJacks" class="exercise-pill px-3 py-1 rounded-full text-xs font-medium text-white/55 hover:text-white transition" data-i18n="poseJumpingJacks">پروانه</button>
-          <button type="button" data-exercise="wave" class="exercise-pill px-3 py-1 rounded-full text-xs font-medium text-white/55 hover:text-white transition" data-i18n="poseWave">سلام</button>
+          <button type="button" data-exercise="jumpingJacks" class="exercise-pill px-3 py-1 rounded-full text-xs font-medium bg-white/55 hover:text-white transition" data-i18n="poseJumpingJacks">پروانه</button>
+          <button type="button" data-exercise="curl" class="exercise-pill px-3 py-1 rounded-full text-xs font-medium text-white/55 hover:text-white transition" data-i18n="poseCurl">جلو بازو</button>
         </div>
 
         <div class="flex items-center gap-1.5 pointer-events-auto">
@@ -165,9 +164,8 @@
       <!-- Mobile Workout Switcher -->
       <div class="sm:hidden absolute top-16 left-1/2 -translate-x-1/2 z-20 surface rounded-full p-1 flex items-center gap-0.5 max-w-[92vw] overflow-x-auto no-scrollbar pointer-events-auto">
         <button type="button" data-exercise="squat" class="exercise-pill px-3 py-1 rounded-full text-xs font-medium bg-white/14 text-white whitespace-nowrap transition" data-i18n="poseSquat">اسکات</button>
-        <button type="button" data-exercise="press" class="exercise-pill px-3 py-1 rounded-full text-xs font-medium text-white/55 hover:text-white whitespace-nowrap transition" data-i18n="posePress">پرس سرشانه</button>
         <button type="button" data-exercise="jumpingJacks" class="exercise-pill px-3 py-1 rounded-full text-xs font-medium text-white/55 hover:text-white whitespace-nowrap transition" data-i18n="poseJumpingJacks">پروانه</button>
-        <button type="button" data-exercise="wave" class="exercise-pill px-3 py-1 rounded-full text-xs font-medium text-white/55 hover:text-white whitespace-nowrap transition" data-i18n="poseWave">سلام</button>
+        <button type="button" data-exercise="curl" class="exercise-pill px-3 py-1 rounded-full text-xs font-medium text-white/55 hover:text-white whitespace-nowrap transition" data-i18n="poseCurl">جلو بازو</button>
       </div>
 
       <!-- Minimal Single-Line Live Coach Cue -->
@@ -251,10 +249,6 @@
             <label class="switch"><input id="toggleFaceMesh" type="checkbox" checked /><span class="slider-track"></span></label>
           </div>
           <div class="flex items-center justify-between">
-            <span class="text-white/80" data-i18n="optHands">انگشتان دست</span>
-            <label class="switch"><input id="toggleHands" type="checkbox" checked /><span class="slider-track"></span></label>
-          </div>
-          <div class="flex items-center justify-between">
             <span class="text-white/80" data-i18n="optAngles">زاویه مفاصل</span>
             <label class="switch"><input id="toggleAngles" type="checkbox" checked /><span class="slider-track"></span></label>
           </div>
@@ -319,6 +313,22 @@
           </button>
         </div>
       </footer>
+
+      <!-- Stop -> Report? Prompt -->
+      <div id="reportPrompt" class="hidden absolute inset-0 z-40 flex items-center justify-center p-6 bg-black/60 backdrop-blur-sm pointer-events-auto">
+        <div class="surface-solid rounded-3xl p-6 w-full max-w-sm text-center fade-in">
+          <h3 class="text-base font-semibold text-white mb-2" data-i18n="reportPromptTitle">گزارش رو ببینی؟</h3>
+          <p class="text-xs leading-relaxed text-white/60 mb-5" data-i18n="reportPromptBody">تکرارهات ثبت شد. گزارش تحلیل ست رو می‌بینی یا برمی‌گردی به انتخاب حرکت؟</p>
+          <div class="flex items-center justify-center gap-2.5">
+            <button id="reportPromptYesBtn" type="button" class="h-10 px-5 rounded-full bg-white text-slate-950 hover:bg-white/90 active:scale-95 transition font-semibold text-sm">
+              <span data-i18n="btnYesReport">بله، گزارش</span>
+            </button>
+            <button id="reportPromptNoBtn" type="button" class="h-10 px-5 rounded-full surface hover:bg-white/10 active:scale-95 transition font-medium text-sm text-white/85">
+              <span data-i18n="btnNoHome">نه، انتخاب حرکت</span>
+            </button>
+          </div>
+        </div>
+      </div>
     </div>
 
     <!-- ==================== VIEW 3: COACH REPORT & BIOMECHANICAL CHARTS ==================== -->
@@ -418,6 +428,14 @@
             <div class="relative h-48 w-full">
               <canvas id="radarChart"></canvas>
             </div>
+            <ul class="mt-3 space-y-1.5 text-[11px] leading-relaxed text-white/55 list-none">
+              <li><span class="text-white/85 font-medium" data-i18n="radarDescSpeed">سرعت: میانگین سرعت تکرارها (تکرار در دقیقه)؛ ۴۰ تکرار در دقیقه = ۱۰۰. عجله نکن، کنترل مهم‌تر از سرعت است.</span></li>
+              <li><span class="text-white/85 font-medium" data-i18n="radarDescForm">دقت فرم: تمیزی اجرای هر تکرار؛ ترکیب تراز شانه‌ها و وضعیت بدن حین حرکت. بالاتر = تکنیک تمیزتر.</span></li>
+              <li><span class="text-white/85 font-medium" data-i18n="radarDescRom">دامنه حرکت: کامل بودن هر تکرار؛ عمق اسکات، بالا بردن کامل دست‌ها در پروانه و بالا آوردن کامل جلو بازو.</span></li>
+              <li><span class="text-white/85 font-medium" data-i18n="radarDescSymmetry">تقارن چپ/راست: برابر بودن حرکت دو سمت بدن؛ اختلاف دست یا پای چپ و راست امتیاز را کم می‌کند.</span></li>
+              <li><span class="text-white/85 font-medium" data-i18n="radarDescStability">ثبات: ثابت ماندن وضعیت بدن در طول کل ست (هر ثانیه بررسی می‌شود)؛ افتادن شانه‌ها از خستگی امتیاز را کم می‌کند.</span></li>
+            </ul>
+            <p class="mt-2.5 text-[11px] text-emerald-300/80" data-i18n="radarDescNote">هرچه شکل رادار کامل‌تر و گردتر باشد، ست متعادل‌تری داشته‌ای.</p>
           </div>
 
           <div class="card-minimal rounded-2xl p-4">
@@ -454,7 +472,6 @@
       full: 'https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_full/float16/1/pose_landmarker_full.task',
       heavy: 'https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_heavy/float16/1/pose_landmarker_heavy.task'
     };
-    const HAND_MODEL_URL = 'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task';
     const FACE_LANDMARKER_URL = 'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task';
 
     const I18N = {
@@ -473,9 +490,8 @@
         startCamera: 'شروع دوربین',
         stopCamera: 'توقف',
         poseSquat: 'اسکات',
-        posePress: 'پرس سرشانه',
         poseJumpingJacks: 'پروانه',
-        poseWave: 'سلام',
+        poseCurl: 'جلو بازو',
         postureLevel: 'تراز',
         cueReady: 'در کادر بایست و شروع کن',
         cueStepBackFullBody: 'عقب‌تر برو تا کل بدن در کادر دیده شود',
@@ -484,14 +500,17 @@
         cueSquatDown: 'با کنترل پایین برو',
         cueSquatDeeper: 'کمی پایین‌تر برو تا ۹۰ درجه',
         cueSquatGood: 'عمق عالی — حالا بالا بیا',
-        cuePressPush: 'دست‌ها را بالای سر صاف کن',
-        cuePressLevel: 'آرنج‌ها را هم‌تراز نگه دار',
-        cuePressGood: 'قفل کامل عالی — آرام پایین بیار',
+        cueCurlDown: 'آروم پایین بیار و کامل باز کن',
+        cueCurlUp: 'بازو رو کامل بالا بیار',
+        cueCurlGood: 'عالی — آروم پایین بیار',
+        cueFrameArms: 'شانه و آرنج‌ها رو تو کادر نگه دار',
         cueJacksUp: 'دست‌ها را کامل بالای سر ببر',
         cueJacksGood: 'ریتم و دامنه عالی!',
-        cueWaveOpen: 'کف دست باز و حرکت روان',
-        cueWaveGood: 'سلام تشخیص داده شد!',
-        finishBtn: 'توقف و گزارش',
+        finishBtn: 'توقف ست',
+        reportPromptTitle: 'گزارش رو ببینی؟',
+        reportPromptBody: 'تکرارهات ثبت شد. گزارش تحلیل ست رو می‌بینی یا برمی‌گردی به انتخاب حرکت؟',
+        btnYesReport: 'بله، گزارش',
+        btnNoHome: 'نه، انتخاب حرکت',
         settingsTitle: 'تنظیمات',
         themeLabel: 'استایل',
         themeMinimal: 'سفید',
@@ -506,7 +525,6 @@
         optCoachColor: 'رنگ هوشمند فرم',
         optSound: 'صدای تکرار مربی',
         optFaceMesh: 'مش‌بندی دقیق صورت',
-        optHands: 'انگشتان دست',
         optAngles: 'زاویه مفاصل',
         optMetrics: 'شمارنده حرکت',
         optMirror: 'آینه‌ای',
@@ -533,6 +551,12 @@
         chartCompLabel: 'تکمیل %',
         chartSpeedLabel: 'سرعت',
         radarLabels: ['سرعت', 'دقت فرم', 'دامنه حرکت', 'تقارن', 'ثبات'],
+        radarDescSpeed: 'سرعت: میانگین سرعت تکرارها (تکرار در دقیقه)؛ ۴۰ تکرار در دقیقه = ۱۰۰. عجله نکن، کنترل مهم‌تر از سرعت است.',
+        radarDescForm: 'دقت فرم: تمیزی اجرای هر تکرار؛ ترکیب تراز شانه‌ها و وضعیت بدن حین حرکت. بالاتر = تکنیک تمیزتر.',
+        radarDescRom: 'دامنه حرکت: کامل بودن هر تکرار؛ عمق اسکات، بالا بردن کامل دست‌ها در پروانه و بالا آوردن کامل جلو بازو.',
+        radarDescSymmetry: 'تقارن چپ/راست: برابر بودن حرکت دو سمت بدن؛ اختلاف دست یا پای چپ و راست امتیاز را کم می‌کند.',
+        radarDescStability: 'ثبات: ثابت ماندن وضعیت بدن در طول کل ست (هر ثانیه بررسی می‌شود)؛ افتادن شانه‌ها از خستگی امتیاز را کم می‌کند.',
+        radarDescNote: 'هرچه شکل رادار کامل‌تر و گردتر باشد، ست متعادل‌تری داشته‌ای.',
         tempoDown: 'پایین',
         tempoUp: 'بالا',
         secUnit: 'ثانیه/تکرار',
@@ -571,9 +595,8 @@
         startCamera: 'Start Camera',
         stopCamera: 'Stop',
         poseSquat: 'Squat',
-        posePress: 'Press',
         poseJumpingJacks: 'Jacks',
-        poseWave: 'Wave',
+        poseCurl: 'Curls',
         postureLevel: 'Level',
         cueReady: 'Step in frame to begin',
         cueStepBackFullBody: 'Step back so your full body is in frame',
@@ -582,14 +605,17 @@
         cueSquatDown: 'Control the descent',
         cueSquatDeeper: 'Go slightly deeper toward 90°',
         cueSquatGood: 'Great depth — drive up',
-        cuePressPush: 'Press smoothly overhead',
-        cuePressLevel: 'Keep both elbows even',
-        cuePressGood: 'Clean lockout — lower with control',
+        cueCurlDown: 'Lower slowly, open fully',
+        cueCurlUp: 'Curl fully up',
+        cueCurlGood: 'Great — lower slowly',
+        cueFrameArms: 'Keep shoulders and elbows in frame',
         cueJacksUp: 'Reach arms fully overhead',
         cueJacksGood: 'Great rhythm & range!',
-        cueWaveOpen: 'Open palm, smooth wave',
-        cueWaveGood: 'Wave detected!',
-        finishBtn: 'Stop & Report',
+        finishBtn: 'Stop Set',
+        reportPromptTitle: 'See your report?',
+        reportPromptBody: 'Your reps are recorded. View your set analysis, or go back to move selection?',
+        btnYesReport: 'Yes, show report',
+        btnNoHome: 'No, choose move',
         settingsTitle: 'Settings',
         themeLabel: 'Style',
         themeMinimal: 'White',
@@ -604,7 +630,6 @@
         optCoachColor: 'Form-Reactive Color',
         optSound: 'Coach Rep Chime',
         optFaceMesh: '478-pt Face Mesh',
-        optHands: 'Finger Tracking',
         optAngles: 'Joint Angles',
         optMetrics: 'Rep Counter',
         optMirror: 'Mirror Camera',
@@ -630,7 +655,13 @@
         chartAccLabel: 'Form %',
         chartCompLabel: 'Completion %',
         chartSpeedLabel: 'Speed',
-        radarLabels: ['Speed', 'Form', 'Depth', 'Symmetry', 'Stability'],
+        radarLabels: ['Speed', 'Form', 'Range', 'Symmetry', 'Stability'],
+        radarDescSpeed: 'Speed: average rep pace (reps/min); 40/min scores 100. Do not rush — control matters more than speed.',
+        radarDescForm: 'Form: cleanliness of each rep; combines shoulder level and body alignment during the movement. Higher = cleaner technique.',
+        radarDescRom: 'Range of motion: how complete each rep was; squat depth, full overhead reach on jacks, or a full curl.',
+        radarDescSymmetry: 'Symmetry: how evenly both sides moved; a gap between left and right arms/legs lowers it.',
+        radarDescStability: 'Stability: how steady your posture stayed across the whole set (checked every second); sagging shoulders from fatigue lower it.',
+        radarDescNote: 'The fuller and rounder the radar shape, the more balanced your set was.',
         tempoDown: 'down',
         tempoUp: 'up',
         secUnit: 's/rep',
@@ -638,7 +669,7 @@
         verdictGood: 'Solid set — room to sharpen',
         verdictStart: 'Complete a few reps for analysis',
         tipGreat: 'Strong symmetry and full range of motion — ready to progress pace or load.',
-        tipRom: 'Focus on hitting full range of motion (deeper squat or full overhead lockout) on every rep.',
+        tipRom: 'Focus on hitting full range of motion (deeper squat, higher reach, or fuller curl) on every rep.',
         tipForm: 'Keep shoulders and elbows more symmetrical under movement.',
         tipStart: 'Perform at least 2–3 reps so Coachi can score your speed, form, and range.',
         btnNewSession: 'New Set',
@@ -698,11 +729,13 @@
     const cameraBtnLabel = document.getElementById('cameraBtnLabel');
     const snapshotBtn = document.getElementById('snapshotBtn');
     const finishSessionBtn = document.getElementById('finishSessionBtn');
+    const reportPrompt = document.getElementById('reportPrompt');
+    const reportPromptYesBtn = document.getElementById('reportPromptYesBtn');
+    const reportPromptNoBtn = document.getElementById('reportPromptNoBtn');
 
     const toggleCoachColor = document.getElementById('toggleCoachColor');
     const toggleSound = document.getElementById('toggleSound');
     const toggleFaceMesh = document.getElementById('toggleFaceMesh');
-    const toggleHands = document.getElementById('toggleHands');
     const toggleAngles = document.getElementById('toggleAngles');
     const toggleMetrics = document.getElementById('toggleMetrics');
     const toggleMirror = document.getElementById('toggleMirror');
@@ -759,7 +792,6 @@
           coachColor: state.coachColor,
           soundCue: state.soundCue,
           showFaceMesh: state.showFaceMesh,
-          showHands: state.showHands,
           showAngles: state.showAngles,
           showMetrics: state.showMetrics,
           mirrorFront: state.mirrorFront,
@@ -787,7 +819,6 @@
       coachColor: saved.coachColor !== undefined ? saved.coachColor : true,
       soundCue: saved.soundCue !== undefined ? saved.soundCue : true,
       showFaceMesh: saved.showFaceMesh !== undefined ? saved.showFaceMesh : true,
-      showHands: saved.showHands !== undefined ? saved.showHands : true,
       showAngles: saved.showAngles !== undefined ? saved.showAngles : true,
       showMetrics: saved.showMetrics !== undefined ? saved.showMetrics : true,
       mirrorFront: saved.mirrorFront !== undefined ? saved.mirrorFront : true,
@@ -798,7 +829,6 @@
       cameraActive: false,
       stream: null,
       poseLandmarker: null,
-      handLandmarker: null,
       faceLandmarker: null,
       faceOvalConns: null,
       faceEyeConns: null,
@@ -808,7 +838,6 @@
       modelLoading: false,
       lastVideoTime: -1,
       smoothedPoses: [],
-      latestHands: [],
       latestFaceLandmarks: [],
       statusKey: 'statusDemo',
       statusDotClass: 'bg-emerald-400',
@@ -827,12 +856,6 @@
       currentTiltSamples: 0,
       currentSymSum: 0,
       currentSymSamples: 0,
-      waveDir: 0,
-      waveLastX: null,
-      wavePeakLeft: null,
-      wavePeakRight: null,
-      waveLastSwingMs: 0,
-      waveSwings: 0,
       repLogs: [],
       angleTimeline: [],
       postureSamples: [],
@@ -861,7 +884,7 @@
     }
 
     function playRepSound(isClean = true) {
-      if (!state.soundCue || state.view !== 'tracker') return;
+      if (!state.soundCue || state.view !== 'tracker' || state.mode !== 'camera') return;
       try {
         unlockAudio();
         if (!state.audioCtx) return;
@@ -908,13 +931,6 @@
       { a: 30, b: 32, part: 'rightLeg' }
     ];
 
-    const HAND_CONNECTIONS = [
-      [0, 1], [1, 2], [2, 3], [3, 4],
-      [0, 5], [5, 6], [6, 7], [7, 8],
-      [5, 9], [9, 10], [10, 11], [11, 12],
-      [9, 13], [13, 14], [14, 15], [15, 16],
-      [13, 17], [0, 17], [17, 18], [18, 19], [19, 20]
-    ];
 
     // Fallback subtle face contour connections if FaceLandmarker is disabled
     const POSE_HEAD_CONNECTIONS = [
@@ -1002,11 +1018,6 @@
       state.currentTiltSamples = 0;
       state.currentSymSum = 0;
       state.currentSymSamples = 0;
-      state.waveDir = 0;
-      state.waveLastX = null;
-      state.wavePeakLeft = null;
-      state.wavePeakRight = null;
-      state.waveSwings = 0;
       state.repLogs = [];
       state.angleTimeline = [];
       state.postureSamples = [];
@@ -1020,9 +1031,8 @@
     }
 
     function getExerciseLabel(ex) {
-      if (ex === 'press') return t('posePress');
       if (ex === 'jumpingJacks') return t('poseJumpingJacks');
-      if (ex === 'wave') return t('poseWave');
+      if (ex === 'curl') return t('poseCurl');
       return t('poseSquat');
     }
 
@@ -1052,7 +1062,6 @@
       toggleCoachColor.checked = state.coachColor;
       toggleSound.checked = state.soundCue;
       toggleFaceMesh.checked = state.showFaceMesh;
-      toggleHands.checked = state.showHands;
       toggleAngles.checked = state.showAngles;
       toggleMetrics.checked = state.showMetrics;
       toggleMirror.checked = state.mirrorFront;
@@ -1132,7 +1141,7 @@
           state.poseLandmarker = null;
         }
         const visionModule = await import(MEDIAPIPE_BUNDLE_URL);
-        const { FilesetResolver, PoseLandmarker, HandLandmarker, FaceLandmarker } = visionModule;
+        const { FilesetResolver, PoseLandmarker, FaceLandmarker } = visionModule;
         const vision = await FilesetResolver.forVisionTasks(MEDIAPIPE_WASM_URL);
         const poseUrl = POSE_MODEL_URLS[state.modelQuality] || POSE_MODEL_URLS.full;
 
@@ -1156,28 +1165,6 @@
           });
         }
 
-        if (!state.handLandmarker) {
-          const handOpts = {
-            runningMode: 'VIDEO',
-            numHands: 2,
-            minHandDetectionConfidence: 0.45,
-            minHandPresenceConfidence: 0.45,
-            minTrackingConfidence: 0.45
-          };
-          try {
-            state.handLandmarker = await HandLandmarker.createFromOptions(vision, {
-              ...handOpts,
-              baseOptions: { modelAssetPath: HAND_MODEL_URL, delegate: 'GPU' }
-            });
-          } catch (e) {
-            try {
-              state.handLandmarker = await HandLandmarker.createFromOptions(vision, {
-                ...handOpts,
-                baseOptions: { modelAssetPath: HAND_MODEL_URL, delegate: 'CPU' }
-              });
-            } catch (e2) { state.handLandmarker = null; }
-          }
-        }
 
         // 478-point FaceLandmarker (3.6 MB) — crisp geometric face contour instead of cartoon circle
         if (!state.faceLandmarker) {
@@ -1256,7 +1243,6 @@
         state.cameraActive = true;
         state.lastVideoTime = -1;
         state.smoothedPoses = [];
-        state.latestHands = [];
         state.latestFaceLandmarks = [];
         resetSessionMetrics();
         updateControlsUI();
@@ -1287,7 +1273,6 @@
       state.cameraActive = false;
       state.mode = 'demo';
       state.smoothedPoses = [];
-      state.latestHands = [];
       state.latestFaceLandmarks = [];
       updateControlsUI();
       setStatus('statusDemo', 'bg-emerald-400');
@@ -1321,24 +1306,6 @@
       return v >= minVis && lm.x >= 0.02 && lm.x <= 0.98 && lm.y >= 0.02 && lm.y <= 0.96;
     }
 
-    function buildDemoHand(wristX, wristY, angleRad, scale = 0.05) {
-      const pts = [];
-      const rot = (dx, dy) => {
-        const cosA = Math.cos(angleRad), sinA = Math.sin(angleRad);
-        return {
-          x: wristX + (dx * cosA - dy * sinA) * scale,
-          y: wristY + (dx * sinA + dy * cosA) * scale,
-          z: 0
-        };
-      };
-      pts.push(rot(0, 0));
-      pts.push(rot(-0.35, -0.22), rot(-0.62, -0.45), rot(-0.82, -0.72), rot(-0.96, -0.98));
-      pts.push(rot(-0.32, -0.62), rot(-0.40, -1.05), rot(-0.46, -1.36), rot(-0.50, -1.62));
-      pts.push(rot(-0.06, -0.68), rot(-0.08, -1.16), rot(-0.10, -1.52), rot(-0.11, -1.80));
-      pts.push(rot(0.20, -0.64), rot(0.26, -1.08), rot(0.31, -1.40), rot(0.35, -1.66));
-      pts.push(rot(0.42, -0.52), rot(0.54, -0.86), rot(0.62, -1.12), rot(0.68, -1.34));
-      return pts;
-    }
 
     function getDemoFrame(timeSec) {
       const pts = Array.from({ length: 33 }, () => ({ x: 0.5, y: 0.5, z: 0, visibility: 0.98 }));
@@ -1355,7 +1322,6 @@
       let lWrist = [0.33, 0.55], rWrist = [0.67, 0.55];
       let lKnee = [0.44, 0.70], rKnee = [0.56, 0.70];
       let lAnkle = [0.44, 0.86], rAnkle = [0.56, 0.86];
-      const hands = [];
 
       if (state.exercise === 'squat') {
         const depth = u * 0.165;
@@ -1373,24 +1339,14 @@
         lAnkle = [lHipX - 0.06, 0.87];
         rAnkle = [rHipX + 0.06, 0.87];
 
-        hands.push(
-          buildDemoHand(lWrist[0], lWrist[1], -0.4, 0.035),
-          buildDemoHand(rWrist[0], rWrist[1], 0.4, 0.035)
-        );
-      } else if (state.exercise === 'press') {
-        const lift = u;
-        lElbow = [lShoulderX - 0.11 + lift * 0.07, shoulderY + 0.02 - lift * 0.14];
-        rElbow = [rShoulderX + 0.11 - lift * 0.07, shoulderY + 0.02 - lift * 0.14];
-        lWrist = [lShoulderX - 0.10 + lift * 0.07, shoulderY - 0.09 - lift * 0.19];
-        rWrist = [rShoulderX + 0.10 - lift * 0.07, shoulderY - 0.09 - lift * 0.19];
+      } else if (state.exercise === 'curl') {
+        lElbow = [lShoulderX - 0.055, shoulderY + 0.125];
+        rElbow = [rShoulderX + 0.055, shoulderY + 0.125];
+        lWrist = [lElbow[0] - 0.015 - u * 0.01, lElbow[1] + 0.115 - u * 0.225];
+        rWrist = [rElbow[0] + 0.015 + u * 0.01, rElbow[1] + 0.115 - u * 0.225];
 
         lKnee = [lHipX - 0.02, 0.70]; rKnee = [rHipX + 0.02, 0.70];
         lAnkle = [lHipX - 0.03, 0.87]; rAnkle = [rHipX + 0.03, 0.87];
-
-        hands.push(
-          buildDemoHand(lWrist[0], lWrist[1], 0, 0.036),
-          buildDemoHand(rWrist[0], rWrist[1], 0, 0.036)
-        );
       } else if (state.exercise === 'jumpingJacks') {
         const bounce = -Math.abs(s) * 0.032;
         hipY += bounce; shoulderY += bounce; headY += bounce;
@@ -1408,26 +1364,7 @@
         rKnee = [rHipX + legSpread * 0.55, hipY + 0.165];
         rAnkle = [rHipX + legSpread, hipY + 0.325];
 
-        hands.push(
-          buildDemoHand(lWrist[0], lWrist[1], -armAngle + Math.PI, 0.036),
-          buildDemoHand(rWrist[0], rWrist[1], armAngle - Math.PI, 0.036)
-        );
-      } else if (state.exercise === 'wave') {
-        const sway = Math.sin(timeSec * 2.2) * 0.012;
-        lShoulderX += sway; rShoulderX += sway;
-        lElbow = [lShoulderX - 0.05, shoulderY + 0.13];
-        lWrist = [lElbow[0] - 0.02, lElbow[1] + 0.12];
-
-        const waveOsc = Math.sin(timeSec * 4.8);
-        rElbow = [rShoulderX + 0.11, shoulderY - 0.03];
-        rWrist = [rElbow[0] + 0.03 + waveOsc * 0.085, rElbow[1] - 0.13];
-
-        lKnee = [lHipX - 0.02, 0.70]; rKnee = [rHipX + 0.02, 0.70];
-        lAnkle = [lHipX - 0.03, 0.87]; rAnkle = [rHipX + 0.03, 0.87];
-
-        hands.push(buildDemoHand(rWrist[0], rWrist[1], waveOsc * 0.42, 0.054));
       }
-
       const headX = (lShoulderX + rShoulderX) * 0.5;
       set(0, headX, headY);
       set(1, headX - 0.012, headY - 0.012); set(2, headX - 0.020, headY - 0.012);
@@ -1445,7 +1382,7 @@
       set(26, rKnee[0], rKnee[1]); set(28, rAnkle[0], rAnkle[1]);
       set(30, rAnkle[0] + 0.01, rAnkle[1] + 0.022); set(32, rAnkle[0] + 0.035, rAnkle[1] + 0.025);
 
-      return { pose: pts, hands };
+      return pts;
     }
 
     function computeAngleDeg(a, b, c) {
@@ -1458,19 +1395,6 @@
       return Math.round((Math.acos(cosVal) * 180) / Math.PI);
     }
 
-    function countExtendedFingers(hand) {
-      if (!hand || hand.length < 21) return 0;
-      const wrist = hand[0];
-      const tips = [8, 12, 16, 20];
-      const pips = [6, 10, 14, 18];
-      let openCount = 0;
-      for (let i = 0; i < 4; i++) {
-        const dTip = Math.hypot(hand[tips[i]].x - wrist.x, hand[tips[i]].y - wrist.y);
-        const dPip = Math.hypot(hand[pips[i]].x - wrist.x, hand[pips[i]].y - wrist.y);
-        if (dTip > dPip * 1.12) openCount++;
-      }
-      return openCount;
-    }
 
     function recordRep(now, completionPct, accuracyPct, symmetryPct, peakAngle) {
       const durationSec = Math.max(0.4, (now - state.repStartMs) / 1000);
@@ -1518,7 +1442,7 @@
       if (state.angleTimeline.length > 120) state.angleTimeline.shift();
     }
 
-    function updateCoachAnalytics(lm, hands, now) {
+    function updateCoachAnalytics(lm, now) {
       if (state.view !== 'tracker' || !lm || lm.length < 29) return;
       const minVis = state.minConfidence;
 
@@ -1599,49 +1523,45 @@
             recordRep(now, Math.max(68, state.currentPeakRom), formAcc, avgSym, state.currentPeakAngle);
           }
         }
-      } else if (state.exercise === 'press') {
+      } else if (state.exercise === 'curl') {
         const lElb = lm[13], lWr = lm[15], rElb = lm[14], rWr = lm[16];
         const lOk = isInFrame(lSh, minVis) && isInFrame(lElb, minVis) && isInFrame(lWr, minVis);
         const rOk = isInFrame(rSh, minVis) && isInFrame(rElb, minVis) && isInFrame(rWr, minVis);
 
         if (!lOk || !rOk) {
-          setCoachCue('cueStepBackFullBody', 'warn');
+          setCoachCue('cueFrameArms', 'warn');
           liveRomBar.style.width = '0%';
           return;
         }
 
         const degL = computeAngleDeg(lSh, lElb, lWr);
         const degR = computeAngleDeg(rSh, rElb, rWr);
-        const avgElbDeg = (degL !== null && degR !== null) ? Math.round((degL + degR) / 2) : 90;
+        const avgElbDeg = (degL !== null && degR !== null) ? Math.round((degL + degR) / 2) : 180;
         pushAngleSample(now, avgElbDeg);
-        if (state.currentPeakAngle === null || avgElbDeg > state.currentPeakAngle) {
+        if (state.currentPeakAngle === null || avgElbDeg < state.currentPeakAngle) {
           state.currentPeakAngle = avgElbDeg;
         }
 
-        const elbowTilt = Math.abs(lElb.y - rElb.y);
-        const sym = Math.max(55, 100 - Math.abs((degL ?? 0) - (degR ?? 0)) * 1.2 - elbowTilt * 150);
+        const sym = Math.max(55, 100 - Math.abs((degL ?? 180) - (degR ?? 180)) * 1.4);
         state.currentSymSum += sym;
         state.currentSymSamples += 1;
 
-        const avgShY = (lSh.y + rSh.y) * 0.5;
-        const avgWrY = (lWr.y + rWr.y) * 0.5;
-        const overheadLift = avgShY - avgWrY;
-        const romPct = Math.max(0, Math.min(100, ((overheadLift - 0.06) / 0.21) * 100));
-        liveRomBar.style.width = `${Math.round(romPct)}%`;
+        const romPct = Math.max(0, Math.min(100, Math.round(((165 - avgElbDeg) / 125) * 100)));
+        liveRomBar.style.width = `${romPct}%`;
         if (romPct > state.currentPeakRom) state.currentPeakRom = romPct;
 
         if (shouldersTilted) setCoachCue('cueShoulders', 'warn');
-        else if (elbowTilt > 0.055) setCoachCue('cuePressLevel', 'warn');
-        else if (avgElbDeg >= 152 && overheadLift > 0.2) setCoachCue('cuePressGood', 'good');
-        else setCoachCue('cuePressPush', 'neutral');
+        else if (avgElbDeg <= 60) setCoachCue('cueCurlGood', 'good');
+        else if (avgElbDeg < 120) setCoachCue('cueCurlUp', 'neutral');
+        else setCoachCue('cueCurlDown', 'neutral');
 
-        if (avgElbDeg >= 148 && overheadLift > 0.18 && state.repStage === 'down') {
+        if (avgElbDeg < 70 && state.repStage === 'down') {
           state.repStage = 'up';
           state.eccentricSec = Math.max(0.25, (now - state.repStartMs) / 1000);
           state.phaseSwitchMs = now;
-        } else if (avgElbDeg <= 112 && overheadLift < 0.15 && state.repStage === 'up') {
+        } else if (avgElbDeg > 145 && state.repStage === 'up') {
           state.repStage = 'down';
-          const avgSym = state.currentSymSamples > 0 ? state.currentSymSum / state.currentSymSamples : 90;
+          const avgSym = state.currentSymSamples > 0 ? state.currentSymSum / state.currentSymSamples : 92;
           const formAcc = Math.max(60, Math.min(100, avgAcc * 0.5 + avgSym * 0.5));
           recordRep(now, Math.max(70, state.currentPeakRom), formAcc, avgSym, state.currentPeakAngle);
         }
@@ -1689,69 +1609,6 @@
           const formAcc = Math.max(60, Math.min(100, avgAcc * 0.5 + avgSym * 0.5));
           recordRep(now, Math.max(72, state.currentPeakRom), formAcc, avgSym, state.currentPeakAngle);
         }
-      } else if (state.exercise === 'wave') {
-        let trackX = null;
-        let fingerScore = 88;
-        const shoulderY = (lSh.y + rSh.y) * 0.5;
-
-        if (hands && hands.length > 0) {
-          let bestHand = hands[0];
-          for (const h of hands) { if (h[0].y < bestHand[0].y) bestHand = h; }
-          const openFingers = countExtendedFingers(bestHand);
-          if (bestHand[0].y < shoulderY + 0.14 || openFingers >= 3) {
-            trackX = bestHand[9].x;
-            fingerScore = Math.min(100, 72 + openFingers * 7);
-          }
-        } else {
-          const lWr = lm[15], rWr = lm[16];
-          if (isInFrame(rWr, minVis) && rWr.y < rSh.y + 0.04) trackX = rWr.x;
-          else if (isInFrame(lWr, minVis) && lWr.y < lSh.y + 0.04) trackX = lWr.x;
-        }
-
-        const elbDeg = computeAngleDeg(rSh, lm[14], lm[16]);
-        pushAngleSample(now, elbDeg);
-
-        if (trackX !== null) {
-          if (state.waveLastX === null) {
-            state.waveLastX = trackX;
-            state.wavePeakLeft = trackX;
-            state.wavePeakRight = trackX;
-          } else {
-            const dx = trackX - state.waveLastX;
-            state.wavePeakLeft = Math.min(state.wavePeakLeft, trackX);
-            state.wavePeakRight = Math.max(state.wavePeakRight, trackX);
-            const span = state.wavePeakRight - state.wavePeakLeft;
-            liveRomBar.style.width = `${Math.min(100, Math.round((span / 0.12) * 100))}%`;
-
-            if (Math.abs(dx) > 0.012) {
-              const dir = dx > 0 ? 1 : -1;
-              if (state.waveDir !== 0 && dir !== state.waveDir && span > 0.045) {
-                if (now - state.waveLastSwingMs > 260) {
-                  state.waveLastSwingMs = now;
-                  state.waveSwings += 1;
-                  const swingRom = Math.min(100, Math.round((span / 0.12) * 100));
-                  if (swingRom > state.currentPeakRom) state.currentPeakRom = swingRom;
-
-                  if (state.waveSwings >= 2) {
-                    state.waveSwings = 0;
-                    state.wavePeakLeft = trackX;
-                    state.wavePeakRight = trackX;
-                    const acc = Math.round((avgAcc * 0.45) + (fingerScore * 0.55));
-                    setCoachCue('cueWaveGood', 'good');
-                    recordRep(now, Math.max(76, state.currentPeakRom), acc, fingerScore, elbDeg ?? 90);
-                  }
-                }
-              }
-              state.waveDir = dir;
-              state.waveLastX = trackX;
-            }
-          }
-        } else {
-          setCoachCue('cueWaveOpen', 'neutral');
-          state.waveLastX = null;
-          state.waveDir = 0;
-          liveRomBar.style.width = '0%';
-        }
       }
     }
 
@@ -1791,36 +1648,6 @@
       ctx.restore();
     }
 
-    function drawHandSkeleton(handLandmarks, mapPoint) {
-      if (!state.showHands || !handLandmarks || handLandmarks.length < 21) return;
-      const theme = THEMES[state.theme] || THEMES.minimal;
-      const mapped = handLandmarks.map(p => mapPoint(p.x, p.y));
-
-      ctx.save();
-      ctx.lineCap = 'round';
-      ctx.lineJoin = 'round';
-      ctx.strokeStyle = theme.hand;
-      ctx.lineWidth = Math.max(1.5, state.boneThickness * 0.6);
-      ctx.shadowColor = theme.glow ? theme.hand : 'transparent';
-      ctx.shadowBlur = theme.glow ? 6 : 0;
-
-      for (const [a, b] of HAND_CONNECTIONS) {
-        ctx.beginPath();
-        ctx.moveTo(mapped[a].x, mapped[a].y);
-        ctx.lineTo(mapped[b].x, mapped[b].y);
-        ctx.stroke();
-      }
-
-      const tipSet = new Set([4, 8, 12, 16, 20]);
-      for (let i = 0; i < mapped.length; i++) {
-        const r = tipSet.has(i) ? 2.8 : 1.7;
-        ctx.beginPath();
-        ctx.arc(mapped[i].x, mapped[i].y, r, 0, Math.PI * 2);
-        ctx.fillStyle = tipSet.has(i) ? '#ffffff' : theme.hand;
-        ctx.fill();
-      }
-      ctx.restore();
-    }
 
     function drawSkeleton(landmarks, mapPoint, hasFaceMesh = false) {
       const theme = THEMES[state.theme] || THEMES.minimal;
@@ -1884,7 +1711,7 @@
       const jointRadius = Math.max(2.5, state.boneThickness * 1.0);
       for (let i = 0; i < mapped.length; i++) {
         if (i <= 10) continue; // Face handled cleanly by FaceLandmarker or pose lines
-        if (i >= 17 && i <= 22) continue; // Handled by HandLandmarker
+        if (i >= 17 && i <= 22) continue; // finger landmarks: wrist stubs only
         const p = mapped[i];
         if (p.v < minVis) continue;
         ctx.beginPath();
@@ -1939,7 +1766,7 @@
         avgAccuracy = Math.round(reps.reduce((s, r) => s + r.accuracyPct, 0) / totalReps);
         avgCompletion = Math.round(reps.reduce((s, r) => s + r.completionPct, 0) / totalReps);
         avgSymmetry = Math.round(reps.reduce((s, r) => s + r.symmetryPct, 0) / totalReps);
-        bestAngle = state.exercise === 'squat'
+        bestAngle = (state.exercise === 'squat' || state.exercise === 'curl')
           ? Math.min(...reps.map(r => r.peakAngle || 180))
           : Math.max(...reps.map(r => r.peakAngle || 0));
       } else if (state.postureSamples.length > 0) {
@@ -2155,12 +1982,6 @@
           state.lastVideoTime = videoEl.currentTime;
           try {
             const poseRes = state.poseLandmarker.detectForVideo(videoEl, now);
-            let handRes = null;
-            if (state.showHands && state.handLandmarker) {
-              handRes = state.handLandmarker.detectForVideo(videoEl, now);
-            }
-            state.latestHands = (handRes && handRes.landmarks) ? handRes.landmarks : [];
-
             let faceRes = null;
             if (state.showFaceMesh && state.faceLandmarker) {
               faceRes = state.faceLandmarker.detectForVideo(videoEl, now);
@@ -2171,13 +1992,11 @@
             if (poseRes && poseRes.landmarks && poseRes.landmarks.length > 0) {
               const smoothed = smoothPoseList(poseRes.landmarks);
               setStatus('statusTracked', 'bg-emerald-400');
-              updateCoachAnalytics(smoothed[0], state.latestHands, now);
+              updateCoachAnalytics(smoothed[0], now);
               smoothed.forEach(pose => drawSkeleton(pose, mapPoint, hasFaceMesh));
-              state.latestHands.forEach(hand => drawHandSkeleton(hand, mapPoint));
               state.latestFaceLandmarks.forEach(face => drawFaceMesh(face, mapPoint));
             } else {
               state.smoothedPoses = [];
-              state.latestHands.forEach(hand => drawHandSkeleton(hand, mapPoint));
               state.latestFaceLandmarks.forEach(face => drawFaceMesh(face, mapPoint));
               if (hasFaceMesh) {
                 setStatus('statusFaceOnly', 'bg-cyan-400');
@@ -2191,7 +2010,6 @@
         } else {
           const hasFaceMesh = state.latestFaceLandmarks.length > 0;
           state.smoothedPoses.forEach(pose => drawSkeleton(pose, mapPoint, hasFaceMesh));
-          state.latestHands.forEach(hand => drawHandSkeleton(hand, mapPoint));
           state.latestFaceLandmarks.forEach(face => drawFaceMesh(face, mapPoint));
         }
       } else {
@@ -2203,10 +2021,9 @@
         const mapPoint = (nx, ny) => ({ x: ox + nx * boxSize, y: oy + ny * boxSize });
 
         if (state.view === 'tracker') {
-          updateCoachAnalytics(demo.pose, demo.hands, now);
+          updateCoachAnalytics(demo, now);
         }
-        drawSkeleton(demo.pose, mapPoint, false);
-        demo.hands.forEach(h => drawHandSkeleton(h, mapPoint));
+        drawSkeleton(demo, mapPoint, false);
       }
 
       state.rafId = requestAnimationFrame(renderLoop);
@@ -2216,6 +2033,21 @@
       state.pendingNextExercise = nextExercise;
       if (state.mode === 'camera') stopCameraToDemo();
       setView('summary');
+    }
+
+    function hideReportPrompt() { reportPrompt.classList.add('hidden'); }
+
+    // Stop button flow: ask before showing the report; "No" returns to the
+    // pre-workout main screen (tracker in demo mode) to choose a new move.
+    function requestStop() {
+      state.pendingNextExercise = null;
+      if (state.mode === 'camera' && state.repCount > 0) {
+        reportPrompt.classList.remove('hidden');
+        return;
+      }
+      stopCameraToDemo();
+      resetSessionMetrics();
+      setView('tracker');
     }
 
     // Event Listeners
@@ -2243,7 +2075,7 @@
 
     cameraBtn.addEventListener('click', () => {
       unlockAudio();
-      if (state.mode === 'camera') stopAndOpenReport(null);
+      if (state.mode === 'camera') requestStop();
       else startCamera();
     });
 
@@ -2268,7 +2100,23 @@
       } catch (e) { showToast(t('snapshotErr')); }
     });
 
-    finishSessionBtn.addEventListener('click', () => stopAndOpenReport(null));
+    finishSessionBtn.addEventListener('click', () => requestStop());
+    reportPromptYesBtn.addEventListener('click', () => {
+      hideReportPrompt();
+      stopAndOpenReport(state.pendingNextExercise);
+    });
+    reportPromptNoBtn.addEventListener('click', () => {
+      hideReportPrompt();
+      if (state.pendingNextExercise) {
+        state.exercise = state.pendingNextExercise;
+        state.pendingNextExercise = null;
+      }
+      stopCameraToDemo();
+      resetSessionMetrics();
+      exerciseLabel.textContent = getExerciseLabel(state.exercise);
+      syncSettingsInputs();
+      setView('tracker');
+    });
     summaryCloseBtn.addEventListener('click', () => {
       state.pendingNextExercise = null;
       setView('tracker');
@@ -2301,8 +2149,20 @@
         unlockAudio();
         const nextEx = btn.dataset.exercise;
         if (nextEx === state.exercise) return;
-        if (state.repCount > 0) stopAndOpenReport(nextEx);
-        else {
+        if (state.mode === 'camera') {
+          // Mid-set move switches must go through Stop first (report prompt).
+          state.pendingNextExercise = nextEx;
+          if (state.repCount > 0) {
+            reportPrompt.classList.remove('hidden');
+          } else {
+            state.exercise = nextEx;
+            state.pendingNextExercise = null;
+            stopCameraToDemo();
+            resetSessionMetrics();
+            exerciseLabel.textContent = getExerciseLabel(state.exercise);
+            syncSettingsInputs();
+          }
+        } else {
           state.exercise = nextEx;
           resetSessionMetrics();
           exerciseLabel.textContent = getExerciseLabel(state.exercise);
@@ -2343,7 +2203,6 @@
     toggleCoachColor.addEventListener('change', () => { state.coachColor = toggleCoachColor.checked; savePrefs(); });
     toggleSound.addEventListener('change', () => { unlockAudio(); state.soundCue = toggleSound.checked; savePrefs(); });
     toggleFaceMesh.addEventListener('change', () => { state.showFaceMesh = toggleFaceMesh.checked; savePrefs(); });
-    toggleHands.addEventListener('change', () => { state.showHands = toggleHands.checked; savePrefs(); });
     toggleAngles.addEventListener('change', () => { state.showAngles = toggleAngles.checked; savePrefs(); });
     toggleMetrics.addEventListener('change', () => {
       state.showMetrics = toggleMetrics.checked;
