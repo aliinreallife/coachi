@@ -1,25 +1,25 @@
-# Coachi — Your Semi Personal Trainer (کوچی — مربی همراه شما)
+# Coachi (کوچی) — Your Semi Personal Trainer
 
-**Coachi watches your workout through the camera and helps you do every rep the correct way** — like a semi personal trainer standing next to you.
+**Coachi watches your workout through the camera and helps athletes do every rep the correct way** — like a semi personal trainer in your pocket.
 
-Point your phone/laptop camera at yourself and Coachi draws your live 33-point body skeleton on top of the video (MediaPipe Pose Landmarker, running entirely on-device), so you can check your form in real time:
+On-device AI form coach using MediaPipe Pose (33 pts) & Hand (21 pts) Landmarkers:
 
-- **Live skeleton overlay + joint angles** — see exactly how your arms/legs are moving
-- **Shoulder balance HUD** — flags when your shoulders tilt out of level
-- **Rep counter** — counts jumping jacks and squats automatically
-- **Bilingual UI (Persian / English)**, demo poses (no camera needed), 4 skeleton styles, snapshot export
-- **Private by design** — pose detection runs in the browser; your camera video never leaves your device
+- Real-time biomechanical form cues & form-reactive skeleton coloring
+- Squat, Overhead Press, Jumping Jacks, and Finger-Tracked Wave modes
+- Live ROM (range-of-motion) progress bar, optional rep chime, shoulder balance check
+- Post-set visual analytics (Speed, Form, Completion)
+- Full Persian (FA) & English (EN) support
+- **Private by design** — pose detection runs entirely in the browser; camera video never leaves your device
 
 🔗 **Live demo:** https://getcoachi.vercel.app
-> The short `coachi.vercel.app` name belongs to an unrelated mentorship site, so Coachis live app is hosted at `getcoachi`.
+> The short `coachi.vercel.app` name belongs to an unrelated mentorship site, so Coachi's live app is hosted at `getcoachi`.
 
 ## Run locally
 
-It's a zero-build static app — just serve the folder over HTTPS or localhost (camera access needs a secure context):
+Zero-build static app — serve the folder over HTTPS or localhost (camera needs a secure context):
 
 ```bash
 npm run dev        # npx serve .
-# or simply open index.html via any static server / Live Server
 ```
 
 ## Deploy to Vercel
@@ -28,10 +28,10 @@ npm run dev        # npx serve .
 vercel --prod
 ```
 
-Camera access (`getUserMedia`) works automatically over Vercel's HTTPS URL. Pushing to this repo also deploys automatically once the Vercel Git integration is connected.
+Pushing to this public repo deploys automatically once the Vercel Git integration is connected (Vercel dashboard → Settings → Authentication → add GitHub login connection, then `vercel git connect`).
 
 ## Tech
 
-- Single-file static web app (`index.html`), Tailwind via CDN
-- [MediaPipe Pose Landmarker](https://ai.google.dev/edge/mediapipe/solutions/vision/pose_landmarker) (`@mediapipe/tasks-vision`) loaded from CDN — no build step, no backend
-- Mobile-first, works with front (mirror) or back camera
+- Single-file static web app (`index.html`) — Tailwind & Chart.js via CDN, no build step, no backend
+- MediaPipe Tasks Vision (Pose + Hand Landmarker) loaded from CDN
+- Mobile-first; front (mirror) or back camera
