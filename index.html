@@ -110,9 +110,15 @@
         <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-white leading-[1.28] mb-3" data-i18n="landingTitle">
           مربی هوشمند فرم تمرین
         </h1>
-        <p class="text-sm text-white/50 leading-relaxed mb-8" data-i18n="landingSubtitle">
+        <p class="text-sm text-white/50 leading-relaxed mb-6" data-i18n="landingSubtitle">
           اصلاح زنده حرکت، شمارش تکرار و تحلیل عملکرد ورزشکاران با دوربین گوشی.
         </p>
+
+        <div class="surface rounded-full p-1 flex items-center gap-0.5 mb-8 mx-auto w-fit max-w-[92vw]">
+          <button type="button" data-exercise="squat" class="exercise-pill px-4 py-1.5 rounded-full text-xs font-medium bg-white/14 text-white transition" data-i18n="poseSquat">اسکات</button>
+          <button type="button" data-exercise="jumpingJacks" class="exercise-pill px-4 py-1.5 rounded-full text-xs font-medium text-white/55 hover:text-white transition" data-i18n="poseJumpingJacks">پروانه</button>
+          <button type="button" data-exercise="curl" class="exercise-pill px-4 py-1.5 rounded-full text-xs font-medium text-white/55 hover:text-white transition" data-i18n="poseCurl">جلو بازو</button>
+        </div>
 
         <div class="flex items-center justify-center gap-2.5">
           <button id="landingCameraBtn" type="button" class="h-11 px-6 rounded-full bg-white text-slate-950 hover:bg-white/90 active:scale-[0.98] transition font-semibold text-sm">
@@ -1104,14 +1110,15 @@
 
     function updateControlsUI() {
       if (state.mode === 'camera') {
-        cameraBtnLabel.textContent = t('stopCamera');
-        cameraBtn.classList.remove('bg-white', 'text-slate-950', 'hover:bg-white/90');
-        cameraBtn.classList.add('bg-rose-500', 'text-white', 'hover:bg-rose-400');
+        // Single stop control during a set: Stop Set (opens the report prompt).
+        cameraBtn.classList.add('hidden');
+        finishSessionBtn.classList.remove('hidden');
         flipCameraBtn.disabled = false;
       } else {
         cameraBtnLabel.textContent = t('startCamera');
-        cameraBtn.classList.remove('bg-rose-500', 'text-white', 'hover:bg-rose-400');
+        cameraBtn.classList.remove('hidden', 'bg-rose-500', 'text-white', 'hover:bg-rose-400');
         cameraBtn.classList.add('bg-white', 'text-slate-950', 'hover:bg-white/90');
+        finishSessionBtn.classList.add('hidden');
         flipCameraBtn.disabled = true;
       }
     }
